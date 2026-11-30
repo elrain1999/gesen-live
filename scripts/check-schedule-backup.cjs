@@ -16,6 +16,9 @@ async function checkPublishedSnapshot({fetcher=fetch,now=Date.now,key=''}={}){
     if(snapshot?.schema_version!==1||!Number.isFinite(lastSuccess)||!Number.isFinite(generated)||
       lastSuccess>generated||generated>checkedAt)return {refresh:true,reason:'invalid_snapshot'};
 
+    // A partial collection can advance last_success_at; it is not a complete cache.
+    if(snapshot.providers?.YouTube?.status!=='ok')return {refresh:true,reason:'last_collection_incomplete'};
+
     const jstHour=new Date(checkedAt+9*3600000).getUTCHours();
     const maxAge=(jstHour>=17?15:60)*60000;
     return checkedAt-lastSuccess>=maxAge
