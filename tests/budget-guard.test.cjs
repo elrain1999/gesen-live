@@ -70,7 +70,7 @@ test('cache loss and many manual runs never resurrect more than 80 shared attemp
 });
 test('normal/daytime/near-limit/429 retries obey allowances while non-search still works',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id);
- for(const [time,used,allowance,status,expected] of [[now,0,2,200,2],['2026-11-25T00:00Z',0,2,200,1],[now,79,2,429,1],[now,0,2,429,2],[now,0,0,200,0]]){
+ for(const [time,used,allowance,status,expected] of [['2026-11-25T11:04Z',0,2,200,2],['2026-11-25T00:00Z',0,2,200,1],[now,79,2,429,1],[now,0,2,429,2],[now,0,0,200,0]]){
   const calls=[];
   const result=await Y.collect([channel],{key:'fixture',now:time,searchAllowance:allowance,state:{day:Y.quotaDay(time),search_used:used,uploads:{[channel.youtube_channel_id]:{playlist:'uploads'}}},fetcher:async url=>{
    const route=new URL(url).pathname.split('/').pop();calls.push(route);

@@ -60,7 +60,7 @@ test('a known live ID is not refreshed from a start time after YouTube stops mar
  assert.deepEqual(expired.rows.map(s=>[s.id,s.status]),[['ongoing','live']]);
 });
 test('YouTube daily search budget is 80, spreads calls over runs, rotates coverage and uses PT reset',async()=>{
- const channels=Array.from({length:50},(_,i)=>({...yt,record_id:'c'+i}));let searchCalls=0;
+ const channels=Array.from({length:80},(_,i)=>({...yt,record_id:'c'+i}));let searchCalls=0;
  const fetcher=async url=>{const route=new URL(url).pathname.split('/').pop();if(route==='search'){searchCalls++;return reply({items:[]});}if(route==='channels')return reply(metadata);return reply({items:[]});};
  let state;
  for(let i=0;i<40;i++){
@@ -132,6 +132,7 @@ test('a stopped snapshot hides unconfirmed live cards after 65 minutes without l
 });
 
 test('search 429 retries once after a longer delay and leaves recent and known live results usable',async()=>{
+ const now='2026-11-17T11:04:00.000Z';
  const calls=[], waits=[];
  const cached=stream(yt,{id:'known',fetched_at:'2026-11-17T09:00:00Z'});
  const video=(id)=>({id,snippet:{channelId:yt.youtube_channel_id,title:'エヌアイン完全世界',liveBroadcastContent:'live'},liveStreamingDetails:{actualStartTime:now}});

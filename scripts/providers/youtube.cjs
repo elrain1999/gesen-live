@@ -6,6 +6,12 @@ const pendingEndMaxAge=2*3600000;
 const kinds=['live','upcoming','archive'];
 const quotaDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
 const searchRunLimit=now=>new Date(Date.parse(now)+9*3600000).getUTCHours()>=17?2:1;
+// Match the first existing update window of every even JST hour (:10 daytime,
+// :04/:07 evening). Live searches keep priority and their existing run budget.
+const upcomingSearchSlot=now=>{
+  const jst=new Date(Date.parse(now)+9*3600000);
+  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()<15?jst.toISOString().slice(0,13):null;
+};
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);
 const batches=(ids)=>Array.from({length:Math.ceil(ids.length/50)},(_,i)=>ids.slice(i*50,i*50+50));
@@ -231,7 +237,9 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
   };
 
   // A dedicated live scan takes precedence over every upcoming search.
+  const upcomingSlot=upcomingSearchSlot(now);
   for(const [kind,limit] of [['live',runBudget],['upcoming',runBudget-telemetry.search_requests]]){
+    if(kind==='upcoming'&&(!upcomingSlot||next.last_upcoming_search_slot===upcomingSlot))continue;
     const start=telemetry.search_requests;
     const index=eligible.findIndex(r=>r.channel.record_id===next.search_cursor[kind]);
     const rotation=index<0?0:index+1;
@@ -248,12 +256,18 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
       if(telemetry.search_requests-start>=limit)break;
       const ticket=row.channel.record_id+':'+kind;
       if(next.searched.includes(ticket)||next.search_used>=dailySearchLimit)continue;
+      const before=telemetry.endpoints.search?.requests||0;
       try{
         const result=await api('search',{part:'id',channelId:row.id,eventType:kind,type:'video',maxResults:'50'},ticket,start+limit);
         row.discovery[kind]={complete:!!result&&!result.nextPageToken};
         if(result&&row!==priority)next.search_cursor[kind]=row.channel.record_id;
         for(const item of result?.items||[])if(item.id?.videoId)row.candidates.add(item.id.videoId);
       }catch(error){row.discovery[kind]={error};}
+      // One discovery query per window; its existing bounded retry is still allowed.
+      if(kind==='upcoming'&&(telemetry.endpoints.search?.requests||0)>before){
+        next.last_upcoming_search_slot=upcomingSlot;
+        break;
+      }
     }
     await verifyVideos(groupCandidates(eligible,'candidates'),api,details,failed);
   }
