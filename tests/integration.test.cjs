@@ -147,7 +147,7 @@ test('search 429 retries once after a longer delay and leaves recent and known l
  const first=await Y.collect([yt],{key:'fixture',now,previous:[cached],fetcher,clock:()=>time,
    pause:async ms=>{waits.push(ms);time+=ms;}});
  assert.deepEqual(calls,['videos','channels','playlistItems','videos','search','search']);
- assert.deepEqual(waits.filter(ms=>ms>=1000),[10000]);
+ assert.deepEqual(waits.filter(ms=>ms>=1000),[60000]);
  assert.deepEqual(first.telemetry.endpoints.search,{requests:2,rate_limits:2,retries:1,succeeded:0,failed:2,retry_succeeded:0});
  assert.deepEqual(first.streams.map(s=>s.id),['known','new']);
  assert.equal(first.checks.find(c=>c.kind==='live').status,'error');
@@ -251,13 +251,13 @@ test('a successful 429 retry clears the warning while retaining the failed respo
  };
  const result=await Y.collect([yt],{key:'fixture',now,fetcher,clock:()=>time,
    pause:async ms=>{waits.push(ms);time+=ms;}});
- assert.deepEqual(waits.filter(ms=>ms>=1000),[12000]);
+ assert.deepEqual(waits.filter(ms=>ms>=1000),[60000]);
  assert.equal(result.provider.status,'ok');
  assert.ok(result.checks.every(c=>['ok','partial'].includes(c.status)));
  assert.equal(result.telemetry.recovered,1);
  assert.deepEqual(result.telemetry.failed_responses,{search:{API_HTTP_429:1}});
  assert.equal(result.telemetry.requests,4);
- assert.deepEqual(result.telemetry.http_429,[{method:'search.list',request_number:3,reason:'rateLimitExceeded',retry_after_present:true,backoff_elapsed_ms:12000}]);
+ assert.deepEqual(result.telemetry.http_429,[{method:'search.list',request_number:3,reason:'rateLimitExceeded',retry_after_present:true,backoff_elapsed_ms:60000}]);
  assert.equal(result.telemetry.endpoints.search.retry_succeeded,1);
  assert.doesNotMatch(JSON.stringify(result.telemetry),/secret-value|fixture/);
 });
@@ -308,7 +308,7 @@ test('backup checks the last published success at the current JST cadence',async
      const decision=await checkPublishedSnapshot({now:()=>checkedAt,key:'test-1',fetcher:async(url,options)=>{
        assert.equal(url.href,'https://elrain1999.github.io/gesen-live/streams.json?schedule_check=test-1');
        assert.equal(options.cache,'no-store');
-       return reply({schema_version:1,generated_at:time,last_success_at:new Date(checkedAt-age).toISOString()});
+       return reply({schema_version:1,generated_at:time,last_success_at:new Date(checkedAt-age).toISOString(),providers:{YouTube:{status:'ok'}}});
      }});
      assert.equal(decision.refresh,refresh,time);
    }
@@ -325,7 +325,7 @@ test('backup allows collection when Pages cannot prove a recent success',async()
    [async()=>reply({schema_version:1,generated_at:time,last_success_at:null}),'invalid_snapshot'],
    [async()=>reply({schema_version:1,generated_at:'2026-11-24T00:33:00Z',last_success_at:time}),'invalid_snapshot'],
    [async()=>reply({schema_version:1,generated_at:time,last_success_at:'2026-11-24T00:32:00Z'}),'invalid_snapshot'],
-   [async()=>reply({schema_version:1,generated_at:time,last_success_at:'2026-11-23T23:30:00Z'}),'last_success_stale']
+   [async()=>reply({schema_version:1,generated_at:time,last_success_at:'2026-11-23T23:30:00Z',providers:{YouTube:{status:'ok'}}}),'last_success_stale']
  ]){
    assert.deepEqual(await checkPublishedSnapshot({now,fetcher}),{refresh:true,reason});
  }

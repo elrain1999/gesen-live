@@ -10,12 +10,13 @@ const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);
 const batches=(ids)=>Array.from({length:Math.ceil(ids.length/50)},(_,i)=>ids.slice(i*50,i*50+50));
 
-function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget}) {
+function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchInterval}) {
   const blocked=new Map();
   const retried=new Set();
   const deferred=error=>Object.assign(new APIError(error.message),error,{deferred:true});
   let fatal;
-  let nextSearchAt=0;
+  const previousStart=Date.parse(next.last_search_started_at);
+  let nextSearchAt=Number.isFinite(previousStart)&&previousStart<=clock()?previousStart+searchInterval:0;
   return async function api(resource,params,record,runLimit=Infinity) {
     const stats=telemetry.endpoints[resource]??={requests:0,rate_limits:0,retries:0,succeeded:0,failed:0,retry_succeeded:0};
     const defer=Date.parse(next.cooldowns[resource]?.until);
@@ -44,13 +45,18 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget}) {
         }
         next.rest_used++;
       }
-      if(telemetry.requests)await pause(Math.max(120,isSearch?nextSearchAt-clock():0));
-      if(isSearch)nextSearchAt=clock()+1000;
+      const pacingWait=Math.max(telemetry.requests?120:0,isSearch?nextSearchAt-clock():0);
+      if(pacingWait>0)await pause(pacingWait);
       // A retry/startup delay must not spend a reservation from the previous PT day.
       if(isSearch&&quotaDay(clock())!==next.day)return null;
       stats.requests++;
       if(retry)stats.retries++;
       try{
+        if(isSearch){
+          const started=clock();
+          nextSearchAt=started+searchInterval;
+          next.last_search_started_at=new Date(started).toISOString();
+        }
         const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock});
         if(!Array.isArray(data?.items))throw new APIError('API_INVALID_SHAPE');
         if(record)next.searched.push(record);
@@ -81,7 +87,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget}) {
         const maxWait=isSearch?15000:3000;
         if(retry<retries&&wait<=maxWait&&(!record||(next.search_used<dailySearchLimit&&telemetry.search_requests<Math.min(runLimit,runBudget)))){
           const before=clock();
-          await pause(wait);
+          await pause(Math.max(wait,isSearch?nextSearchAt-clock():0));
           if(rateEvent)rateEvent.backoff_elapsed_ms=Math.max(0,clock()-before);
           continue;
         }
@@ -154,7 +160,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
     uploads:{...state.uploads},cooldowns:{...state.cooldowns},last_success:{...state.last_success}};
   if(!key)return {streams,checks:channels.flatMap(c=>kinds.map(kind=>({channel_id:c.record_id,kind,status:'not_configured',category:'auth',checked_at:now}))),verified_ids,resolutions,telemetry,state:next,provider:{status:'not_configured',message:'APIキー未設定のため配信情報は未取得'}};
   const runBudget=reservationDay!==day?0:Math.min(searchRunLimit(now),searchAllowance===undefined?searchRunLimit(now):Number.isInteger(searchAllowance)&&searchAllowance>=0?searchAllowance:0);
-  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget});
+  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchInterval:searchRunLimit(now)===2?60000:1000});
   const pendingEnd=state.pending_end||{};
   const nowMs=Date.parse(now);
   next.pending_end={};

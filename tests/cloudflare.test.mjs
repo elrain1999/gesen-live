@@ -9,6 +9,8 @@ const minute=60000;
 const now=Date.parse('2026-11-24T08:19:00Z');
 const early=Date.parse('2026-11-24T00:47:00Z');
 const eveningCron='4,19,34,49 8-14 * * *';
+const registry=JSON.parse(readFileSync('data/channels.public.json','utf8'));
+const approved=registry.channels.filter(c=>c.status==='approved_candidate'&&c.platform==='YouTube');
 const hourlyCron='10 0-7,15-23 * * *';
 const event={cron:eveningCron,scheduledTime:now};
 const dispatchUrl='https://api.github.com/repos/elrain1999/gesen-live/actions/workflows/update.yml/dispatches';
@@ -17,7 +19,8 @@ const env={GITHUB_DISPATCH_TOKEN:token};
 const snapshot=(generated,success=generated,status='ok')=>({
   schema_version:1,generated_at:new Date(generated).toISOString(),
   last_success_at:success===null?null:new Date(success).toISOString(),
-  providers:{YouTube:{status}},streams:[]
+  providers:{YouTube:{status}},streams:[],
+  checks:approved.flatMap(c=>['live','upcoming','archive'].map(kind=>({channel_id:c.record_id,kind,status:'ok'})))
 });
 
 function mockNetwork(published,responseStatus=204){
@@ -160,7 +163,7 @@ test('the Cron handler turns off retry for this non-idempotent dispatch',async()
 });
 
 test('a second serialized automatic run skips recent work in either order',async()=>{
-  for(const [checkedAt,elapsed] of [[now,5],[early,30]]){
+  for(const [checkedAt,elapsed] of [[now,1],[early,30]]){
     const completed=checkedAt-elapsed*minute;
     for(const first of ['schedule','cloudflare']){
       const options={...mockNetwork(snapshot(completed)),now:()=>checkedAt,publish:true};
@@ -181,9 +184,9 @@ test('a recent unpublished success can deploy from the cache without another API
   assert.equal(await collectionMode(snapshot(completed),{...newer,publish:true}),'skip');
 });
 
-test('recent failure does not repeat YouTube requests or deploy a failed cache',async()=>{
+test('recent failure fetches again instead of being reused as successful data',async()=>{
   const mock=mockNetwork(null);
-  assert.equal(await collectionMode(snapshot(now-minute,now-20*minute,'error'),{...mock,publish:true}),'skip');
+  assert.equal(await collectionMode(snapshot(now-minute,now-20*minute,'error'),{...mock,publish:true}),'fetch');
   assert.equal(await collectionMode(snapshot(now-minute),{...mock,publish:false}),'skip');
   assert.equal(mock.calls.length,0);
   assert.equal(await collectionMode(snapshot(now-12*minute),{...mock,publish:true}),'fetch');
