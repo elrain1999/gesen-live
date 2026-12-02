@@ -22,7 +22,7 @@ function clock(start){
  let time=ms(start);const waits=[];
  return {now:()=>time,advance:n=>{time+=n;},waits,pause:async n=>{assert.ok(n>=0);waits.push(n);time+=n;}};
 }
-function runVideo({start='2026-11-29T11:04:00Z',state={},allowance=2,searchStatus=200,retryAfter,searchDuration=0,videoDuration=0,candidate=false,secondStatus}={}){
+function runVideo({start='2026-11-29T10:04:00Z',state={},allowance=2,searchStatus=200,retryAfter,searchDuration=0,videoDuration=0,candidate=false,secondStatus}={}){
  const timer=clock(start),calls=[];let searches=0;
  const initial={uploads:{[channel.youtube_channel_id]:{playlist:'uploads'}},...state};
  const fetcher=async url=>{

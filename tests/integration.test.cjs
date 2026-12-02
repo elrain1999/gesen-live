@@ -132,7 +132,7 @@ test('a stopped snapshot hides unconfirmed live cards after 65 minutes without l
 });
 
 test('search 429 does not retry in the one-attempt frame and leaves recent and known live results usable',async()=>{
- const now='2026-11-17T11:04:00.000Z';
+ const now='2026-11-17T10:04:00.000Z';
  const calls=[], waits=[];
  const cached=stream(yt,{id:'known',fetched_at:'2026-11-17T09:00:00Z'});
  const video=(id)=>({id,snippet:{channelId:yt.youtube_channel_id,title:'エヌアイン完全世界',liveBroadcastContent:'live'},liveStreamingDetails:{actualStartTime:now}});

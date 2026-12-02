@@ -7,11 +7,11 @@ const pendingEndMaxAge=2*3600000;
 const kinds=['live','upcoming','archive'];
 const quotaDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
 const searchRunLimit=()=>1;
-// 59 daily frames - 58 live channels leaves one regular upcoming query.
-// Use an even JST hour present in both winter and summer PT days.
+// Keep the existing two-hour JST discovery opportunities. Each designated
+// frame uses its sole attempt for upcoming; all other frames scan live.
 const upcomingSearchSlot=now=>{
   const jst=new Date(Date.parse(now)+9*3600000);
-  return jst.getUTCHours()===14?jst.toISOString().slice(0,13):null;
+  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()<(jst.getUTCHours()>=17?10:15)?jst.toISOString().slice(0,13):null;
 };
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);
@@ -166,7 +166,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
   const day=quotaDay(now);
   const sameDay=state.day===day;
   const next={...state,day,search_used:sameDay?state.search_used||0:0,rest_used:sameDay?state.rest_used||0:0,
-    searched:sameDay?[...(state.searched||[])]:[],search_cursor:sameDay?{...state.search_cursor}:{upcoming:state.search_cursor?.upcoming},identifiers:{...state.identifiers},known:{...state.known},
+    searched:sameDay?[...(state.searched||[])]:[],search_cursor:sameDay?{...state.search_cursor}:{},identifiers:{...state.identifiers},known:{...state.known},
     uploads:{...state.uploads},cooldowns:{...state.cooldowns},last_success:{...state.last_success}};
   if(!key){telemetry.search.skipped.push('api_key_missing');return {streams,checks:channels.flatMap(c=>kinds.map(kind=>({channel_id:c.record_id,kind,status:'not_configured',category:'auth',checked_at:now}))),verified_ids,resolutions,telemetry,state:next,provider:{status:'not_configured',message:'APIキー未設定のため配信情報は未取得'}};}
   const reservationMismatch=reservationDay!==day?'reservation_day_mismatch':reservationSlot!==collectionSlot(Date.parse(now))?'reservation_frame_mismatch':null;
@@ -243,7 +243,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
     return latest>=Date.parse(now)-6*3600000?latest:0;
   };
 
-  // Reserve one daytime frame for upcoming discovery; all other frames scan live.
+  // Reserve the existing even-hour discovery frames for upcoming; otherwise scan live.
   const upcomingSlot=upcomingSearchSlot(now);
   const upcomingFrame=!!upcomingSlot;
   const phases=upcomingFrame?['upcoming']:['live'];

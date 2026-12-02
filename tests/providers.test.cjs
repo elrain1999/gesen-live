@@ -12,7 +12,7 @@ test('no credentials makes no API calls',async()=>{
   for(const provider of [Y])assert.equal((await provider.collect([],{fetcher})).provider.status,'not_configured');
 });
 test('YouTube handles concurrent streams, upcoming, archive, ordinary upload and ownership',async()=>{
-  const now='2026-11-17T11:04:00.000Z';
+  const now='2026-11-17T10:04:00.000Z';
   let searches=0;const fetcher=async url=>{
     const u=new URL(url),route=u.pathname.split('/').pop();
     if(route==='search'){searches++;return reply({items:[{id:{videoId:'a'}},{id:{videoId:'b'}},{id:{videoId:'c'}}]});}
