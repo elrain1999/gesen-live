@@ -21,9 +21,9 @@ async function collect({now,state={},channels=small,status=200,known,allowance=2
 }
 
 test('upcoming discovery preserves 12 even-hour JST windows; other frames stay live',async()=>{
- for(const [now,kind] of [['2026-12-01T14:10:00+09:00','upcoming'],['2026-12-01T14:32:00+09:00','live'],
+ for(const [now,kind] of [['2026-12-01T14:10:00+09:00','upcoming'],['2026-12-01T14:14:00+09:00','upcoming'],['2026-12-01T14:32:00+09:00','live'],
   ['2026-12-01T02:10:00+09:00','upcoming'],['2026-12-01T13:10:00+09:00','live'],['2026-12-01T15:10:00+09:00','live'],
-  ['2026-12-01T16:10:00+09:00','upcoming'],['2026-12-01T17:04:00+09:00','live'],['2026-12-01T18:04:00+09:00','upcoming'],['2026-12-01T18:14:00+09:00','live'],
+  ['2026-12-01T16:10:00+09:00','upcoming'],['2026-12-01T17:04:00+09:00','live'],['2026-12-01T18:04:00+09:00','upcoming'],['2026-12-01T18:12:00+09:00','upcoming'],['2026-12-01T18:13:00+09:00','live'],['2026-12-01T18:14:00+09:00','live'],
   ['2026-12-01T00:10:00+09:00','upcoming'],['2026-11-30T23:54:00+09:00','live']]){
   const r=await collect({now});
   const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1,now);assert.equal(searches[0].kind,kind,now);
@@ -80,7 +80,7 @@ test('winter and summer PT-day simulation: 59 collections, 47 live plus 12 upcom
  let state={uploads:uploaded(all)},updates=0;const searches=[],playlists=[];
  for(let offset=0;offset<1440;offset++){
   const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
-  if(!(hour>=17?minute%10===4:minute===10))continue;
+  if(!(hour>=17?minute%10===3:minute===3))continue;
   const now=new Date(at).toISOString(),r=await collect({now,state,channels:all,allowance:Y.searchRunLimit(now)});state=r.result.state;updates++;
   searches.push(...r.calls.filter(c=>c.resource==='search').map(c=>({...c,now})));playlists.push(...r.calls.filter(c=>c.resource==='playlistItems'));
  }
@@ -97,7 +97,7 @@ test('live rotation covers all 58 approved channels across two PT days without a
  const start=Date.parse('2026-12-01T08:00:00Z');
  for(let offset=0;offset<2880;offset++){
   const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
-  if(!(hour>=17?minute%10===4:minute===10))continue;
+  if(!(hour>=17?minute%10===3:minute===3))continue;
   const now=new Date(at).toISOString(),r=await collect({now,state,channels:all});state=r.result.state;
   const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1);
   if(searches[0].kind==='live')selected.add(searches[0].channel);else upcoming++;

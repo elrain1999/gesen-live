@@ -11,7 +11,7 @@ const searchRunLimit=()=>1;
 // frame uses its sole attempt for upcoming; all other frames scan live.
 const upcomingSearchSlot=now=>{
   const jst=new Date(Date.parse(now)+9*3600000);
-  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()<(jst.getUTCHours()>=17?10:15)?jst.toISOString().slice(0,13):null;
+  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()>=3&&jst.getUTCMinutes()<(jst.getUTCHours()>=17?13:15)?jst.toISOString().slice(0,13):null;
 };
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);

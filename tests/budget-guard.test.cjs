@@ -58,15 +58,15 @@ test('normal 17 hourly and 42 evening slots reserve 59 attempts in one PT day',a
  for(let minute=0;minute<1440;minute++){
   const time=new Date(Date.parse('2026-11-25T08:00:00Z')+minute*60000);
   const hour=new Date(time.getTime()+9*3600000).getUTCHours();
-  if(hour>=17?time.getUTCMinutes()%10===4:time.getUTCMinutes()===10)
+  if(hour>=17?time.getUTCMinutes()%10===3:time.getUTCMinutes()===3)
    total+=(await reserve({...options(mock),now:time.toISOString()})).allowed;
  }
  assert.equal(total,59);assert.equal(mock.state.used,59);
 });
-test('cache loss and minute-by-minute manual runs cannot create extra hourly/ten-minute reservations',async()=>{
+test('minute-by-minute manual runs respect each frame and the daily cap, including the partial reset frame',async()=>{
  const mock=mockLedger({day:Y.quotaDay(now),used:0,slots:[]});let total=0;
  for(let i=0;i<1440;i++)total+=(await reserve({...options(mock),now:new Date(Date.parse('2026-11-25T08:00Z')+i*60000).toISOString()})).allowed;
- assert.equal(total,59);assert.equal(mock.state.used,59);
+ assert.equal(total,60);assert.equal(mock.state.used,60);assert.ok(total<=80); // Includes a manual partial frame before 17:03.
 });
 test('normal/daytime/near-limit/429 obey the one-attempt ceiling while non-search still works',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id);
@@ -136,10 +136,10 @@ test('search pacing crossing PT midnight never sends or counts an unauthorized H
 
 test('a reservation cannot move into another ten-minute frame during startup or request pacing',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id),{collectionSlot}=require('../scripts/collection-schedule.cjs');
- const now='2026-12-02T08:09:59.900Z',routes=[];
+ const now='2026-12-02T08:12:59.900Z',routes=[];
  for(const startup of [true,false]){
   let time=Date.parse(now);
-  const result=await Y.collect([channel],{key:'fixture',now:startup?'2026-12-02T08:10:00Z':now,
+  const result=await Y.collect([channel],{key:'fixture',now:startup?'2026-12-02T08:13:00Z':now,
    reservationSlot:collectionSlot(time),clock:()=>time,pause:async n=>{time+=n;},state:{last_search_started_at:now,uploads:{[channel.youtube_channel_id]:{playlist:'u'}}},fetcher:async url=>{
     routes.push(new URL(url).pathname.split('/').pop());return {ok:true,status:200,json:async()=>({items:[]})};
    }});
@@ -147,4 +147,14 @@ test('a reservation cannot move into another ten-minute frame during startup or 
   assert.ok(result.telemetry.search.skipped.includes(startup?'reservation_frame_mismatch':'collection_frame_changed_before_request'));
  }
  assert.ok(!routes.includes('search'));
+});
+
+test('PT reset inside the :03 target frame does not duplicate a previous-day reservation in winter or summer',async()=>{
+ const {collectionSlot}=require('../scripts/collection-schedule.cjs');
+ for(const [before,after,next] of [['2026-12-02T07:59:00Z','2026-12-02T08:01:00Z','2026-12-02T08:03:00Z'],
+  ['2026-07-02T06:59:00Z','2026-07-02T07:01:00Z','2026-07-02T07:03:00Z']]){
+  const mock=mockLedger({day:Y.quotaDay(before),used:79,slots:[collectionSlot(Date.parse(before))]});
+  assert.equal((await reserve({...options(mock),now:after})).allowed,0);
+  assert.equal((await reserve({...options(mock),now:next})).allowed,1);
+ }
 });

@@ -223,6 +223,8 @@ const {root,production}=require('./tests/helpers.cjs');
         await page.waitForFunction(wanted=>document.getElementById('fetch-status').textContent===wanted,status);
         assert.equal(await page.locator('.card').count(),count);
       };
+      const stampFormatter=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      assert.equal(await page.locator('#updated-time').textContent(),'最終取得試行 '+stampFormatter.format(new Date(fixture.generated_at)));
       const beforeRollback=await page.locator('#updated-time').textContent();
       responseSnapshot={...fixture,generated_at:iso(-48*3600000),streams:[]};
       await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));

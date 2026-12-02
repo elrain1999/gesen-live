@@ -6,7 +6,6 @@ import {pathToFileURL} from 'node:url';
 import {isRecent,readPublishedSnapshot,snapshotTimes} from '../cloudflare/worker.mjs';
 
 const registry=JSON.parse(readFileSync(new URL('../data/channels.public.json',import.meta.url),'utf8'));
-const earlyReuseWindow=5*60000;
 
 export async function collectionMode(snapshot,{fetcher=fetch,now=Date.now,key='',publish=false}={}){
   const checkedAt=now();
@@ -14,9 +13,8 @@ export async function collectionMode(snapshot,{fetcher=fetch,now=Date.now,key=''
   // Never reuse a partial/error result, even when a previous attempt just finished.
   if(!cached||cached.success!==cached.generated||snapshot.providers?.YouTube?.status!=='ok'||
     collectionSlot(cached.generated)!==collectionSlot(checkedAt))return 'fetch';
-  // Preserve normal freshness limits (50 min / 8 min); allow a 5-minute
-  // successful overlap before :10, e.g. 07:06 -> 07:10 in the same hourly slot.
-  if(!isRecent(cached.generated,checkedAt)&&checkedAt-cached.generated>=earlyReuseWindow)return 'fetch';
+  // Freshness and frame boundaries share the :03 target with the Worker.
+  if(!isRecent(cached.generated,checkedAt))return 'fetch';
   try{
     if(!Array.isArray(snapshot.checks)||!snapshot.checks.length||
       snapshot.checks.some(c=>!c||!['ok','partial','not_available'].includes(c.status))||

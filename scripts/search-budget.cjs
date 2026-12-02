@@ -25,6 +25,8 @@ async function reserve({token,repository,now=new Date().toISOString(),fetcher=fe
       if(read.status!==200)break;
       const stored=JSON.parse(Buffer.from(read.data.content,'base64').toString());
       if(!/^\d{4}-\d{2}-\d{2}$/.test(stored.day)||stored.day>day||!Number.isInteger(stored.used)||stored.used<0||stored.used>limit||!Array.isArray(stored.slots))break;
+      // PT midnight can fall inside a :03-anchored frame; do not reserve it twice.
+      if(stored.day!==day&&stored.slots.includes(slot))return {allowed:0,day,used:0,reason:'slot_already_reserved'};
       const ledger=stored.day===day?stored:{day,used:0,slots:[]};
       // Honor pre-migration 15-minute reservations until their PT day expires.
       if(ledger.slots.includes(slot)||ledger.slots.includes(legacySlot))return {allowed:0,day,used:ledger.used,reason:'slot_already_reserved'};
