@@ -28,7 +28,7 @@ API の最小権限はリポジトリ単位の **Actions: write** です。GitHu
 ## Cloudflare ダッシュボードで Worker を作る
 
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) にログインし、**Workers & Pages → Create application → Start with Hello World** を選びます。Worker 名に `gesen-live-scheduler` を入力して **Deploy** を押します。初回に `workers.dev` のサブドメインを求められたら、無料のサブドメインを選択します。 [ダッシュボードでの作成](https://developers.cloudflare.com/workers/get-started/dashboard/)
-2. GitHub のマージ済み `main` で [worker.mjs](https://github.com/elrain1999/gesen-live/blob/main/cloudflare/worker.mjs) を開き、コードの **Copy raw file** を押します。Cloudflare の作成済み Worker で **Edit code** を開き、既存のエントリーファイルの内容をすべて置き換えて **Deploy** を押します。単一ファイルです。
+2. Workerコードは共有モジュールを参照します。単一ファイルをコピーせず、承認後にGitHubの **Deploy scheduler Worker** をマージ済みmainから実行してください。Wranglerが依存モジュールをバンドルし、既存Secretを保持して配備・Cron確認します。
 3. Worker の **Settings → Variables and Secrets → Add** で種類を **Secret** にし、名前に `GITHUB_DISPATCH_TOKEN`、値に GitHub の Fine-grained PAT を入力して保存・配備します。Cloudflare のコード編集欄や Wrangler ファイルには貼り付けません。 [Secrets の設定](https://developers.cloudflare.com/workers/configuration/secrets/)
 4. **Settings → Domains & Routes** で、この Worker の `workers.dev` と **Preview URLs** を無効にします。Cron は HTTP 公開なしで動きます。**Settings → Observability** で **Workers Logs** を有効にします。 [workers.dev の設定](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) · [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/)
 5. **Settings → Triggers → Cron Triggers**（画面によっては **Trigger Events**）で **Add Cron Trigger** を選びます。Cron 式を手入力する欄に下の2本を1件ずつ追加し、ほかの Cron が入っていないことを確認します。 [Cron Triggers の設定](https://developers.cloudflare.com/workers/configuration/cron-triggers/#via-the-dashboard)
@@ -36,8 +36,8 @@ API の最小権限はリポジトリ単位の **Actions: write** です。GitHu
 | Cloudflare に登録する式（UTC） | JST |
 |---|---|
 | `10 0-7,15-23 * * *` | 00〜16時台の毎時10分 |
-| `4,19,34,49 8-14 * * *` | 17〜23時台の毎時04・19・34・49分 |
+| `4,14,24,34,44,54 8-14 * * *` | 17〜23時台の毎時04・14・24・34・44・54分 |
 
-UTC 15〜23時台は翌日の JST 00〜08時台です。合計45枠/日です。設定の反映には最大15分、初回の **Past Cron Events** 表示には最大30分かかる場合があります。変更後は [運用手順](cloudflare-operations.md) に沿って自然起動を確認します。
+UTC 15〜23時台は翌日の JST 00〜08時台です。合計59枠/日です。設定の反映には最大15分、初回の **Past Cron Events** 表示には最大30分かかる場合があります。変更後は [運用手順](cloudflare-operations.md) に沿って自然起動を確認します。
 
-`cloudflare/wrangler.toml` は同じ2本の Cron、ログ有効、公開ルートなしをコードで保持するための設定です。Android のダッシュボード手順では Wrangler を実行する必要はありません。
+`cloudflare/wrangler.toml` は同じ2本の Cron、ログ有効、公開ルートなしをコードで保持するための設定です。配備には上記GitHub ActionsのWranglerを利用し、ダッシュボードでは実行結果と登録値を確認します。

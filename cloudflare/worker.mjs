@@ -1,30 +1,28 @@
+import schedule from '../scripts/collection-schedule.cjs';
+const {jstHour,collectionSlot}=schedule;
 const hourlyCron = '10 0-7,15-23 * * *';
-const eveningCron = '4,19,34,49 8-14 * * *';
+const eveningCron = '4,14,24,34,44,54 8-14 * * *';
 const dispatchUrl = 'https://api.github.com/repos/elrain1999/gesen-live/actions/workflows/update.yml/dispatches';
 const pagesUrl = 'https://elrain1999.github.io/gesen-live/streams.json';
 const minute = 60000;
 const dispatchErrorNames = ['Error', 'TypeError', 'TimeoutError', 'AbortError', 'NetworkError'];
-
-function jstHour(time) {
-  return new Date(time + 9 * 60 * minute).getUTCHours();
-}
 
 export function isScheduledSlot({ cron, scheduledTime }) {
   if (!Number.isFinite(scheduledTime)) return false;
   const minutes = new Date(scheduledTime).getUTCMinutes();
   return jstHour(scheduledTime) < 17
     ? cron === hourlyCron && minutes === 10
-    : cron === eveningCron && minutes % 15 === 4;
+    : cron === eveningCron && minutes % 10 === 4;
 }
 
-// Leave room for runner startup and publishing before the next 60/15-minute slot.
+// Leave room for runner startup and publishing before the next 60/10-minute slot.
 export function isRecent(time, now) {
   const age = now - time;
   const hourly=jstHour(now)<17;
   const hourStart=Math.floor(now/(60*minute))*60*minute;
   const target=hourStart+10*minute-(now<hourStart+10*minute?60*minute:0);
-  // At 00:10, a 23:49 collection must not suppress the new hourly slot.
-  return age>=0&&age<(hourly?50:12)*minute&&(!hourly||time>=target);
+  // At 00:10, a 23:54 collection must not suppress the new hourly slot.
+  return age>=0&&age<(hourly?50:8)*minute&&collectionSlot(time)===collectionSlot(now)&&(!hourly||time>=target);
 }
 
 export function snapshotTimes(snapshot, now) {

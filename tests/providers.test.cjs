@@ -12,7 +12,7 @@ test('no credentials makes no API calls',async()=>{
   for(const provider of [Y])assert.equal((await provider.collect([],{fetcher})).provider.status,'not_configured');
 });
 test('YouTube handles concurrent streams, upcoming, archive, ordinary upload and ownership',async()=>{
-  const now='2026-11-17T11:04:00.000Z';
+  const now='2026-11-17T10:04:00.000Z';
   let searches=0;const fetcher=async url=>{
     const u=new URL(url),route=u.pathname.split('/').pop();
     if(route==='search'){searches++;return reply({items:[{id:{videoId:'a'}},{id:{videoId:'b'}},{id:{videoId:'c'}}]});}
@@ -28,7 +28,7 @@ test('YouTube handles concurrent streams, upcoming, archive, ordinary upload and
   };
   const result=await Y.collect([youtube],{key:'test-secret',now,fetcher});
   assert.deepEqual(result.streams.map(s=>s.status).sort(),['archive','live','live','upcoming']);
-  assert.equal(searches,2);assert.ok(result.checks.every(c=>c.status==='ok'));
+  assert.equal(searches,1);assert.equal(result.checks.find(c=>c.kind==='live').status,'ok');assert.equal(result.checks.find(c=>c.kind==='archive').status,'ok');
   searches=0;await Y.collect([youtube],{key:'test-secret',state:result.state,now,fetcher});assert.equal(searches,0);
 });
 test('YouTube unresolved IDs are not guessed and failures remain errors',async()=>{

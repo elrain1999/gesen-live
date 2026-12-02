@@ -20,36 +20,37 @@ async function collect({now,state={},channels=small,status=200,known,allowance=2
  return {result,calls,waits};
 }
 
-test('upcoming discovery follows JST even hours in the first 15-minute update window',async()=>{
- for(const [now,expected] of [['2026-12-01T02:10:00+09:00',1],['2026-12-01T03:10:00+09:00',0],
-  ['2026-12-01T02:15:00+09:00',0],['2026-12-01T18:04:00+09:00',1],['2026-12-01T18:07:00+09:00',1],
-  ['2026-12-01T18:19:00+09:00',0],['2026-12-01T00:10:00+09:00',1],['2026-11-30T23:49:00+09:00',0]]){
-  const r=await collect({now,state:skipLive(small,now)});
-  assert.equal(r.calls.filter(c=>c.kind==='upcoming').length,expected,now);
+test('upcoming discovery preserves 12 even-hour JST windows; other frames stay live',async()=>{
+ for(const [now,kind] of [['2026-12-01T14:10:00+09:00','upcoming'],['2026-12-01T14:32:00+09:00','live'],
+  ['2026-12-01T02:10:00+09:00','upcoming'],['2026-12-01T13:10:00+09:00','live'],['2026-12-01T15:10:00+09:00','live'],
+  ['2026-12-01T16:10:00+09:00','upcoming'],['2026-12-01T17:04:00+09:00','live'],['2026-12-01T18:04:00+09:00','upcoming'],['2026-12-01T18:14:00+09:00','live'],
+  ['2026-12-01T00:10:00+09:00','upcoming'],['2026-11-30T23:54:00+09:00','live']]){
+  const r=await collect({now});
+  const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1,now);assert.equal(searches[0].kind,kind,now);
+  assert.equal(r.result.telemetry.search.live_requests,Number(kind==='live'));
+  assert.equal(r.result.telemetry.search.upcoming_requests,Number(kind==='upcoming'));
+  assert.equal(r.result.telemetry.search.succeeded,1);
  }
 });
-test('only one upcoming query is admitted per window across repeated collections; a later window rotates channels',async()=>{
- const now='2026-11-30T20:04:00+09:00';
- const first=await collect({now,state:skipLive(small,now)});
+test('only one upcoming query is attempted per even-hour window; the next window rotates channels',async()=>{
+ const now='2026-11-30T14:10:00+09:00';
+ const first=await collect({now});
  assert.equal(first.calls.filter(c=>c.kind==='upcoming').length,1);
- const second=await collect({now:'2026-11-30T20:11:00+09:00',state:first.result.state});
+ const second=await collect({now:'2026-11-30T14:11:00+09:00',state:first.result.state});
  assert.equal(second.calls.filter(c=>c.resource==='search').length,0);
- const later=await collect({now:'2026-11-30T22:04:00+09:00',state:second.result.state});
+ assert.ok(second.result.telemetry.search.skipped.includes('upcoming_frame_already_attempted'));
+ const later=await collect({now:'2026-11-30T16:10:00+09:00',state:second.result.state});
  assert.equal(later.calls.filter(c=>c.kind==='upcoming').length,1);
  assert.notEqual(later.calls.find(c=>c.kind==='upcoming').channel,first.calls.find(c=>c.kind==='upcoming').channel);
- const midnight=await collect({now:'2026-12-01T00:10:00+09:00',state:later.result.state});
- assert.equal(midnight.calls.filter(c=>c.kind==='upcoming').length,1);
- assert.equal(midnight.result.state.last_upcoming_search_slot,'2026-12-01T00');
 });
-test('live searches keep their existing priority and full run budget even inside an upcoming window',async()=>{
- for(const now of ['2026-11-30T20:04:00+09:00','2026-11-30T21:04:00+09:00']){
-  const r=await collect({now});
-  assert.equal(r.calls.filter(c=>c.kind==='live').length,2);
-  assert.equal(r.calls.filter(c=>c.kind==='upcoming').length,0);
-  assert.equal(r.result.state.last_upcoming_search_slot,undefined);
+test('all allowances, including oversized manual allowances, admit at most one combined live/upcoming attempt',async()=>{
+ for(const now of ['2026-11-30T14:10:00+09:00','2026-11-30T20:04:00+09:00','2026-11-30T20:14:00+09:00'])for(const allowance of [0,1,2,80]){
+  const r=await collect({now,allowance});
+  assert.equal(r.calls.filter(c=>c.resource==='search').length,Number(allowance>0));
+  assert.equal(r.result.telemetry.search.live_requests+r.result.telemetry.search.upcoming_requests,Number(allowance>0));
  }
 });
-test('known schedules still transition to live and archive, with viewer updates, outside discovery windows',async()=>{
+test('known schedules still transition to live and archive, with viewer updates, outside discovery frames',async()=>{
  const now='2026-12-01T03:10:00+09:00';
  for(const known of ['live','archive']){
   const r=await collect({now,known,state:skipLive(small,now)});
@@ -59,36 +60,47 @@ test('known schedules still transition to live and archive, with viewer updates,
   if(known==='live')assert.equal(r.result.streams[0].concurrent_viewers,123);
  }
 });
-test('429 retries keep 60-second spacing and the 80-attempt ceiling; failure does not reopen the same window',async()=>{
- const now='2026-11-30T20:04:00+09:00';
- const first=await collect({now,state:skipLive(small,now),status:429});
- const searches=first.calls.filter(c=>c.resource==='search');
- assert.equal(searches.length,2);assert.ok(searches[1].at-searches[0].at>=60000);
- assert.equal(first.result.telemetry.endpoints.search.retries,1);
- const repeat=await collect({now:'2026-11-30T20:11:00+09:00',state:first.result.state,status:429});
- assert.equal(repeat.calls.filter(c=>c.resource==='search').length,0);
- const near=await collect({now,state:{...skipLive(small,now),search_used:79},status:429});
+test('429 response counting is exact, no search retry, cooldown survives, and the 80-attempt ceiling holds',async()=>{
+ const now='2026-11-30T14:10:00+09:00';
+ const first=await collect({now,status:429});
+ assert.equal(first.calls.filter(c=>c.resource==='search').length,1);
+ assert.equal(first.result.telemetry.endpoints.search.retries,0);
+ assert.equal(first.result.telemetry.search.http_429,1);assert.equal(first.result.telemetry.search.succeeded,0);
+ assert.equal(first.result.telemetry.http_429[0].reason,'rateLimitExceeded');assert.ok(first.result.state.cooldowns.search);
+ const repeat=await collect({now:'2026-11-30T14:11:00+09:00',state:first.result.state,status:429});
+ assert.equal(repeat.calls.filter(c=>c.resource==='search').length,0);assert.equal(repeat.result.telemetry.search.http_429,0);
+ const near=await collect({now,state:{day:Y.quotaDay(now),search_used:79},status:429});
  assert.equal(near.calls.filter(c=>c.resource==='search').length,1);assert.equal(near.result.state.search_used,80);
- const stopped=await collect({now:'2026-11-30T22:04:00+09:00',state:near.result.state});
- assert.equal(stopped.calls.filter(c=>c.resource==='search').length,0);
- assert.ok(stopped.waits.every(n=>n<60000));
+ const stopped=await collect({now:'2026-11-30T16:10:00+09:00',state:near.result.state});
+ assert.equal(stopped.calls.filter(c=>c.resource==='search').length,0);assert.ok(stopped.result.telemetry.search.skipped.includes('daily_limit'));
+ assert.ok(first.waits.every(n=>n<60000));
 });
-test('normal PT-day simulation keeps 58 live searches: winter 66 total, summer 65, with JST windows fixed',async t=>{
- for(const [start,hours] of [[Date.parse('2026-11-30T08:00:00Z'),[2,4,6,8,10,12,14,16]],[Date.parse('2026-07-01T07:00:00Z'),[2,4,6,8,10,12,14]]]){
- let state={uploads:uploaded(all)},updates=0;
- const searches=[],playlists=[];
+test('winter and summer PT-day simulation: 59 collections, 47 live plus 12 upcoming',async t=>{
+ for(const start of [Date.parse('2026-11-30T08:00:00Z'),Date.parse('2026-07-01T07:00:00Z')]){
+ let state={uploads:uploaded(all)},updates=0;const searches=[],playlists=[];
  for(let offset=0;offset<1440;offset++){
   const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
-  if(!(hour>=17?minute%15===4:minute===10))continue;
+  if(!(hour>=17?minute%10===4:minute===10))continue;
   const now=new Date(at).toISOString(),r=await collect({now,state,channels:all,allowance:Y.searchRunLimit(now)});state=r.result.state;updates++;
-  searches.push(...r.calls.filter(c=>c.resource==='search').map(c=>({...c,now})));
-  playlists.push(...r.calls.filter(c=>c.resource==='playlistItems'));
+  searches.push(...r.calls.filter(c=>c.resource==='search').map(c=>({...c,now})));playlists.push(...r.calls.filter(c=>c.resource==='playlistItems'));
  }
  const live=searches.filter(c=>c.kind==='live'),upcoming=searches.filter(c=>c.kind==='upcoming');
- assert.equal(updates,45);assert.equal(live.length,58);assert.equal(new Set(live.map(c=>c.channel)).size,58);
- assert.equal(upcoming.length,hours.length);assert.equal(searches.length,58+hours.length);assert.equal(state.search_used,58+hours.length);
- assert.equal(playlists.length,58*45);
- assert.deepEqual(upcoming.map(c=>new Date(Date.parse(c.now)+9*3600000).getUTCHours()),hours);
+ assert.equal(updates,59);assert.equal(live.length,47);assert.equal(new Set(live.map(c=>c.channel)).size,47);
+ assert.equal(upcoming.length,12);assert.equal(searches.length,59);assert.equal(state.search_used,59);assert.equal(playlists.length,58*59);
+ assert.deepEqual(upcoming.map(c=>new Date(Date.parse(c.now)+9*3600000).getUTCHours()).sort((a,b)=>a-b),[0,2,4,6,8,10,12,14,16,18,20,22]);
  t.diagnostic(JSON.stringify({updates,live:live.length,upcoming:upcoming.length,total:searches.length,playlists:playlists.length}));
  }
+});
+
+test('live rotation covers all 58 approved channels across two PT days without adding searches',async()=>{
+ let state={uploads:uploaded(all)};const selected=new Set();let upcoming=0;
+ const start=Date.parse('2026-12-01T08:00:00Z');
+ for(let offset=0;offset<2880;offset++){
+  const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
+  if(!(hour>=17?minute%10===4:minute===10))continue;
+  const now=new Date(at).toISOString(),r=await collect({now,state,channels:all});state=r.result.state;
+  const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1);
+  if(searches[0].kind==='live')selected.add(searches[0].channel);else upcoming++;
+ }
+ assert.equal(selected.size,58);assert.equal(upcoming,24);
 });

@@ -33,6 +33,8 @@ async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Dat
     catch(error){update={streams:[],checks:channels.flatMap(c=>['live','upcoming','archive'].map(kind=>({channel_id:c.record_id,kind,status:'error',checked_at:now,...failure(error)}))),provider:{status:'error',message:'取得に失敗しました。配信していないことを意味しません。'}};}
     result.streams.push(...merge(previous.streams,update,channels,now));result.checks.push(...update.checks);result.providers[name]=update.provider;
     result.resolutions.push(...(update.resolutions||[]));result.telemetry[name]=update.telemetry||{};
+    if(update.telemetry?.daily)update.telemetry.daily.shared_reserved=/^\d+$/.test(env.YOUTUBE_SEARCH_RESERVED||'')?Number(env.YOUTUBE_SEARCH_RESERVED):null;
+    if(env.YOUTUBE_SEARCH_REASON&&update.telemetry?.search)update.telemetry.search.reservation_reason=env.YOUTUBE_SEARCH_REASON;
     if(update.state)state[name]=update.state;
     const checkCounts={};
     const liveCounts={ok:0,partial:0,deferred:0,error:0};

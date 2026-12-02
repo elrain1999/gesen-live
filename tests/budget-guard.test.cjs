@@ -26,11 +26,11 @@ function mockLedger(initial){
  return {fetcher,calls,get state(){return state;}};
 }
 const options=mock=>({token:'sentinel-secret',repository:'elrain1999/gesen-live',now,fetcher:mock.fetcher});
-test('parallel Worker, schedule, manual and push share a CAS reservation; retry consumes its reservation',async()=>{
+test('parallel Worker, schedule, manual and push share a CAS reservation; one attempt is reserved per frame',async()=>{
  const mock=mockLedger({day:Y.quotaDay(now),used:0,slots:[]});
  const results=await Promise.all(Array.from({length:4},()=>reserve(options(mock))));
- assert.equal(results.reduce((n,r)=>n+r.allowed,0),2);
- assert.equal(mock.state.used,2);
+ assert.equal(results.reduce((n,r)=>n+r.allowed,0),1);
+ assert.equal(mock.state.used,1);
  assert.equal(results.filter(r=>r.reason==='slot_already_reserved').length,3);
  assert.doesNotMatch(JSON.stringify(mock.state),/sentinel-secret/);
 });
@@ -47,30 +47,30 @@ test('near limit reserves only remaining attempts and missing/corrupt ledger sto
 test('PT midnight resets ledger and summer reset uses Los Angeles daylight saving',async()=>{
  const mock=mockLedger({day:'2026-11-24',used:80,slots:[]});
  assert.equal((await reserve({...options(mock),now:'2026-11-25T07:59:59Z'})).allowed,0);
- assert.equal((await reserve({...options(mock),now:'2026-11-25T08:00:00Z'})).allowed,2);
+ assert.equal((await reserve({...options(mock),now:'2026-11-25T08:00:00Z'})).allowed,1);
  assert.equal(mock.state.day,'2026-11-25');
  assert.equal(Y.quotaDay('2026-07-01T06:59:59Z'),'2026-06-30');
  assert.equal(Y.quotaDay('2026-07-01T07:00:00Z'),'2026-07-01');
 });
-test('normal 17 hourly and 28 evening slots reserve 73 attempts in one PT day',async()=>{
+test('normal 17 hourly and 42 evening slots reserve 59 attempts in one PT day',async()=>{
  const mock=mockLedger({day:'2026-11-25',used:0,slots:[]});
  let total=0;
  for(let minute=0;minute<1440;minute++){
   const time=new Date(Date.parse('2026-11-25T08:00:00Z')+minute*60000);
   const hour=new Date(time.getTime()+9*3600000).getUTCHours();
-  if(hour>=17?time.getUTCMinutes()%15===4:time.getUTCMinutes()===10)
+  if(hour>=17?time.getUTCMinutes()%10===4:time.getUTCMinutes()===10)
    total+=(await reserve({...options(mock),now:time.toISOString()})).allowed;
  }
- assert.equal(total,73);assert.equal(mock.state.used,73);
+ assert.equal(total,59);assert.equal(mock.state.used,59);
 });
-test('cache loss and many manual runs never resurrect more than 80 shared attempts',async()=>{
+test('cache loss and minute-by-minute manual runs cannot create extra hourly/ten-minute reservations',async()=>{
  const mock=mockLedger({day:Y.quotaDay(now),used:0,slots:[]});let total=0;
- for(let i=0;i<56;i++)total+=(await reserve({...options(mock),now:new Date(Date.parse('2026-11-25T08:00Z')+i*900000).toISOString()})).allowed;
- assert.equal(total,80);assert.equal(mock.state.used,80);
+ for(let i=0;i<1440;i++)total+=(await reserve({...options(mock),now:new Date(Date.parse('2026-11-25T08:00Z')+i*60000).toISOString()})).allowed;
+ assert.equal(total,59);assert.equal(mock.state.used,59);
 });
-test('normal/daytime/near-limit/429 retries obey allowances while non-search still works',async()=>{
+test('normal/daytime/near-limit/429 obey the one-attempt ceiling while non-search still works',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id);
- for(const [time,used,allowance,status,expected] of [['2026-11-25T11:04Z',0,2,200,2],['2026-11-25T00:00Z',0,2,200,1],[now,79,2,429,1],[now,0,2,429,2],[now,0,0,200,0]]){
+ for(const [time,used,allowance,status,expected] of [['2026-11-25T11:04Z',0,2,200,1],['2026-11-25T00:00Z',0,2,200,1],[now,79,2,429,1],[now,0,2,429,1],[now,0,0,200,0]]){
   const calls=[];
   const result=await Y.collect([channel],{key:'fixture',now:time,searchAllowance:allowance,state:{day:Y.quotaDay(time),search_used:used,uploads:{[channel.youtube_channel_id]:{playlist:'uploads'}}},fetcher:async url=>{
    const route=new URL(url).pathname.split('/').pop();calls.push(route);
@@ -110,5 +110,41 @@ test('a reservation from yesterday cannot authorize calls after collection start
  await Y.collect([channel],{key:'fixture',now:'2026-11-25T08:00:00Z',searchAllowance:2,reservationDay:'2026-11-24',fetcher:async url=>{
   const u=new URL(url);routes.push(u.pathname.split('/').pop());return {ok:true,status:200,json:async()=>({items:[]})};
  }});
+ assert.ok(!routes.includes('search'));
+});
+
+
+test('migration honors legacy 15-minute reservations and new ten-minute frames are independent',async()=>{
+ const at=Date.parse('2026-12-02T08:14:00Z'),day=Y.quotaDay(new Date(at).toISOString());
+ const mock=mockLedger({day,used:2,slots:[String(Math.floor(at/900000))]});
+ const blocked=await reserve({...options(mock),now:new Date(at).toISOString()});
+ assert.equal(blocked.allowed,0);assert.equal(blocked.reason,'slot_already_reserved');
+ const next=await reserve({...options(mock),now:'2026-12-02T08:24:00Z'});assert.equal(next.allowed,1);assert.equal(next.used,3);
+ assert.equal((await reserve({...options(mock),now:'2026-12-02T08:27:00Z'})).allowed,0);
+ assert.equal((await reserve({...options(mock),now:'2026-12-02T08:34:00Z'})).allowed,1);
+});
+test('search pacing crossing PT midnight never sends or counts an unauthorized HTTP request',async()=>{
+ const channel=production().channels.find(c=>c.youtube_channel_id);
+ const now='2026-12-02T07:59:59.900Z';let time=Date.parse(now),searches=0;
+ const result=await Y.collect([channel],{key:'fixture',now,clock:()=>time,pause:async n=>{time+=n;},state:{last_search_started_at:now,uploads:{[channel.youtube_channel_id]:{playlist:'u'}}},fetcher:async url=>{
+  if(new URL(url).pathname.endsWith('/search'))searches++;
+  return {ok:true,status:200,json:async()=>({items:[]})};
+ }});
+ assert.equal(searches,0);assert.equal(result.telemetry.search_requests,0);assert.equal(result.state.search_used,0);
+ assert.ok(result.telemetry.search.skipped.includes('pt_day_changed_before_request'));
+});
+
+test('a reservation cannot move into another ten-minute frame during startup or request pacing',async()=>{
+ const channel=production().channels.find(c=>c.youtube_channel_id),{collectionSlot}=require('../scripts/collection-schedule.cjs');
+ const now='2026-12-02T08:09:59.900Z',routes=[];
+ for(const startup of [true,false]){
+  let time=Date.parse(now);
+  const result=await Y.collect([channel],{key:'fixture',now:startup?'2026-12-02T08:10:00Z':now,
+   reservationSlot:collectionSlot(time),clock:()=>time,pause:async n=>{time+=n;},state:{last_search_started_at:now,uploads:{[channel.youtube_channel_id]:{playlist:'u'}}},fetcher:async url=>{
+    routes.push(new URL(url).pathname.split('/').pop());return {ok:true,status:200,json:async()=>({items:[]})};
+   }});
+  assert.equal(result.telemetry.search_requests,0);
+  assert.ok(result.telemetry.search.skipped.includes(startup?'reservation_frame_mismatch':'collection_frame_changed_before_request'));
+ }
  assert.ok(!routes.includes('search'));
 });

@@ -12,7 +12,7 @@ on:
   schedule:
     # UTC 15–23 and 00–07 = JST 00–16; UTC 08–14 = JST 17–23.
     - cron: '10 0-7,15-23 * * *'
-    - cron: '7,22,37,52 8-14 * * *'
+    - cron: '7,17,27,37,47,57 8-14 * * *'
     # Extra opportunity on the same scheduler. Collect only when Pages is stale.
     - cron: '32 * * * *'
 permissions:

@@ -1,22 +1,23 @@
 const {setTimeout:delay}=require('node:timers/promises');
 const {request,failure,APIError}=require('./http.cjs');
+const {collectionSlot}=require('../collection-schedule.cjs');
 
 const dailySearchLimit=80;
 const pendingEndMaxAge=2*3600000;
 const kinds=['live','upcoming','archive'];
 const quotaDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
-const searchRunLimit=now=>new Date(Date.parse(now)+9*3600000).getUTCHours()>=17?2:1;
-// Match the first existing update window of every even JST hour (:10 daytime,
-// :04/:07 evening). Live searches keep priority and their existing run budget.
+const searchRunLimit=()=>1;
+// Keep the existing two-hour JST discovery opportunities. Each designated
+// frame uses its sole attempt for upcoming; all other frames scan live.
 const upcomingSearchSlot=now=>{
   const jst=new Date(Date.parse(now)+9*3600000);
-  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()<15?jst.toISOString().slice(0,13):null;
+  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()<(jst.getUTCHours()>=17?10:15)?jst.toISOString().slice(0,13):null;
 };
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);
 const batches=(ids)=>Array.from({length:Math.ceil(ids.length/50)},(_,i)=>ids.slice(i*50,i*50+50));
 
-function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchInterval}) {
+function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchInterval,reservationSlot}) {
   const blocked=new Map();
   const retried=new Set();
   const deferred=error=>Object.assign(new APIError(error.message),error,{deferred:true});
@@ -39,12 +40,10 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
     }
     if(resource==='search'&&(next.search_used>=dailySearchLimit||telemetry.search_requests>=Math.min(runLimit,runBudget)))return null;
     const isSearch=resource==='search';
-    const retries=retried.has(resource)?0:isSearch?1:2;
+    const retries=isSearch||retried.has(resource)?0:2;
     for(let retry=0;;retry++){
       if(resource==='search'&&(next.search_used>=dailySearchLimit||telemetry.search_requests>=Math.min(runLimit,runBudget)))return null;
-      if(resource==='search'){
-        next.search_used++;telemetry.search_requests++;
-      }else{
+      if(resource!=='search'){
         if(next.rest_used>=8000){
           const error=new APIError('API_LOCAL_DAILY_LIMIT');
           error.category='quota';error.endpoint=resource;fatal=error;throw deferred(error);
@@ -54,7 +53,9 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
       const pacingWait=Math.max(telemetry.requests?120:0,isSearch?nextSearchAt-clock():0);
       if(pacingWait>0)await pause(pacingWait);
       // A retry/startup delay must not spend a reservation from the previous PT day.
-      if(isSearch&&quotaDay(clock())!==next.day)return null;
+      if(isSearch&&quotaDay(clock())!==next.day){telemetry.search.skipped.push('pt_day_changed_before_request');return null;}
+      if(isSearch&&collectionSlot(clock())!==reservationSlot){telemetry.search.skipped.push('collection_frame_changed_before_request');return null;}
+      if(isSearch){next.search_used++;telemetry.search_requests++;}
       stats.requests++;
       if(retry)stats.retries++;
       try{
@@ -62,6 +63,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
           const started=clock();
           nextSearchAt=started+searchInterval;
           next.last_search_started_at=new Date(started).toISOString();
+          telemetry.search[params.eventType+'_requests']++;
         }
         const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock});
         if(!Array.isArray(data?.items))throw new APIError('API_INVALID_SHAPE');
@@ -88,7 +90,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
         stats.rate_limits++;
         const required=Math.max(0,(Date.parse(error.retry_at)||0)-clock());
         retried.add(resource);
-        // Search gets one delayed retry per run. Longer server waits carry over to the next run.
+        // Search never retries inside the one-attempt frame; carry its cooldown forward.
         const wait=Math.max(required,isSearch?10000:1000*2**retry);
         const maxWait=isSearch?15000:3000;
         if(retry<retries&&wait<=maxWait&&(!record||(next.search_used<dailySearchLimit&&telemetry.search_requests<Math.min(runLimit,runBudget)))){
@@ -156,17 +158,22 @@ function groupCandidates(rows,kind){
 async function collect(channels,{key,previous=[],state={},now=new Date().toISOString(),fetcher=fetch,
   searchAllowance=fetcher===fetch?Number(process.env.YOUTUBE_SEARCH_ALLOWANCE||0):undefined,
   reservationDay=fetcher===fetch?process.env.YOUTUBE_SEARCH_DAY:quotaDay(now),
+  reservationSlot=fetcher===fetch?process.env.YOUTUBE_SEARCH_SLOT:collectionSlot(Date.parse(now)),
   pause=fetcher===fetch?delay:async()=>{},clock=fetcher===fetch?Date.now:()=>Date.parse(now)}={}) {
   const streams=[],checks=[],verified_ids=[],resolutions=[];
-  const telemetry={requests:0,search_requests:0,recovered:0,failed_responses:{},endpoints:{},http_429:[]};
+  const telemetry={requests:0,search_requests:0,recovered:0,failed_responses:{},endpoints:{},http_429:[],
+    search:{live_requests:0,upcoming_requests:0,succeeded:0,http_429:0,skipped:[]}};
   const day=quotaDay(now);
   const sameDay=state.day===day;
   const next={...state,day,search_used:sameDay?state.search_used||0:0,rest_used:sameDay?state.rest_used||0:0,
     searched:sameDay?[...(state.searched||[])]:[],search_cursor:sameDay?{...state.search_cursor}:{},identifiers:{...state.identifiers},known:{...state.known},
     uploads:{...state.uploads},cooldowns:{...state.cooldowns},last_success:{...state.last_success}};
-  if(!key)return {streams,checks:channels.flatMap(c=>kinds.map(kind=>({channel_id:c.record_id,kind,status:'not_configured',category:'auth',checked_at:now}))),verified_ids,resolutions,telemetry,state:next,provider:{status:'not_configured',message:'APIキー未設定のため配信情報は未取得'}};
-  const runBudget=reservationDay!==day?0:Math.min(searchRunLimit(now),searchAllowance===undefined?searchRunLimit(now):Number.isInteger(searchAllowance)&&searchAllowance>=0?searchAllowance:0);
-  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchInterval:searchRunLimit(now)===2?60000:1000});
+  if(!key){telemetry.search.skipped.push('api_key_missing');return {streams,checks:channels.flatMap(c=>kinds.map(kind=>({channel_id:c.record_id,kind,status:'not_configured',category:'auth',checked_at:now}))),verified_ids,resolutions,telemetry,state:next,provider:{status:'not_configured',message:'APIキー未設定のため配信情報は未取得'}};}
+  const reservationMismatch=reservationDay!==day?'reservation_day_mismatch':reservationSlot!==collectionSlot(Date.parse(now))?'reservation_frame_mismatch':null;
+  const runBudget=reservationMismatch?0:Math.min(searchRunLimit(now),searchAllowance===undefined?searchRunLimit(now):Number.isInteger(searchAllowance)&&searchAllowance>=0?searchAllowance:0);
+  if(!runBudget)telemetry.search.skipped.push(reservationMismatch||'no_shared_allowance');
+  if(next.search_used>=dailySearchLimit)telemetry.search.skipped.push('daily_limit');
+  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,reservationSlot,searchInterval:new Date(Date.parse(now)+9*3600000).getUTCHours()>=17?60000:1000});
   const pendingEnd=state.pending_end||{};
   const nowMs=Date.parse(now);
   next.pending_end={};
@@ -236,10 +243,15 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
     return latest>=Date.parse(now)-6*3600000?latest:0;
   };
 
-  // A dedicated live scan takes precedence over every upcoming search.
+  // Reserve the existing even-hour discovery frames for upcoming; otherwise scan live.
   const upcomingSlot=upcomingSearchSlot(now);
-  for(const [kind,limit] of [['live',runBudget],['upcoming',runBudget-telemetry.search_requests]]){
-    if(kind==='upcoming'&&(!upcomingSlot||next.last_upcoming_search_slot===upcomingSlot))continue;
+  const upcomingFrame=!!upcomingSlot;
+  const phases=upcomingFrame?['upcoming']:['live'];
+  if(!upcomingFrame)telemetry.search.skipped.push('upcoming_outside_designated_frame');
+  else telemetry.search.skipped.push('live_reserved_for_upcoming');
+  for(const kind of phases){
+    if(kind==='upcoming'&&next.last_upcoming_search_slot===upcomingSlot){telemetry.search.skipped.push('upcoming_frame_already_attempted');continue;}
+    const limit=runBudget;
     const start=telemetry.search_requests;
     const index=eligible.findIndex(r=>r.channel.record_id===next.search_cursor[kind]);
     const rotation=index<0?0:index+1;
@@ -263,7 +275,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
         if(result&&row!==priority)next.search_cursor[kind]=row.channel.record_id;
         for(const item of result?.items||[])if(item.id?.videoId)row.candidates.add(item.id.videoId);
       }catch(error){row.discovery[kind]={error};}
-      // One discovery query per window; its existing bounded retry is still allowed.
+      // A failed query also consumes this discovery window; no same-frame retry.
       if(kind==='upcoming'&&(telemetry.endpoints.search?.requests||0)>before){
         next.last_upcoming_search_slot=upcomingSlot;
         break;
@@ -272,6 +284,14 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
     await verifyVideos(groupCandidates(eligible,'candidates'),api,details,failed);
   }
 
+  if(!telemetry.search_requests){
+    if(next.search_quota_day===day)telemetry.search.skipped.push('search_quota_exhausted');
+    else if(Date.parse(next.cooldowns.search?.until)>clock())telemetry.search.skipped.push('search_cooldown');
+    else if(runBudget&&next.search_used<dailySearchLimit&&!telemetry.search.skipped.includes('upcoming_frame_already_attempted'))telemetry.search.skipped.push('no_uncached_eligible_channel');
+  }else telemetry.search.skipped.push('run_limit_reached');
+  telemetry.search.skipped=[...new Set(telemetry.search.skipped)];
+  telemetry.search.succeeded=telemetry.endpoints.search?.succeeded||0;
+  telemetry.search.http_429=telemetry.http_429.filter(e=>e.method==='search.list').length;
   telemetry.daily={pt_day:day,search_requests:next.search_used,local_search_limit:dailySearchLimit,other_requests:next.rest_used};
   for(const row of rows){
     const c=row.channel;
