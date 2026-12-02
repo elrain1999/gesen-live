@@ -28,7 +28,7 @@ test('YouTube handles concurrent streams, upcoming, archive, ordinary upload and
   };
   const result=await Y.collect([youtube],{key:'test-secret',now,fetcher});
   assert.deepEqual(result.streams.map(s=>s.status).sort(),['archive','live','live','upcoming']);
-  assert.equal(searches,2);assert.ok(result.checks.every(c=>c.status==='ok'));
+  assert.equal(searches,1);assert.equal(result.checks.find(c=>c.kind==='live').status,'ok');assert.equal(result.checks.find(c=>c.kind==='archive').status,'ok');
   searches=0;await Y.collect([youtube],{key:'test-secret',state:result.state,now,fetcher});assert.equal(searches,0);
 });
 test('YouTube unresolved IDs are not guessed and failures remain errors',async()=>{

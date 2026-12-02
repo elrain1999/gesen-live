@@ -44,17 +44,17 @@ test('A: successful :06 cache prevents :10 duplicate acquisition in the same hou
  assert.equal(await mode(snapshot(first),later),'skip');
  assert.equal(await mode(snapshot(first),later,snapshot(first-60*minute)),'reuse');
 });
-test('A: the early boundary exception expires at 5 minutes; ordinary limits stay 50/12 minutes',async()=>{
+test('A: the early boundary exception expires at 5 minutes; ordinary limits stay 50/8 minutes',async()=>{
  const first=ms('2026-11-28T22:06:00Z');
  assert.equal(await mode(snapshot(first),first+5*minute-1),'skip');
  assert.equal(await mode(snapshot(first),first+5*minute),'fetch');
- const night=ms('2026-11-29T08:15:00Z');
- assert.equal(await mode(snapshot(night),night+12*minute-1),'skip');
- assert.equal(await mode(snapshot(night),night+12*minute),'fetch');
+ const night=ms('2026-11-29T08:10:00Z');
+ assert.equal(await mode(snapshot(night),night+8*minute-1),'skip');
+ assert.equal(await mode(snapshot(night),night+8*minute),'fetch');
  assert.equal(await mode(snapshot(ms('2026-11-28T22:11Z')),ms('2026-11-28T22:59Z')),'skip');
 });
-test('A: a different hourly/15-minute slot, midnight and the day/evening transition always fetch',async()=>{
- for(const [a,b] of [['2026-11-28T22:59Z','2026-11-28T23:00Z'],['2026-11-29T08:14Z','2026-11-29T08:15Z'],
+test('A: a different hourly/10-minute slot, midnight and the day/evening transition always fetch',async()=>{
+ for(const [a,b] of [['2026-11-28T22:59Z','2026-11-28T23:00Z'],['2026-11-29T08:19Z','2026-11-29T08:20Z'],
   ['2026-11-29T14:49Z','2026-11-29T15:10Z'],['2026-11-29T07:59Z','2026-11-29T08:00Z']])
   assert.equal(await mode(snapshot(ms(a)),ms(b)),'fetch',a+' -> '+b);
 });
@@ -107,17 +107,10 @@ test('A: after a search failure the next admitted search can recover within the 
  assert.equal(sameSlot.calls.filter(c=>c.resource==='search').length,0);
  assert.ok(sameSlot.calls.some(c=>c.resource==='playlistItems'));
 });
-test('B: two night searches start >=60 seconds apart, response time counts toward the interval',async()=>{
- const run=runVideo({searchDuration:7000});const result=await run.done;
- const searches=run.calls.filter(c=>c.resource==='search');
- assert.equal(searches.length,2);assert.ok(searches[1].at-searches[0].at>=minute);
- assert.ok(run.timer.waits.some(n=>n>=52000&&n<minute));
- assert.equal(result.telemetry.search_requests,2);assert.equal(result.state.search_used,2);
-});
-test('B: video work can consume the interval and does not receive the search delay',async()=>{
- const run=runVideo({candidate:true,videoDuration:65000});await run.done;
+test('B: one night search only; video detail work is not delayed by search pacing',async()=>{
+ const run=runVideo({candidate:true,searchDuration:7000,videoDuration:65000});const result=await run.done;
  const searches=run.calls.filter(c=>c.resource==='search'),video=run.calls.find(c=>c.resource==='videos');
- assert.equal(searches.length,2);assert.ok(searches[1].at-searches[0].at>=minute);
+ assert.equal(searches.length,1);assert.equal(result.telemetry.search_requests,1);
  assert.ok(video.at-searches[0].at<minute);
  assert.ok(!run.timer.waits.some(n=>n>=minute));
 });
@@ -127,15 +120,12 @@ test('B: no search means no long wait on cached tickets, zero allowance or the d
   assert.equal(run.calls.filter(c=>c.resource==='search').length,0);assert.ok(run.timer.waits.every(n=>n<1000));
  }
 });
-test('B: 429 retries once within the same two-attempt budget and respects the 60-second start interval',async()=>{
- for(const secondStatus of [200,429]){
-  const run=runVideo({searchStatus:429,secondStatus,searchDuration:5000});const result=await run.done;
-  const calls=run.calls.filter(c=>c.resource==='search');
-  assert.equal(calls.length,2);assert.ok(calls[1].at-calls[0].at>=minute);
-  assert.equal(result.telemetry.endpoints.search.retries,1);assert.equal(result.state.search_used,2);
-  assert.ok(result.telemetry.http_429[0].backoff_elapsed_ms>=55000);
-  assert.equal(result.telemetry.endpoints.search.retry_succeeded,Number(secondStatus===200));
- }
+test('B: search 429 uses the only attempt and defers without same-run retry or long wait',async()=>{
+ const run=runVideo({searchStatus:429,searchDuration:5000});const result=await run.done;
+ assert.equal(run.calls.filter(c=>c.resource==='search').length,1);
+ assert.equal(result.telemetry.endpoints.search.retries,0);assert.equal(result.state.search_used,1);
+ assert.equal(result.telemetry.http_429[0].backoff_elapsed_ms,0);
+ assert.ok(run.timer.waits.every(n=>n<minute));assert.ok(result.state.cooldowns.search);
 });
 test('B: a long Retry-After remains deferred, and daytime does not gain 60-second waits',async()=>{
  const night=runVideo({searchStatus:429,retryAfter:120});const limited=await night.done;
@@ -144,15 +134,15 @@ test('B: a long Retry-After remains deferred, and daytime does not gain 60-secon
  const day=runVideo({start:'2026-11-29T00:10Z',searchStatus:429,allowance:1});await day.done;
  assert.equal(day.calls.filter(c=>c.resource==='search').length,1);assert.ok(day.timer.waits.every(n=>n<minute));
 });
-test('B: persisted start time spaces separate collectors while normal 15-minute updates incur no extra wait',async()=>{
+test('B: persisted start time spaces separate collectors while normal 10-minute updates incur no extra wait',async()=>{
  const first=runVideo({allowance:1});const result=await first.done;
  const last=Date.parse(result.state.last_search_started_at);
- const next=runVideo({start:iso(last+10000),state:result.state,allowance:1});await next.done;
+ const next=runVideo({start:iso(last+10000),state:{...result.state,searched:[]},allowance:1});await next.done;
  assert.ok(next.calls.find(c=>c.resource==='search').at-last>=minute);
- const later=runVideo({start:iso(last+15*minute),state:result.state,allowance:1});await later.done;
+ const later=runVideo({start:iso(last+10*minute),state:result.state,allowance:1});await later.done;
  assert.ok(later.timer.waits.every(n=>n<minute));
 });
-test('B: mock production-sized collection with two spaced searches completes below the existing 10-minute timeout',async t=>{
+test('B: mock production-sized collection with one search completes below the existing 10-minute timeout',async t=>{
  const timer=clock('2026-11-29T10:00Z'),calls=[],fixtures=channels.map((c,i)=>({...c,youtube_channel_id:c.youtube_channel_id||'UC'+String(i).padStart(22,'0')}));
  const uploads=Object.fromEntries(fixtures.map((c,i)=>[c.youtube_channel_id,{playlist:'p'+i}]));
  const result=await Y.collect(fixtures,{key:'fixture',now:iso(timer.now()),state:{uploads},searchAllowance:2,clock:timer.now,pause:timer.pause,fetcher:async url=>{
@@ -160,11 +150,11 @@ test('B: mock production-sized collection with two spaced searches completes bel
   return reply({items:resource==='playlistItems'?Array.from({length:20},(_,i)=>({contentDetails:{videoId:u.searchParams.get('playlistId')+'-'+i}})):[]});
  }});
  const searches=calls.filter(c=>c.resource==='search');
- assert.equal(searches.length,2);assert.ok(searches[1].at-searches[0].at>=minute);
+ assert.equal(searches.length,1);
  assert.ok(timer.now()-ms('2026-11-29T10:00Z')<10*minute);
  assert.equal(result.telemetry.endpoints.videos.requests,24);assert.equal(result.telemetry.endpoints.playlistItems.requests,58);
  assert.equal(result.telemetry.endpoints.search.retries,0);
- t.diagnostic(JSON.stringify({mock_http_ms:250,elapsed_ms:timer.now()-ms('2026-11-29T10:00Z'),search_gap_ms:searches[1].at-searches[0].at}));
+ t.diagnostic(JSON.stringify({mock_http_ms:250,elapsed_ms:timer.now()-ms('2026-11-29T10:00Z'),searches:searches.length}));
  const workflow=readFileSync('.github/workflows/update.yml','utf8');assert.match(workflow,/timeout-minutes: 10/);
 });
 
@@ -181,5 +171,5 @@ test('public snapshot schema is unchanged; only private fetch-state gains the la
  const published=JSON.parse(readFileSync(path.join(dir,'streams.json'))),state=JSON.parse(readFileSync(path.join(dir,'fetch-state.json')));
  assert.deepEqual(Object.keys(published).sort(),['schema_version','generated_at','last_success_at','streams','checks','providers','resolutions','telemetry'].sort());
  assert.equal(published.last_search_started_at,undefined);assert.ok(Number.isFinite(Date.parse(state.YouTube.last_search_started_at)));
- assert.equal(published.telemetry.YouTube.search_requests,2);assert.equal(published.checks.length,58*3);
+ assert.equal(published.telemetry.YouTube.search_requests,1);assert.equal(published.checks.length,58*3);
 });

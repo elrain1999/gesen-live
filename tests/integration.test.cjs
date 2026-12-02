@@ -63,16 +63,16 @@ test('YouTube daily search budget is 80, spreads calls over runs, rotates covera
  const channels=Array.from({length:80},(_,i)=>({...yt,record_id:'c'+i}));let searchCalls=0;
  const fetcher=async url=>{const route=new URL(url).pathname.split('/').pop();if(route==='search'){searchCalls++;return reply({items:[]});}if(route==='channels')return reply(metadata);return reply({items:[]});};
  let state;
- for(let i=0;i<40;i++){
+ for(let i=0;i<80;i++){
    searchCalls=0;const result=await Y.collect(channels,{key:'x',now,state,fetcher});state=result.state;
-   assert.ok(searchCalls<=2);
+   assert.ok(searchCalls<=1);
  }
  assert.equal(state.search_used,80);
  assert.equal(new Set(state.searched).size,80);
  assert.ok(channels.every(c=>state.searched.includes(c.record_id+':live')));
  searchCalls=0;const rerun=await Y.collect(channels,{key:'x',now,state,fetcher});assert.equal(searchCalls,0);
  const tomorrow=await Y.collect(channels,{key:'x',now:'2026-11-18T10:00:00Z',state:rerun.state,fetcher});
- assert.equal(searchCalls,2);assert.equal(tomorrow.state.searched[0],'c40:live');
+ assert.equal(searchCalls,1);assert.equal(tomorrow.state.searched[0],'c40:live');
  assert.equal(Y.quotaDay('2026-11-18T07:59:59Z'),'2026-11-17');assert.equal(Y.quotaDay('2026-11-18T08:00:00Z'),'2026-11-18');
 });
 test('YouTube fixed ID is resolved only by exact official handle match and source ledger is unchanged',async()=>{
@@ -131,7 +131,7 @@ test('a stopped snapshot hides unconfirmed live cards after 65 minutes without l
  assert.deepEqual(M.streams(snapshot,[yt],Date.parse(now)).map(s=>s.status),['upcoming','archive']);
 });
 
-test('search 429 retries once after a longer delay and leaves recent and known live results usable',async()=>{
+test('search 429 does not retry in the one-attempt frame and leaves recent and known live results usable',async()=>{
  const now='2026-11-17T11:04:00.000Z';
  const calls=[], waits=[];
  const cached=stream(yt,{id:'known',fetched_at:'2026-11-17T09:00:00Z'});
@@ -147,14 +147,14 @@ test('search 429 retries once after a longer delay and leaves recent and known l
  let time=Date.parse(now);
  const first=await Y.collect([yt],{key:'fixture',now,previous:[cached],fetcher,clock:()=>time,
    pause:async ms=>{waits.push(ms);time+=ms;}});
- assert.deepEqual(calls,['videos','channels','playlistItems','videos','search','search']);
- assert.deepEqual(waits.filter(ms=>ms>=1000),[60000]);
- assert.deepEqual(first.telemetry.endpoints.search,{requests:2,rate_limits:2,retries:1,succeeded:0,failed:2,retry_succeeded:0});
+ assert.deepEqual(calls,['videos','channels','playlistItems','videos','search']);
+ assert.deepEqual(waits.filter(ms=>ms>=1000),[]);
+ assert.deepEqual(first.telemetry.endpoints.search,{requests:1,rate_limits:1,retries:0,succeeded:0,failed:1,retry_succeeded:0});
  assert.deepEqual(first.streams.map(s=>s.id),['known','new']);
  assert.equal(first.checks.find(c=>c.kind==='live').status,'error');
  assert.equal(first.checks.find(c=>c.kind==='live').endpoint,'search');
  assert.equal(first.checks.find(c=>c.kind==='archive').status,'ok');
- assert.equal(first.checks.find(c=>c.kind==='upcoming').status,'deferred');
+ assert.equal(first.checks.find(c=>c.kind==='upcoming').status,'partial');
  calls.length=0;
  const second=await Y.collect([yt],{key:'fixture',now,state:first.state,fetcher});
  assert.deepEqual(calls,['videos','playlistItems']);
@@ -240,27 +240,27 @@ test('videos.list cooldown preserves the last observation and recovery archives 
  assert.equal(recovered.state.cooldowns.videos,undefined);
 });
 
-test('a successful 429 retry clears the warning while retaining the failed response count',async()=>{
- let searchCalls=0;
- const waits=[];
- let time=Date.parse(now);
+test('429 is reported without a same-run retry; a later frame recovers and clears the warning',async()=>{
+ let searchCalls=0,time=Date.parse(now);const waits=[];
  const fetcher=async url=>{
    const resource=new URL(url).pathname.split('/').pop();
    if(resource==='channels')return reply(metadata);
    if(resource==='search'&&++searchCalls===1)return reply({error:{message:'secret-value',errors:[{reason:'rateLimitExceeded'}]}},429,{'retry-after':'12'});
    return reply({items:[]});
  };
- const result=await Y.collect([yt],{key:'fixture',now,fetcher,clock:()=>time,
-   pause:async ms=>{waits.push(ms);time+=ms;}});
- assert.deepEqual(waits.filter(ms=>ms>=1000),[60000]);
- assert.equal(result.provider.status,'ok');
- assert.ok(result.checks.every(c=>['ok','partial'].includes(c.status)));
- assert.equal(result.telemetry.recovered,1);
- assert.deepEqual(result.telemetry.failed_responses,{search:{API_HTTP_429:1}});
- assert.equal(result.telemetry.requests,4);
- assert.deepEqual(result.telemetry.http_429,[{method:'search.list',request_number:3,reason:'rateLimitExceeded',retry_after_present:true,backoff_elapsed_ms:60000}]);
- assert.equal(result.telemetry.endpoints.search.retry_succeeded,1);
- assert.doesNotMatch(JSON.stringify(result.telemetry),/secret-value|fixture/);
+ const options={key:'fixture',fetcher,clock:()=>time,pause:async ms=>{waits.push(ms);time+=ms;}};
+ const first=await Y.collect([yt],{...options,now});
+ assert.equal(first.provider.status,'partial');assert.equal(searchCalls,1);
+ assert.equal(first.telemetry.recovered,0);
+ assert.deepEqual(first.telemetry.failed_responses,{search:{API_HTTP_429:1}});
+ assert.deepEqual(first.telemetry.http_429,[{method:'search.list',request_number:3,reason:'rateLimitExceeded',retry_after_present:true,backoff_elapsed_ms:0}]);
+ assert.equal(first.telemetry.endpoints.search.retries,0);
+ assert.doesNotMatch(JSON.stringify(first.telemetry),/secret-value|fixture/);
+ time=Date.parse(now)+10*60000;
+ const result=await Y.collect([yt],{...options,now:new Date(time).toISOString(),state:first.state});
+ assert.equal(result.provider.status,'ok');assert.equal(searchCalls,2);
+ assert.equal(result.telemetry.http_429.length,0);assert.equal(result.state.cooldowns.search,undefined);
+ assert.ok(waits.every(ms=>ms<1000));
 });
 
 test('live search uses an existing slot to check for a follow-on broadcast',async()=>{
@@ -283,7 +283,7 @@ test('live search uses an existing slot to check for a follow-on broadcast',asyn
  };
  const result=await Y.collect(channels,{key:'fixture',now,fetcher});
  assert.deepEqual(search[0],[recent.youtube_channel_id,'live']);
- assert.equal(search.length,2);
+ assert.equal(search.length,1);
  assert.equal(result.streams.find(s=>s.id==='new').status,'live');
  assert.equal(result.streams.find(s=>s.id==='ended').status,'archive');
 });
@@ -291,7 +291,7 @@ test('live search uses an existing slot to check for a follow-on broadcast',asyn
 test('scheduled collection and Pages deployment are wired on main',()=>{
  const workflow=fs.readFileSync('.github/workflows/update.yml','utf8');
  const cron=[...workflow.matchAll(/^    - cron: '([^']+)'$/gm)].map(match=>match[1]);
- assert.deepEqual(cron,['10 0-7,15-23 * * *','7,22,37,52 8-14 * * *','32 * * * *']);
+ assert.deepEqual(cron,['10 0-7,15-23 * * *','7,17,27,37,47,57 8-14 * * *','32 * * * *']);
  assert.match(workflow,/^  workflow_dispatch:\n    inputs:\n      cloudflare:[\s\S]*?type: boolean\n        default: false/m);
  assert.match(workflow,/^      AUTOMATED_COLLECTION: .*github\.event_name == 'schedule'.*github\.event_name == 'workflow_dispatch' && inputs\.cloudflare == true/m);
  assert.match(workflow,/^  schedule:\n(?:    #.*\n)*    - cron:/m);
@@ -302,8 +302,8 @@ test('scheduled collection and Pages deployment are wired on main',()=>{
 });
 
 test('backup checks the last published success at the current JST cadence',async()=>{
- for(const [time,maxAge] of [['2026-11-24T07:59:59Z',60],['2026-11-24T08:00:00Z',15],
-   ['2026-11-24T14:59:59Z',15],['2026-11-24T15:00:00Z',60]]){
+ for(const [time,maxAge] of [['2026-11-24T07:59:59Z',60],['2026-11-24T08:00:00Z',10],
+   ['2026-11-24T14:59:59Z',10],['2026-11-24T15:00:00Z',60]]){
    const checkedAt=Date.parse(time);
    for(const [age,refresh] of [[maxAge*60000-1,false],[maxAge*60000,true]]){
      const decision=await checkPublishedSnapshot({now:()=>checkedAt,key:'test-1',fetcher:async(url,options)=>{
@@ -354,7 +354,7 @@ test('Actions logs count deferred live channels separately and redact untrusted 
  const counts=JSON.parse(logs.find(line=>line.startsWith('YouTube live channel checks: ')).split(': ')[1]);
  assert.deepEqual(counts,{ok:0,partial:1,deferred:0,error:1});
  const events=snapshot.telemetry.YouTube.http_429;
- assert.equal(events.length,2);
+ assert.equal(events.length,1);
  assert.ok(events.every(e=>e.reason===null&&e.retry_after_present));
  assert.ok(!logs.join('\n').includes(secret));
 });

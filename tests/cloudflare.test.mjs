@@ -6,9 +6,9 @@ import {collectionMode} from '../scripts/collection-mode.mjs';
 import {checkDeployment} from '../cloudflare/check-deployment.mjs';
 
 const minute=60000;
-const now=Date.parse('2026-11-24T08:19:00Z');
+const now=Date.parse('2026-11-24T08:14:00Z');
 const early=Date.parse('2026-11-24T00:47:00Z');
-const eveningCron='4,19,34,49 8-14 * * *';
+const eveningCron='4,14,24,34,44,54 8-14 * * *';
 const registry=JSON.parse(readFileSync('data/channels.public.json','utf8'));
 const approved=registry.channels.filter(c=>c.status==='approved_candidate'&&c.platform==='YouTube');
 const hourlyCron='10 0-7,15-23 * * *';
@@ -38,7 +38,7 @@ function mockNetwork(published,responseStatus=204){
   return {calls,logs,fetcher,logger,now:()=>now};
 }
 
-test('Wrangler and the Worker accept exactly 45 UTC slots across the JST date boundary',()=>{
+test('Wrangler and the Worker accept exactly 59 UTC slots across the JST date boundary',()=>{
   assert.equal(typeof worker.scheduled,'function');
   assert.equal(worker.fetch,undefined);
   const config=readFileSync('cloudflare/wrangler.toml','utf8');
@@ -49,23 +49,26 @@ test('Wrangler and the Worker accept exactly 45 UTC slots across the JST date bo
     const scheduledTime=start+offset*minute;
     const hour=Math.floor(offset/60),min=offset%60;
     const matches=[hourlyCron,eveningCron].filter(cron=>isScheduledSlot({cron,scheduledTime}));
-    const expected=hour<17?min===10:min%15===4;
+    const expected=hour<17?min===10:min%10===4;
     assert.equal(matches.length,Number(expected));
     count+=matches.length;
   }
-  assert.equal(count,45);
+  assert.equal(count,59);
   assert.equal(isScheduledSlot({cron:'* * * * *',scheduledTime:now}),false);
 });
 
 test('freshness permits the next target interval across JST day and evening boundaries',()=>{
-  for(const [checkedAt,maxAge] of [['2026-11-24T07:59:59.999Z',50],['2026-11-24T08:00:00Z',12],
-    ['2026-11-24T14:59:59Z',12],['2026-11-24T15:00:00Z',50]]){
+  for(const [checkedAt,maxAge] of [['2026-11-24T07:59:59.999Z',50],['2026-11-24T08:09:00Z',8],
+    ['2026-11-24T14:59:59Z',8],['2026-11-24T15:59:59.999Z',50]]){
     const time=Date.parse(checkedAt);
     assert.equal(isRecent(time-(maxAge*minute-1),time),true,checkedAt);
     assert.equal(isRecent(time-maxAge*minute,time),false,checkedAt);
   }
   assert.equal(isRecent(Date.parse('2026-11-24T14:55:00Z'),Date.parse('2026-11-24T15:47:00Z')),false);
   assert.equal(isRecent(now+1,now),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T14:59Z'),Date.parse('2026-11-24T15:00Z')),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T07:59Z'),Date.parse('2026-11-24T08:00Z')),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T08:09Z'),Date.parse('2026-11-24T08:10Z')),false);
 });
 
 test('stale Pages dispatches main with the Cloudflare flag and logs acceptance only',async()=>{
@@ -85,7 +88,7 @@ test('stale Pages dispatches main with the Cloudflare flag and logs acceptance o
 });
 
 test('fresh Pages or an unexpected trigger avoids dispatch',async()=>{
-  const fresh=mockNetwork(snapshot(now-5*minute));
+  const fresh=mockNetwork(snapshot(now-3*minute));
   await runScheduled(event,env,fresh);
   assert.equal(fresh.calls.length,1);
   assert.equal(fresh.logs[0][0],'pages_fresh');
@@ -249,7 +252,7 @@ test('midnight 00:10 replaces the previous evening observation; same-slot late t
   assert.equal(isScheduledSlot({cron:hourlyCron,scheduledTime:Date.parse('2026-11-26T15:47Z')}),false);
 });
 
-test('combined Worker, Actions and backup keep 45 collections per JST day without duplicate API work',async()=>{
+test('combined Worker, Actions and backup keep 59 collections per JST day without duplicate API work',async()=>{
   const {checkPublishedSnapshot}=await import('../scripts/check-schedule-backup.cjs');
   for(const order of [['worker','actions'],['actions','worker']]){
     const start=Date.parse('2026-11-26T15:00:00Z');
@@ -258,7 +261,7 @@ test('combined Worker, Actions and backup keep 45 collections per JST day withou
     for(let offset=0;offset<1440;offset++){
       const time=start+offset*minute,hour=Math.floor(offset/60),min=offset%60;
       for(const trigger of [...order,'backup']){
-        const scheduled=trigger==='worker'?(hour<17?min===10:min%15===4):trigger==='actions'?(hour<17?min===10:min%15===7):min===32;
+        const scheduled=trigger==='worker'?(hour<17?min===10:min%10===4):trigger==='actions'?(hour<17?min===10:min%10===7):min===32;
         if(!scheduled)continue;
         if(trigger==='worker')workerSlots++;
         if(trigger==='actions')actionSlots++;
@@ -270,6 +273,6 @@ test('combined Worker, Actions and backup keep 45 collections per JST day withou
         if(mode==='fetch'){collections++;current=snapshot(clock);finished=clock+minute;}
       }
     }
-    assert.equal(workerSlots,45);assert.equal(actionSlots,45);assert.equal(collections,45,order.join(','));
+    assert.equal(workerSlots,59);assert.equal(actionSlots,59);assert.equal(collections,59,order.join(','));
   }
 });
