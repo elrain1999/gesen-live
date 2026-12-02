@@ -6,13 +6,13 @@ import {collectionMode} from '../scripts/collection-mode.mjs';
 import {checkDeployment} from '../cloudflare/check-deployment.mjs';
 
 const minute=60000;
-const now=Date.parse('2026-11-24T08:14:00Z');
+const now=Date.parse('2026-11-24T08:17:00Z');
 const early=Date.parse('2026-11-24T00:47:00Z');
-const eveningCron='4,14,24,34,44,54 8-14 * * *';
+const eveningCron='3,13,23,33,43,53 8-14 * * *';
 const registry=JSON.parse(readFileSync('data/channels.public.json','utf8'));
 const approved=registry.channels.filter(c=>c.status==='approved_candidate'&&c.platform==='YouTube');
-const hourlyCron='10 0-7,15-23 * * *';
-const event={cron:eveningCron,scheduledTime:now};
+const hourlyCron='3 0-7,15-23 * * *';
+const event={cron:eveningCron,scheduledTime:Date.parse('2026-11-24T08:13:00Z')};
 const dispatchUrl='https://api.github.com/repos/elrain1999/gesen-live/actions/workflows/update.yml/dispatches';
 const token='mock-secret-value';
 const env={GITHUB_DISPATCH_TOKEN:token};
@@ -49,7 +49,7 @@ test('Wrangler and the Worker accept exactly 59 UTC slots across the JST date bo
     const scheduledTime=start+offset*minute;
     const hour=Math.floor(offset/60),min=offset%60;
     const matches=[hourlyCron,eveningCron].filter(cron=>isScheduledSlot({cron,scheduledTime}));
-    const expected=hour<17?min===10:min%10===4;
+    const expected=hour<17?min===3:min%10===3;
     assert.equal(matches.length,Number(expected));
     count+=matches.length;
   }
@@ -58,17 +58,17 @@ test('Wrangler and the Worker accept exactly 59 UTC slots across the JST date bo
 });
 
 test('freshness permits the next target interval across JST day and evening boundaries',()=>{
-  for(const [checkedAt,maxAge] of [['2026-11-24T07:59:59.999Z',50],['2026-11-24T08:09:00Z',8],
-    ['2026-11-24T14:59:59Z',8],['2026-11-24T15:59:59.999Z',50]]){
+  for(const [checkedAt,maxAge] of [['2026-11-24T07:59:59.999Z',50],['2026-11-24T08:11:59.999Z',8],
+    ['2026-11-24T14:11:59.999Z',8],['2026-11-24T15:59:59.999Z',50]]){
     const time=Date.parse(checkedAt);
     assert.equal(isRecent(time-(maxAge*minute-1),time),true,checkedAt);
     assert.equal(isRecent(time-maxAge*minute,time),false,checkedAt);
   }
   assert.equal(isRecent(Date.parse('2026-11-24T14:55:00Z'),Date.parse('2026-11-24T15:47:00Z')),false);
   assert.equal(isRecent(now+1,now),false);
-  assert.equal(isRecent(Date.parse('2026-11-24T14:59Z'),Date.parse('2026-11-24T15:00Z')),false);
-  assert.equal(isRecent(Date.parse('2026-11-24T07:59Z'),Date.parse('2026-11-24T08:00Z')),false);
-  assert.equal(isRecent(Date.parse('2026-11-24T08:09Z'),Date.parse('2026-11-24T08:10Z')),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T14:59Z'),Date.parse('2026-11-24T15:03Z')),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T07:59Z'),Date.parse('2026-11-24T08:03Z')),false);
+  assert.equal(isRecent(Date.parse('2026-11-24T08:12Z'),Date.parse('2026-11-24T08:13Z')),false);
 });
 
 test('stale Pages dispatches main with the Cloudflare flag and logs acceptance only',async()=>{
@@ -83,7 +83,7 @@ test('stale Pages dispatches main with the Cloudflare flag and logs acceptance o
   assert.equal(dispatch.options.headers.authorization,'Bearer '+token);
   assert.equal(dispatch.options.redirect,'manual');
   assert.deepEqual(JSON.parse(dispatch.options.body),{ref:'main',inputs:{cloudflare:'true'},return_run_details:true});
-  assert.deepEqual(mock.logs.at(-1),['github_dispatch_accepted',new Date(now).toISOString(),204,{elapsed_ms:0}]);
+  assert.deepEqual(mock.logs.at(-1),['github_dispatch_accepted',new Date(event.scheduledTime).toISOString(),204,{elapsed_ms:0}]);
   assert.doesNotMatch(JSON.stringify(mock.logs),new RegExp(token));
 });
 
@@ -117,7 +117,7 @@ test('dispatch HTTP errors and redirects record status without following or retr
     const mock=mockNetwork(null,status);
     await assert.rejects(runScheduled(event,env,mock),/^Error: github_dispatch_rejected$/);
     assert.equal(mock.calls.length,2);
-    assert.deepEqual(mock.logs.at(-1),['github_dispatch_rejected',new Date(now).toISOString(),status,{
+    assert.deepEqual(mock.logs.at(-1),['github_dispatch_rejected',new Date(event.scheduledTime).toISOString(),status,{
       category:status===302?'redirect_refused':'http_rejected',elapsed_ms:0
     }]);
     assert.doesNotMatch(JSON.stringify(mock.logs),new RegExp(token));
@@ -139,7 +139,7 @@ test('dispatch exceptions record safe diagnostics and elapsed time without retry
     await assert.rejects(runScheduled(event,env,{...mock,now:()=>{reading+=75;return reading;}}),
       /^Error: github_dispatch_unconfirmed$/);
     assert.equal(mock.calls.length,2);
-    assert.deepEqual(mock.logs.at(-1),['github_dispatch_unconfirmed',new Date(now).toISOString(),{
+    assert.deepEqual(mock.logs.at(-1),['github_dispatch_unconfirmed',new Date(event.scheduledTime).toISOString(),{
       exception,category,timeout:category==='timeout',elapsed_ms:75
     }]);
     assert.doesNotMatch(JSON.stringify(mock.logs),new RegExp(token));
@@ -149,12 +149,12 @@ test('dispatch exceptions record safe diagnostics and elapsed time without retry
 test('dispatch accepts a 200 response and logs only a valid numeric run ID',async()=>{
   const detailed=mockNetwork(null,200);
   await runScheduled(event,env,detailed);
-  assert.deepEqual(detailed.logs.at(-1),['github_dispatch_accepted',new Date(now).toISOString(),200,{elapsed_ms:0}]);
+  assert.deepEqual(detailed.logs.at(-1),['github_dispatch_accepted',new Date(event.scheduledTime).toISOString(),200,{elapsed_ms:0}]);
   const fetcher=async(url,options)=>options.method==='POST'?{
     status:200,json:async()=>({workflow_run_id:123,html_url:token})
   }:{ok:false};
   await runScheduled(event,env,{...detailed,fetcher});
-  assert.deepEqual(detailed.logs.at(-1),['github_dispatch_accepted',new Date(now).toISOString(),200,123,{elapsed_ms:0}]);
+  assert.deepEqual(detailed.logs.at(-1),['github_dispatch_accepted',new Date(event.scheduledTime).toISOString(),200,123,{elapsed_ms:0}]);
   assert.doesNotMatch(JSON.stringify(detailed.logs),new RegExp(token));
 });
 
@@ -235,8 +235,8 @@ test('deployment checks stop on missing credentials, inaccessible Worker or inco
 });
 
 
-test('midnight 00:10 replaces the previous evening observation; same-slot late triggers reuse it',async()=>{
-  const checkedAt=Date.parse('2026-11-26T15:10:00Z');
+test('midnight 00:03 replaces the previous evening observation; same-slot late triggers reuse it',async()=>{
+  const checkedAt=Date.parse('2026-11-26T15:03:00Z');
   const previous=Date.parse('2026-11-26T14:49:00Z');
   const mock={...mockNetwork(snapshot(previous)),now:()=>checkedAt};
   assert.equal(isScheduledSlot({cron:hourlyCron,scheduledTime:checkedAt}),true);
@@ -244,6 +244,8 @@ test('midnight 00:10 replaces the previous evening observation; same-slot late t
   await runScheduled({cron:hourlyCron,scheduledTime:checkedAt},env,mock);
   assert.equal(mock.calls.filter(c=>c.url===dispatchUrl).length,1);
   assert.equal(await collectionMode(snapshot(previous),{...mock,publish:true}),'fetch');
+  assert.equal(isRecent(checkedAt-minute,checkedAt),false);
+  assert.equal(await collectionMode(snapshot(checkedAt-minute),{...mock,publish:true}),'fetch');
   const completed=checkedAt+1000;
   for(const first of ['schedule','cloudflare']){
     const later={...mockNetwork(snapshot(completed)),now:()=>checkedAt+60000,publish:true};
@@ -261,7 +263,7 @@ test('combined Worker, Actions and backup keep 59 collections per JST day withou
     for(let offset=0;offset<1440;offset++){
       const time=start+offset*minute,hour=Math.floor(offset/60),min=offset%60;
       for(const trigger of [...order,'backup']){
-        const scheduled=trigger==='worker'?(hour<17?min===10:min%10===4):trigger==='actions'?(hour<17?min===10:min%10===7):min===32;
+        const scheduled=trigger==='worker'?(hour<17?min===3:min%10===3):trigger==='actions'?(hour<17?min===5:min%10===5):min===32;
         if(!scheduled)continue;
         if(trigger==='worker')workerSlots++;
         if(trigger==='actions')actionSlots++;
@@ -275,4 +277,13 @@ test('combined Worker, Actions and backup keep 59 collections per JST day withou
     }
     assert.equal(workerSlots,59);assert.equal(actionSlots,59);assert.equal(collections,59,order.join(','));
   }
+});
+
+test('scheduler deployment runs after relevant changes merge into main and retains manual recovery',()=>{
+ const workflow=readFileSync('.github/workflows/deploy-scheduler.yml','utf8');
+ assert.match(workflow,/workflow_dispatch:/);assert.match(workflow,/push:\n    branches: \[main\]/);
+ for(const path of ['cloudflare/**','scripts/collection-schedule.cjs','.github/workflows/deploy-scheduler.yml'])assert.ok(workflow.includes("- '"+path+"'"));
+ assert.match(workflow,/github.ref == 'refs\/heads\/main'/);
+ assert.match(workflow,/--keep-vars/);assert.match(workflow,/check-deployment.mjs preflight/);assert.match(workflow,/check-deployment.mjs verify/);
+ assert.doesNotMatch(workflow,/pull_request:/);
 });

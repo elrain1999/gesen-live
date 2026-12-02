@@ -291,7 +291,7 @@ test('live search uses an existing slot to check for a follow-on broadcast',asyn
 test('scheduled collection and Pages deployment are wired on main',()=>{
  const workflow=fs.readFileSync('.github/workflows/update.yml','utf8');
  const cron=[...workflow.matchAll(/^    - cron: '([^']+)'$/gm)].map(match=>match[1]);
- assert.deepEqual(cron,['10 0-7,15-23 * * *','7,17,27,37,47,57 8-14 * * *','32 * * * *']);
+ assert.deepEqual(cron,['5 0-7,15-23 * * *','5,15,25,35,45,55 8-14 * * *','32 * * * *']);
  assert.match(workflow,/^  workflow_dispatch:\n    inputs:\n      cloudflare:[\s\S]*?type: boolean\n        default: false/m);
  assert.match(workflow,/^      AUTOMATED_COLLECTION: .*github\.event_name == 'schedule'.*github\.event_name == 'workflow_dispatch' && inputs\.cloudflare == true/m);
  assert.match(workflow,/^  schedule:\n(?:    #.*\n)*    - cron:/m);
@@ -369,4 +369,23 @@ test('production collection excludes nen0211 and removes only its cached records
  }}}});
  assert.equal(seen.length,58);assert.ok(!seen.some(c=>c.youtube_handle==='@nen0211'));
  assert.deepEqual(result.streams.map(s=>s.id),['approved-video']);
+});
+
+test('a confirmed end removes a cached LIVE despite search failure, and the known ID stays tracked until archived',async()=>{
+ const before='2026-12-02T14:53:00Z',now='2026-12-02T15:03:00Z',later='2026-12-02T16:03:00Z';
+ const old=stream(yt,{id:'ending-audit',fetched_at:before,starts_at:'2026-12-02T14:00:00Z'});
+ const run=async(ended,previous,state,at)=>Y.collect([yt],{key:'fixture',now:at,previous,state,fetcher:async url=>{
+  const route=new URL(url).pathname.split('/').pop();
+  if(route==='channels')return reply(metadata);
+  if(route==='search')return reply({},500);
+  if(route!=='videos')return reply({items:[]});
+  return reply({items:[{id:old.id,snippet:{channelId:yt.youtube_channel_id,title:'終了判定監査',liveBroadcastContent:'none'},
+   liveStreamingDetails:{actualStartTime:old.starts_at,...(ended?{actualEndTime:now}:{})}}]});
+ }});
+ const first=await run(false,[old],{},now);
+ assert.equal(first.telemetry.endpoints.videos.requests,1);assert.equal(first.telemetry.search_requests,1);
+ assert.deepEqual(merge([old],first,[yt],now),[]);assert.ok(first.state.known[yt.record_id].includes(old.id));
+ const second=await run(true,[],first.state,later);
+ const rows=merge([],second,[yt],later);assert.equal(rows.length,1);assert.equal(rows[0].status,'archive');assert.equal(rows[0].fetched_at,later);
+ assert.equal(second.state.known[yt.record_id].includes(old.id),false);
 });

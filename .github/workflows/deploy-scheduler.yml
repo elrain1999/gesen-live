@@ -1,6 +1,12 @@
 name: Deploy scheduler Worker
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/**'
+      - 'scripts/collection-schedule.cjs'
+      - '.github/workflows/deploy-scheduler.yml'
 
 permissions:
   contents: read

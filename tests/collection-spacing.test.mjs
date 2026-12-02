@@ -38,24 +38,23 @@ function runVideo({start='2026-11-29T10:04:00Z',state={},allowance=2,searchStatu
  return {timer,calls,done:Y.collect([channel],{key:'fixture',state:initial,searchAllowance:allowance,now:start,fetcher,clock:timer.now,pause:timer.pause})};
 }
 
-test('A: successful :06 cache prevents :10 duplicate acquisition in the same hourly slot',async()=>{
- const first=ms('2026-11-28T22:06:40Z'),later=ms('2026-11-28T22:10:50Z');
- assert.equal(isRecent(first,later),false); // Reproduces the previous duplicate path.
+test('A: successful :03 collection prevents the :05 fallback acquisition in the same frame',async()=>{
+ const first=ms('2026-11-28T22:03:40Z'),later=ms('2026-11-28T22:05:50Z');
+ assert.equal(isRecent(first,later),true);
  assert.equal(await mode(snapshot(first),later),'skip');
  assert.equal(await mode(snapshot(first),later,snapshot(first-60*minute)),'reuse');
 });
-test('A: the early boundary exception expires at 5 minutes; ordinary limits stay 50/8 minutes',async()=>{
- const first=ms('2026-11-28T22:06:00Z');
- assert.equal(await mode(snapshot(first),first+5*minute-1),'skip');
- assert.equal(await mode(snapshot(first),first+5*minute),'fetch');
- const night=ms('2026-11-29T08:10:00Z');
+test('A: ordinary cache limits stay 50/8 minutes in the :03-anchored frame',async()=>{
+ const first=ms('2026-11-28T22:03:00Z');
+ assert.equal(await mode(snapshot(first),first+50*minute-1),'skip');
+ assert.equal(await mode(snapshot(first),first+50*minute),'fetch');
+ const night=ms('2026-11-29T08:13:00Z');
  assert.equal(await mode(snapshot(night),night+8*minute-1),'skip');
  assert.equal(await mode(snapshot(night),night+8*minute),'fetch');
- assert.equal(await mode(snapshot(ms('2026-11-28T22:11Z')),ms('2026-11-28T22:59Z')),'skip');
 });
-test('A: a different hourly/10-minute slot, midnight and the day/evening transition always fetch',async()=>{
- for(const [a,b] of [['2026-11-28T22:59Z','2026-11-28T23:00Z'],['2026-11-29T08:19Z','2026-11-29T08:20Z'],
-  ['2026-11-29T14:49Z','2026-11-29T15:10Z'],['2026-11-29T07:59Z','2026-11-29T08:00Z']])
+test('A: a new target frame at :03/:13, midnight and the day/evening transition always fetch',async()=>{
+ for(const [a,b] of [['2026-11-28T22:02Z','2026-11-28T22:03Z'],['2026-11-29T08:12Z','2026-11-29T08:13Z'],
+  ['2026-11-29T14:53Z','2026-11-29T15:03Z'],['2026-11-29T07:59Z','2026-11-29T08:03Z']])
   assert.equal(await mode(snapshot(ms(a)),ms(b)),'fetch',a+' -> '+b);
 });
 test('A: partial, failed, incomplete, unverified and corrupt data never become a success cache',async()=>{
@@ -85,11 +84,11 @@ test('A: the historical 24 videos + 58 playlists duplicate is removed without cl
   if(resource==='playlistItems')return reply({items:Array.from({length:20},(_,i)=>({contentDetails:{videoId:u.searchParams.get('playlistId')+'-video-'+i}}))});
   return reply({items:[]});
  };
- const first='2026-11-28T22:06:40Z';
+ const first='2026-11-28T22:03:40Z';
  const result=await Y.collect(fixtureChannels,{key:'fixture',now:first,state:{uploads},searchAllowance:0,fetcher});
  const s={schema_version:1,generated_at:first,last_success_at:first,providers:{YouTube:result.provider},checks:result.checks,resolutions:result.resolutions,streams:result.streams};
  assert.equal(result.provider.status,'ok');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
- const at=ms('2026-11-28T22:10:50Z');
+ const at=ms('2026-11-28T22:05:50Z');
  const selected=await mode(s,at);
  if(selected==='fetch')await Y.collect(fixtureChannels,{key:'fixture',now:iso(at),state:result.state,searchAllowance:0,fetcher});
  assert.equal(selected,'skip');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
