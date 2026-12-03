@@ -35,7 +35,8 @@ function classify(report,reservation,audit,{collect,deploy}={}){
   // Cached records and deploy success alone cannot turn a total acquisition outage into PARTIAL.
   const endpoints=report.telemetry?.YouTube?.endpoints||{};
   if(!successful||!Object.values(endpoints).some(s=>Number.isInteger(s.succeeded)&&s.succeeded>0))return failure('no_successful_acquisition');
-  const partial=failed>0||reservation.reason==='shared_ledger_unavailable';
+  const searchFailed=Number.isInteger(endpoints.search?.failed)&&endpoints.search.failed>0;
+  const partial=failed>0||searchFailed||reservation.reason==='shared_ledger_unavailable';
   if(partial&&audit.visible_now.total===0)return failure('no_usable_partial_data');
   return {state:partial?'PARTIAL':'SUCCESS',reason:partial?'usable_partial_data_published':'acquired_and_published',successful_checks:successful,failed_checks:failed,visible_records:audit.visible_now.total,search_budget:reservation.reason};
 }
@@ -60,7 +61,10 @@ function run({directory='report',env=process.env,logger=console}={}){
     result=classify(report,reservation,audit,jobs);
   }catch{result={state:'FAILURE',reason:'missing_or_invalid_acquisition_evidence'};}
   const details=diagnostics(report);
-  const summary=`## YouTube acquisition: ${result.state}\n\n${JSON.stringify(result)}\n\n`+
+  const search=report?.telemetry?.YouTube?.endpoints?.search||{};
+  const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
+  const searchSummary=`Search HTTP attempts: ${count(search.requests)}; successful: ${count(search.succeeded)}; failed: ${count(search.failed)}; HTTP 429: ${count(report?.telemetry?.YouTube?.search?.http_429)}\n\n`;
+  const summary=`## YouTube acquisition: ${result.state}\n\n${JSON.stringify(result)}\n\n`+searchSummary+
     (details.length?'| Channel | Kind | API | Cause |\n|---|---|---|---|\n'+details.map(d=>`| ${d.channel} | ${d.kind} | ${d.endpoint} | ${d.cause} |`).join('\n')+'\n':'');
   fs.appendFileSync(env.GITHUB_STEP_SUMMARY,summary);
   if(env.GITHUB_OUTPUT)fs.appendFileSync(env.GITHUB_OUTPUT,`state=${result.state}\n`);

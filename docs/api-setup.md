@@ -33,3 +33,5 @@ fetch-state消失・古いキャッシュ復元時の実試行累積は完全で
 本番配備監査・移行手順は [第38工程](stage38-schedule-live-audit.md)、数値比較は [第37工程](stage37-ten-minute-search.md) を参照してください。[第35工程](stage35-cache-search-spacing.md) は当時の15分更新・最大2検索の履歴です。
 
 関連するWorker・共有枠・配備ワークフローの変更がmainに入ると **Deploy scheduler Worker** を自動実行します。PR作成だけでは配備しません。手動起動も再配備用に維持します。マージ後はこの実行の成功とCloudflare APIによるCron検証、自然起動の両方を確認してください。
+
+第39工程の検索経路・PT/JST実測と未解明事項は [429監査](stage39-search-audit.md) を参照してください。`search.attempts` に実検索の対象・時刻・間隔・安全な応答情報を記録します。任意の応答本文・URL・Secretは記録しません。Google側使用量をローカル累積や予約値と同一視しないでください。
