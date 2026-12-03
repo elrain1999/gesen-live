@@ -50,6 +50,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
         }
         next.rest_used++;
       }
+      const previousSearch=Date.parse(next.last_search_started_at);
       const pacingWait=Math.max(telemetry.requests?120:0,isSearch?nextSearchAt-clock():0);
       if(pacingWait>0)await pause(pacingWait);
       // A retry/startup delay must not spend a reservation from the previous PT day.
@@ -58,22 +59,32 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
       if(isSearch){next.search_used++;telemetry.search_requests++;}
       stats.requests++;
       if(retry)stats.retries++;
+      let attempt;
       try{
         if(isSearch){
           const started=clock();
           nextSearchAt=started+searchInterval;
           next.last_search_started_at=new Date(started).toISOString();
           telemetry.search[params.eventType+'_requests']++;
+          attempt={started_at:next.last_search_started_at,pt_day:next.day,slot:reservationSlot,
+            kind:params.eventType,channel_id:/^CH-\d{2}-\d{6}:(live|upcoming)$/.test(record||'')?record.split(':')[0]:'unknown',
+            youtube_channel_id:channelId(params.channelId)?params.channelId:null,
+            local_attempt:next.search_used,wait_ms:pacingWait,
+            previous_start_at:Number.isFinite(previousSearch)?new Date(previousSearch).toISOString():null,
+            start_gap_ms:Number.isFinite(previousSearch)?started-previousSearch:null,status:null,succeeded:false};
+          telemetry.search.attempts.push(attempt);
         }
-        const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock});
+        const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock,onResponse:isSearch?diagnostic=>{attempt.status=diagnostic.status;attempt.response=diagnostic;}:undefined});
         if(!Array.isArray(data?.items))throw new APIError('API_INVALID_SHAPE');
         if(record)next.searched.push(record);
         stats.succeeded++;
+        if(attempt)attempt.succeeded=true;
         if(retry){stats.retry_succeeded++;telemetry.recovered++;}
         delete next.cooldowns[resource];
         return data;
       }catch(error){
         stats.failed++;
+        if(attempt){if(Number.isInteger(error.status))attempt.status=error.status;attempt.error_code=failure(error).error_code;attempt.reason=error.reason||null;attempt.response=error.response_diagnostics||attempt.response||null;}
         let rateEvent;
         if(error.status===429){
           rateEvent={method:resource+'.list',request_number:telemetry.requests,reason:error.reason||null,
@@ -104,7 +115,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
         blocked.set(resource,error);
         next.cooldowns[resource]={...failure(error),status:error.status,until};
         throw error;
-      }
+      }finally{if(attempt)attempt.finished_at=new Date(clock()).toISOString();}
     }
   };
 }
@@ -162,7 +173,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
   pause=fetcher===fetch?delay:async()=>{},clock=fetcher===fetch?Date.now:()=>Date.parse(now)}={}) {
   const streams=[],checks=[],verified_ids=[],resolutions=[];
   const telemetry={requests:0,search_requests:0,recovered:0,failed_responses:{},endpoints:{},http_429:[],
-    search:{live_requests:0,upcoming_requests:0,succeeded:0,http_429:0,skipped:[]}};
+    search:{live_requests:0,upcoming_requests:0,succeeded:0,http_429:0,skipped:[],attempts:[],transport:fetcher===fetch?'default_fetch':'injected_fetch'}};
   const day=quotaDay(now);
   const sameDay=state.day===day;
   const next={...state,day,search_used:sameDay?state.search_used||0:0,rest_used:sameDay?state.rest_used||0:0,
