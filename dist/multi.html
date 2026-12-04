@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi Live | ゲーセン対戦台LIVE</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="multi.css">
+<script src="model.js" defer></script><script src="data.js" defer></script><script src="multi.js" defer></script>
+</head><body>
+<header><h1>Multi Live</h1><a href="index.html">配信一覧へ</a></header>
+<main>
+<p class="help">画面を選んでライブを追加。音声は各画面でONにできます。端末によっては音量を本体で調整してください。</p>
+<p id="multi-status" role="status">配信情報を読み込み中…</p>
+<div id="slots" aria-label="同時視聴画面"></div>
+<noscript>同時視聴にはJavaScriptを有効にしてください。</noscript>
+</main>
+<dialog id="picker" aria-labelledby="picker-title">
+<div class="picker-head"><h2 id="picker-title">ライブを選択</h2><button id="picker-close" type="button">閉じる</button></div>
+<button id="clear-slot" type="button">この画面の割り当てを解除</button>
+<p id="picker-empty" role="status"></p><div id="live-options"></div>
+</dialog>
+</body></html>
