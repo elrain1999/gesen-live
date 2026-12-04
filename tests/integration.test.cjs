@@ -291,7 +291,7 @@ test('live search uses an existing slot to check for a follow-on broadcast',asyn
 test('scheduled collection and Pages deployment are wired on main',()=>{
  const workflow=fs.readFileSync('.github/workflows/update.yml','utf8');
  const cron=[...workflow.matchAll(/^    - cron: '([^']+)'$/gm)].map(match=>match[1]);
- assert.deepEqual(cron,['5 0-7,15-23 * * *','5,15,25,35,45,55 8-14 * * *','32 * * * *']);
+ assert.deepEqual(cron,['5 0-8,15-23 * * *','5,20,35,50 9-14 * * *','32 * * * *']);
  assert.match(workflow,/^  workflow_dispatch:\n    inputs:\n      cloudflare:[\s\S]*?type: boolean\n        default: false/m);
  assert.match(workflow,/^      AUTOMATED_COLLECTION: .*github\.event_name == 'schedule'.*github\.event_name == 'workflow_dispatch' && inputs\.cloudflare == true/m);
  assert.match(workflow,/^  schedule:\n(?:    #.*\n)*    - cron:/m);
@@ -302,8 +302,8 @@ test('scheduled collection and Pages deployment are wired on main',()=>{
 });
 
 test('backup checks the last published success at the current JST cadence',async()=>{
- for(const [time,maxAge] of [['2026-11-24T07:59:59Z',60],['2026-11-24T08:00:00Z',10],
-   ['2026-11-24T14:59:59Z',10],['2026-11-24T15:00:00Z',60]]){
+ for(const [time,maxAge] of [['2026-11-24T07:59:59Z',60],['2026-11-24T08:59:59Z',60],['2026-11-24T09:00:00Z',15],
+   ['2026-11-24T14:59:59Z',15],['2026-11-24T15:00:00Z',60]]){
    const checkedAt=Date.parse(time);
    for(const [age,refresh] of [[maxAge*60000-1,false],[maxAge*60000,true]]){
      const decision=await checkPublishedSnapshot({now:()=>checkedAt,key:'test-1',fetcher:async(url,options)=>{

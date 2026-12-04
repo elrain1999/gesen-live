@@ -13,7 +13,7 @@ export async function collectionMode(snapshot,{fetcher=fetch,now=Date.now,key=''
   // Never reuse a partial/error result, even when a previous attempt just finished.
   if(!cached||cached.success!==cached.generated||snapshot.providers?.YouTube?.status!=='ok'||
     collectionSlot(cached.generated)!==collectionSlot(checkedAt))return 'fetch';
-  // Freshness and frame boundaries share the :03 target with the Worker.
+  // Freshness and frame boundaries share the :05 target with the Worker.
   if(!isRecent(cached.generated,checkedAt))return 'fetch';
   try{
     if(!Array.isArray(snapshot.checks)||!snapshot.checks.length||

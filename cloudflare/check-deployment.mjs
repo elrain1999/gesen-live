@@ -2,7 +2,7 @@ import {pathToFileURL} from 'node:url';
 
 const worker = 'gesen-live-scheduler';
 const secretName = 'GITHUB_DISPATCH_TOKEN';
-const expectedCrons = ['3 0-7,15-23 * * *', '3,13,23,33,43,53 8-14 * * *'];
+const expectedCrons = ['5 0-8,15-23 * * *', '5,20,35,50 9-14 * * *'];
 
 export async function checkDeployment(phase, {accountId, token, fetcher = fetch}) {
   if (!['preflight', 'verify'].includes(phase)) throw new Error('Unknown deployment check');

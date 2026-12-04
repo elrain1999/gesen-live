@@ -22,7 +22,7 @@ function clock(start){
  let time=ms(start);const waits=[];
  return {now:()=>time,advance:n=>{time+=n;},waits,pause:async n=>{assert.ok(n>=0);waits.push(n);time+=n;}};
 }
-function runVideo({start='2026-11-29T10:04:00Z',state={},allowance=2,searchStatus=200,retryAfter,searchDuration=0,videoDuration=0,candidate=false,secondStatus}={}){
+function runVideo({start='2026-11-29T10:05:00Z',state={},allowance=2,searchStatus=200,retryAfter,searchDuration=0,videoDuration=0,candidate=false,secondStatus}={}){
  const timer=clock(start),calls=[];let searches=0;
  const initial={uploads:{[channel.youtube_channel_id]:{playlist:'uploads'}},...state};
  const fetcher=async url=>{
@@ -38,23 +38,23 @@ function runVideo({start='2026-11-29T10:04:00Z',state={},allowance=2,searchStatu
  return {timer,calls,done:Y.collect([channel],{key:'fixture',state:initial,searchAllowance:allowance,now:start,fetcher,clock:timer.now,pause:timer.pause})};
 }
 
-test('A: successful :03 collection prevents the :05 fallback acquisition in the same frame',async()=>{
- const first=ms('2026-11-28T22:03:40Z'),later=ms('2026-11-28T22:05:50Z');
+test('A: successful :05 collection prevents a duplicate :05 trigger acquisition in the same frame',async()=>{
+ const first=ms('2026-11-28T22:05:40Z'),later=ms('2026-11-28T22:06:50Z');
  assert.equal(isRecent(first,later),true);
  assert.equal(await mode(snapshot(first),later),'skip');
  assert.equal(await mode(snapshot(first),later,snapshot(first-60*minute)),'reuse');
 });
-test('A: ordinary cache limits stay 50/8 minutes in the :03-anchored frame',async()=>{
- const first=ms('2026-11-28T22:03:00Z');
+test('A: ordinary cache limits stay 50/12 minutes in the :05-anchored frame',async()=>{
+ const first=ms('2026-11-28T22:05:00Z');
  assert.equal(await mode(snapshot(first),first+50*minute-1),'skip');
  assert.equal(await mode(snapshot(first),first+50*minute),'fetch');
- const night=ms('2026-11-29T08:13:00Z');
- assert.equal(await mode(snapshot(night),night+8*minute-1),'skip');
- assert.equal(await mode(snapshot(night),night+8*minute),'fetch');
+ const night=ms('2026-11-29T09:20:00Z');
+ assert.equal(await mode(snapshot(night),night+12*minute-1),'skip');
+ assert.equal(await mode(snapshot(night),night+12*minute),'fetch');
 });
-test('A: a new target frame at :03/:13, midnight and the day/evening transition always fetch',async()=>{
- for(const [a,b] of [['2026-11-28T22:02Z','2026-11-28T22:03Z'],['2026-11-29T08:12Z','2026-11-29T08:13Z'],
-  ['2026-11-29T14:53Z','2026-11-29T15:03Z'],['2026-11-29T07:59Z','2026-11-29T08:03Z']])
+test('A: a new target frame at :05/:20, midnight and the day/evening transition always fetch',async()=>{
+ for(const [a,b] of [['2026-11-28T22:04Z','2026-11-28T22:05Z'],['2026-11-29T09:19Z','2026-11-29T09:20Z'],
+  ['2026-11-29T14:50Z','2026-11-29T15:05Z'],['2026-11-29T08:59Z','2026-11-29T09:05Z']])
   assert.equal(await mode(snapshot(ms(a)),ms(b)),'fetch',a+' -> '+b);
 });
 test('A: partial, failed, incomplete, unverified and corrupt data never become a success cache',async()=>{
@@ -84,11 +84,11 @@ test('A: the historical 24 videos + 58 playlists duplicate is removed without cl
   if(resource==='playlistItems')return reply({items:Array.from({length:20},(_,i)=>({contentDetails:{videoId:u.searchParams.get('playlistId')+'-video-'+i}}))});
   return reply({items:[]});
  };
- const first='2026-11-28T22:03:40Z';
+ const first='2026-11-28T22:05:40Z';
  const result=await Y.collect(fixtureChannels,{key:'fixture',now:first,state:{uploads},searchAllowance:0,fetcher});
  const s={schema_version:1,generated_at:first,last_success_at:first,providers:{YouTube:result.provider},checks:result.checks,resolutions:result.resolutions,streams:result.streams};
  assert.equal(result.provider.status,'ok');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
- const at=ms('2026-11-28T22:05:50Z');
+ const at=ms('2026-11-28T22:06:50Z');
  const selected=await mode(s,at);
  if(selected==='fetch')await Y.collect(fixtureChannels,{key:'fixture',now:iso(at),state:result.state,searchAllowance:0,fetcher});
  assert.equal(selected,'skip');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
@@ -133,12 +133,12 @@ test('B: a long Retry-After remains deferred, and daytime does not gain 60-secon
  const day=runVideo({start:'2026-11-29T00:10Z',searchStatus:429,allowance:1});await day.done;
  assert.equal(day.calls.filter(c=>c.resource==='search').length,1);assert.ok(day.timer.waits.every(n=>n<minute));
 });
-test('B: persisted start time spaces separate collectors while normal 10-minute updates incur no extra wait',async()=>{
+test('B: persisted start time spaces separate collectors while normal 15-minute updates incur no extra wait',async()=>{
  const first=runVideo({allowance:1});const result=await first.done;
  const last=Date.parse(result.state.last_search_started_at);
  const next=runVideo({start:iso(last+10000),state:{...result.state,searched:[]},allowance:1});await next.done;
  assert.ok(next.calls.find(c=>c.resource==='search').at-last>=minute);
- const later=runVideo({start:iso(last+10*minute),state:result.state,allowance:1});await later.done;
+ const later=runVideo({start:iso(last+15*minute),state:result.state,allowance:1});await later.done;
  assert.ok(later.timer.waits.every(n=>n<minute));
 });
 test('B: mock production-sized collection with one search completes below the existing 10-minute timeout',async t=>{

@@ -1,17 +1,18 @@
 const {setTimeout:delay}=require('node:timers/promises');
 const {request,failure,APIError}=require('./http.cjs');
-const {collectionSlot}=require('../collection-schedule.cjs');
+const {collectionSlot,jstHour}=require('../collection-schedule.cjs');
 
 const dailySearchLimit=80;
 const pendingEndMaxAge=2*3600000;
 const kinds=['live','upcoming','archive'];
 const quotaDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
 const searchRunLimit=()=>1;
-// Keep the existing two-hour JST discovery opportunities. Each designated
-// frame uses its sole attempt for upcoming; all other frames scan live.
+// Only the three designated JST collection frames discover new schedules.
+// Queued starts remain in their :05 hourly frame; no additional reservation is created.
 const upcomingSearchSlot=now=>{
-  const jst=new Date(Date.parse(now)+9*3600000);
-  return jst.getUTCHours()%2===0&&jst.getUTCMinutes()>=3&&jst.getUTCMinutes()<(jst.getUTCHours()>=17?13:15)?jst.toISOString().slice(0,13):null;
+  const time=Date.parse(now),target=time-5*60000;
+  const frame=Math.floor(target/3600000)*3600000+5*60000;
+  return [0,12,17].includes(jstHour(frame))?new Date(frame+9*3600000).toISOString().slice(0,16):null;
 };
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);
@@ -50,7 +51,6 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
         }
         next.rest_used++;
       }
-      const previousSearch=Date.parse(next.last_search_started_at);
       const pacingWait=Math.max(telemetry.requests?120:0,isSearch?nextSearchAt-clock():0);
       if(pacingWait>0)await pause(pacingWait);
       // A retry/startup delay must not spend a reservation from the previous PT day.
@@ -59,32 +59,22 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
       if(isSearch){next.search_used++;telemetry.search_requests++;}
       stats.requests++;
       if(retry)stats.retries++;
-      let attempt;
       try{
         if(isSearch){
           const started=clock();
           nextSearchAt=started+searchInterval;
           next.last_search_started_at=new Date(started).toISOString();
           telemetry.search[params.eventType+'_requests']++;
-          attempt={started_at:next.last_search_started_at,pt_day:next.day,slot:reservationSlot,
-            kind:params.eventType,channel_id:/^CH-\d{2}-\d{6}:(live|upcoming)$/.test(record||'')?record.split(':')[0]:'unknown',
-            youtube_channel_id:channelId(params.channelId)?params.channelId:null,
-            local_attempt:next.search_used,wait_ms:pacingWait,
-            previous_start_at:Number.isFinite(previousSearch)?new Date(previousSearch).toISOString():null,
-            start_gap_ms:Number.isFinite(previousSearch)?started-previousSearch:null,status:null,succeeded:false};
-          telemetry.search.attempts.push(attempt);
         }
-        const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock,onResponse:isSearch?diagnostic=>{attempt.status=diagnostic.status;attempt.response=diagnostic;}:undefined});
+        const data=await request('https://www.googleapis.com/youtube/v3/'+resource+'?'+new URLSearchParams({...params,key}),{fetcher,telemetry,clock});
         if(!Array.isArray(data?.items))throw new APIError('API_INVALID_SHAPE');
         if(record)next.searched.push(record);
         stats.succeeded++;
-        if(attempt)attempt.succeeded=true;
         if(retry){stats.retry_succeeded++;telemetry.recovered++;}
         delete next.cooldowns[resource];
         return data;
       }catch(error){
         stats.failed++;
-        if(attempt){if(Number.isInteger(error.status))attempt.status=error.status;attempt.error_code=failure(error).error_code;attempt.reason=error.reason||null;attempt.response=error.response_diagnostics||attempt.response||null;}
         let rateEvent;
         if(error.status===429){
           rateEvent={method:resource+'.list',request_number:telemetry.requests,reason:error.reason||null,
@@ -115,7 +105,7 @@ function collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,searchIn
         blocked.set(resource,error);
         next.cooldowns[resource]={...failure(error),status:error.status,until};
         throw error;
-      }finally{if(attempt)attempt.finished_at=new Date(clock()).toISOString();}
+      }
     }
   };
 }
@@ -173,7 +163,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
   pause=fetcher===fetch?delay:async()=>{},clock=fetcher===fetch?Date.now:()=>Date.parse(now)}={}) {
   const streams=[],checks=[],verified_ids=[],resolutions=[];
   const telemetry={requests:0,search_requests:0,recovered:0,failed_responses:{},endpoints:{},http_429:[],
-    search:{live_requests:0,upcoming_requests:0,succeeded:0,http_429:0,skipped:[],attempts:[],transport:fetcher===fetch?'default_fetch':'injected_fetch'}};
+    search:{live_requests:0,upcoming_requests:0,succeeded:0,http_429:0,skipped:[]}};
   const day=quotaDay(now);
   const sameDay=state.day===day;
   const next={...state,day,search_used:sameDay?state.search_used||0:0,rest_used:sameDay?state.rest_used||0:0,
@@ -184,7 +174,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
   const runBudget=reservationMismatch?0:Math.min(searchRunLimit(now),searchAllowance===undefined?searchRunLimit(now):Number.isInteger(searchAllowance)&&searchAllowance>=0?searchAllowance:0);
   if(!runBudget)telemetry.search.skipped.push(reservationMismatch||'no_shared_allowance');
   if(next.search_used>=dailySearchLimit)telemetry.search.skipped.push('daily_limit');
-  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,reservationSlot,searchInterval:new Date(Date.parse(now)+9*3600000).getUTCHours()>=17?60000:1000});
+  const api=collectorAPI({key,next,telemetry,fetcher,pause,clock,runBudget,reservationSlot,searchInterval:jstHour(Date.parse(now))>=18?60000:1000});
   const pendingEnd=state.pending_end||{};
   const nowMs=Date.parse(now);
   next.pending_end={};
@@ -254,7 +244,7 @@ async function collect(channels,{key,previous=[],state={},now=new Date().toISOSt
     return latest>=Date.parse(now)-6*3600000?latest:0;
   };
 
-  // Reserve the existing even-hour discovery frames for upcoming; otherwise scan live.
+  // The designated three frames search upcoming; all other frames search live.
   const upcomingSlot=upcomingSearchSlot(now);
   const upcomingFrame=!!upcomingSlot;
   const phases=upcomingFrame?['upcoming']:['live'];
