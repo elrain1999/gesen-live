@@ -103,7 +103,7 @@ test('published period wording matches the existing archive/expiry logic; future
   assert.equal(M.streams({streams:[stream(channel,{status:'upcoming',starts_at:new Date(at+15*day).toISOString()})]},registered,at).length,1);
   assert.equal(M.streams({streams:[archive(at-day)]},registered,at+day+1).length,0);
   const about=fs.readFileSync('dist/about.html','utf8');
-  assert.match(about,/17:00〜23:59は10分/);assert.match(about,/配信開始から過去30日/);assert.doesNotMatch(about,/14日/);
+  assert.match(about,/00:00〜17:59は60分/);assert.match(about,/18:00〜23:59は15分/);assert.match(about,/配信開始から過去30日/);assert.doesNotMatch(about,/14日/);
 });
 test('approved channels retain all game titles without a blanket exclusion filter',()=>{
   const rows=['麻雀','シューティング','パズル','ガンダムEXVS','英傑大戦'].map((title,i)=>stream(channel,{id:'allowed-'+i,title}));

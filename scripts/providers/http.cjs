@@ -1,4 +1,3 @@
-const {responseDiagnostics}=require('./http-diagnostics.cjs');
 const reasons=new Set(['quotaExceeded','dailyLimitExceeded','keyInvalid','accessNotConfigured','forbidden','channelNotFound','playlistNotFound','invalidParameter','invalidCredentials','rateLimitExceeded','userRateLimitExceeded']);
 class APIError extends Error {
   constructor(code,{status,reason,retryAt}={}) {
@@ -7,12 +6,11 @@ class APIError extends Error {
     if(Number.isFinite(retryAt))this.retry_at=new Date(retryAt).toISOString();
   }
 }
-async function request(url,{headers={},method='GET',body,allow404=false,fetcher=fetch,telemetry,clock=Date.now,onResponse}={}) {
+async function request(url,{headers={},method='GET',body,allow404=false,fetcher=fetch,telemetry,clock=Date.now}={}) {
   if(telemetry)telemetry.requests=(telemetry.requests||0)+1;
   let response;
   try {response=await fetcher(url,{headers,method,body,signal:AbortSignal.timeout(15000)});}
   catch {throw new APIError('API_NETWORK_OR_TIMEOUT');}
-  if(onResponse)onResponse(responseDiagnostics(response,null,clock()));
   if(telemetry){for(const field of ['limit','remaining','reset']){const value=response.headers?.get('ratelimit-'+field);if(value!=null&&Number.isFinite(Number(value)))telemetry['rate_'+field]=Number(value);}}
   if(allow404&&response.status===404)return null;
   if(!response.ok){
@@ -25,7 +23,6 @@ async function request(url,{headers={},method='GET',body,allow404=false,fetcher=
     const retryAt=Math.max(reset||0,after||0)||undefined;
     const error=new APIError(`API_HTTP_${response.status}`,{status:response.status,reason,retryAt});
     error.retryAfterPresent=header!=null;
-    error.response_diagnostics=responseDiagnostics(response,data,clock());
     throw error;
   }
   try{return await response.json();}catch{throw new APIError('API_INVALID_JSON');}

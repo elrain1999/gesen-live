@@ -1,7 +1,7 @@
 import schedule from '../scripts/collection-schedule.cjs';
 const {jstHour,collectionSlot}=schedule;
-const hourlyCron = '3 0-7,15-23 * * *';
-const eveningCron = '3,13,23,33,43,53 8-14 * * *';
+const hourlyCron = '5 0-8,15-23 * * *';
+const eveningCron = '5,20,35,50 9-14 * * *';
 const dispatchUrl = 'https://api.github.com/repos/elrain1999/gesen-live/actions/workflows/update.yml/dispatches';
 const pagesUrl = 'https://elrain1999.github.io/gesen-live/streams.json';
 const minute = 60000;
@@ -10,17 +10,17 @@ const dispatchErrorNames = ['Error', 'TypeError', 'TimeoutError', 'AbortError', 
 export function isScheduledSlot({ cron, scheduledTime }) {
   if (!Number.isFinite(scheduledTime)) return false;
   const minutes = new Date(scheduledTime).getUTCMinutes();
-  return jstHour(scheduledTime) < 17
-    ? cron === hourlyCron && minutes === 3
-    : cron === eveningCron && minutes % 10 === 3;
+  return jstHour(scheduledTime) < 18
+    ? cron === hourlyCron && minutes === 5
+    : cron === eveningCron && minutes % 15 === 5;
 }
 
-// Leave room for runner startup and publishing before the next 60/10-minute slot.
+// Leave room for runner startup and publishing before the next 60/15-minute slot.
 export function isRecent(time, now) {
   const age = now - time;
-  const hourly=jstHour(now)<17;
-  // A result from before :03 must not suppress the new target frame.
-  return age>=0&&age<(hourly?50:8)*minute&&collectionSlot(time)===collectionSlot(now);
+  const hourly=jstHour(now)<18;
+  // A result from before :05 must not suppress the new target frame.
+  return age>=0&&age<(hourly?50:12)*minute&&collectionSlot(time)===collectionSlot(now);
 }
 
 export function snapshotTimes(snapshot, now) {
