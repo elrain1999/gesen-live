@@ -9,6 +9,12 @@
   const states = new Set(Object.keys(labels));
   const games = new Set();
   const snapshotPreview = window.RETRO_RING_OFFLINE_SNAPSHOT;
+  const multiLive = byId('multi-live');
+  if (multiLive) {
+    // Standalone previews have no multi.html; keep their strict CSP intact.
+    multiLive.hidden = Boolean(snapshotPreview);
+    if (!snapshotPreview) multiLive.addEventListener('click', () => window.open('multi.html','_blank','noopener,noreferrer'));
+  }
   if (!snapshotPreview) {
     const banner = byId('top-banner');
     const sources = banner.dataset.sources.split(/\s+/).filter(Boolean);

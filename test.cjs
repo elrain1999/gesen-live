@@ -347,6 +347,7 @@ const {root,production}=require('./tests/helpers.cjs');
         await page.close();
       }
     }
+    await require('./tests/preview-browser.cjs')(browser);
     await require('./tests/multi-browser.cjs')(browser,base,projectPath,fixture);
     console.log('PASS browser: both site paths, mobile widths, keyboard and card targets, filters, sorting, errors and available real previews');
   }finally{if(browser)await browser.close();if(host)host.close();}
