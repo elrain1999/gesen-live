@@ -21,7 +21,7 @@ button[aria-pressed=true]::before { content:'✓ '; }
 :focus-visible { outline:3px solid #8ddfff; outline-offset:2px }
 [hidden] { display:none!important }
 #states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; max-width:520px }
-.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px }
+.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:10px }
 .controls label,.stamp,.meta { color:var(--muted); font-size:.82rem }
 #games-toggle::after { content:' ▾' } #games-toggle[aria-expanded=true]::after { content:' ▴' }
 #games { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
