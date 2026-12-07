@@ -759,17 +759,6 @@
       "youtube_handle": null,
       "twitch_login": null,
       "twitch_user_id": null
-    },
-    {
-      "record_id": "P13-YT-UC62wxiLpnU1LptmtOpV_jrg",
-      "status": "approved_candidate",
-      "platform": "YouTube",
-      "display_name": "Arcade_Replay",
-      "channel_url": "https://www.youtube.com/channel/UC62wxiLpnU1LptmtOpV_jrg",
-      "youtube_channel_id": "UC62wxiLpnU1LptmtOpV_jrg",
-      "youtube_handle": null,
-      "twitch_login": null,
-      "twitch_user_id": null
     }
   ]
 }

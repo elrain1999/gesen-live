@@ -105,8 +105,8 @@ test('Twitch user missing is channel unavailable; missing schedule differs from 
 });
 test('update uses isolated data directory, handles corrupt cache and records every approval without auth',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retro-ring-'));
- try{fs.writeFileSync(path.join(dir,'streams.json'),'{bad');const r=await main({dataDir:dir,now,env:{}});assert.equal(r.checks.length,58*3);assert.equal(r.streams.length,0);assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'streams.json'))).schema_version,1);
- const v=report(r,all);assert.equal(v.channels.length,58);assert.equal(v.counts.auth_not_configured,174);assert.equal(v.channels.filter(c=>c.identifier==='fixed_id_unresolved').length,9);
+ try{fs.writeFileSync(path.join(dir,'streams.json'),'{bad');const r=await main({dataDir:dir,now,env:{}});assert.equal(r.checks.length,57*3);assert.equal(r.streams.length,0);assert.equal(JSON.parse(fs.readFileSync(path.join(dir,'streams.json'))).schema_version,1);
+ const v=report(r,all);assert.equal(v.channels.length,57);assert.equal(v.counts.auth_not_configured,171);assert.equal(v.channels.filter(c=>c.identifier==='fixed_id_unresolved').length,9);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 test('report separates API limit, auth error, channel issue, identity unresolved and successful empty window',()=>{
@@ -367,7 +367,7 @@ test('production collection excludes nen0211 and removes only its cached records
  const result=await main({dataDir:dir,now,env:{},collectors:{YouTube:{collect:async channels=>{
   seen=channels;return {streams:[],checks:[],provider:{status:'not_configured'}};
  }}}});
- assert.equal(seen.length,58);assert.ok(!seen.some(c=>c.youtube_handle==='@nen0211'));
+ assert.equal(seen.length,57);assert.ok(!seen.some(c=>c.youtube_handle==='@nen0211'));
  assert.deepEqual(result.streams.map(s=>s.id),['approved-video']);
 });
 
@@ -388,4 +388,26 @@ test('a confirmed end removes a cached LIVE despite search failure, and the know
  const second=await run(true,[],first.state,later);
  const rows=merge([],second,[yt],later);assert.equal(rows.length,1);assert.equal(rows[0].status,'archive');assert.equal(rows[0].fetched_at,later);
  assert.equal(second.state.known[yt.record_id].includes(old.id),false);
+});
+
+test('deleted Arcade_Replay record is absent from collection and its cached broadcasts are discarded',async t=>{
+ const removed={record_id:'P13-YT-UC62wxiLpnU1LptmtOpV_jrg',youtube_channel_id:'UC62wxiLpnU1LptmtOpV_jrg',
+  display_name:'Arcade_Replay',platform:'YouTube',channel_url:'https://www.youtube.com/channel/UC62wxiLpnU1LptmtOpV_jrg'};
+ assert.ok(!production().channels.some(c=>c.youtube_channel_id===removed.youtube_channel_id));
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'arcade-replay-removal-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const cached=['live','upcoming','archive'].map((status,i)=>stream(removed,{id:'removed-'+i,status,
+  ...(status==='upcoming'?{starts_at:'2026-11-18T00:00:00Z'}:{})}));
+ fs.writeFileSync(path.join(dir,'streams.json'),JSON.stringify({generated_at:now,streams:[...cached,stream(yt,{id:'approved-video'})]}));
+ let called=false;
+ const result=await main({dataDir:dir,now,env:{},collectors:{YouTube:{collect:async(channels,options)=>{
+  called=true;
+  assert.equal(channels.length,57);
+  assert.ok(!channels.some(c=>c.record_id===removed.record_id||c.youtube_channel_id===removed.youtube_channel_id));
+  assert.ok(!options.previous.some(s=>s.channel_id===removed.record_id));
+  return {streams:[],checks:[],provider:{status:'not_configured'}};
+ }}}});
+ assert.ok(called);
+ assert.deepEqual(result.streams.map(s=>s.id),['approved-video']);
+ assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'streams.json'))).streams.map(s=>s.id),['approved-video']);
 });

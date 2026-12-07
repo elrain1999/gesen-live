@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,69);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,58);
+  assert.equal(registered.length,68);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,57);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,11);
   assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,9);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,69);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,68);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
