@@ -75,7 +75,7 @@ test('A: backup retains the next-slot retry opportunity and partial data is fetc
  const partial=await backup.checkPublishedSnapshot({now:()=>at,fetcher:async()=>reply(snapshot(at-minute,'partial'))});
  assert.deepEqual(partial,{refresh:true,reason:'last_collection_incomplete'});
 });
-test('A: the historical 24 videos + 58 playlists duplicate is removed without claiming search savings',async()=>{
+test('A: the current 23 videos + 57 playlists duplicate is removed without claiming search savings',async()=>{
  const fixtureChannels=channels.map((c,i)=>({...c,youtube_channel_id:c.youtube_channel_id||'UC'+String(i).padStart(22,'0')}));
  const uploads=Object.fromEntries(fixtureChannels.map((c,i)=>[c.youtube_channel_id,{playlist:'p'+i}]));
  const calls={search:0,videos:0,playlistItems:0,channels:0};
@@ -87,11 +87,11 @@ test('A: the historical 24 videos + 58 playlists duplicate is removed without cl
  const first='2026-11-28T22:05:40Z';
  const result=await Y.collect(fixtureChannels,{key:'fixture',now:first,state:{uploads},searchAllowance:0,fetcher});
  const s={schema_version:1,generated_at:first,last_success_at:first,providers:{YouTube:result.provider},checks:result.checks,resolutions:result.resolutions,streams:result.streams};
- assert.equal(result.provider.status,'ok');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
+ assert.equal(result.provider.status,'ok');assert.deepEqual(calls,{search:0,videos:23,playlistItems:57,channels:0});
  const at=ms('2026-11-28T22:06:50Z');
  const selected=await mode(s,at);
  if(selected==='fetch')await Y.collect(fixtureChannels,{key:'fixture',now:iso(at),state:result.state,searchAllowance:0,fetcher});
- assert.equal(selected,'skip');assert.deepEqual(calls,{search:0,videos:24,playlistItems:58,channels:0});
+ assert.equal(selected,'skip');assert.deepEqual(calls,{search:0,videos:23,playlistItems:57,channels:0});
 });
 test('A: after a search failure the next admitted search can recover within the hourly frame',async()=>{
  const first=runVideo({start:'2026-11-29T00:10:00Z',allowance:1,searchStatus:429});
@@ -151,7 +151,7 @@ test('B: mock production-sized collection with one search completes below the ex
  const searches=calls.filter(c=>c.resource==='search');
  assert.equal(searches.length,1);
  assert.ok(timer.now()-ms('2026-11-29T10:00Z')<10*minute);
- assert.equal(result.telemetry.endpoints.videos.requests,24);assert.equal(result.telemetry.endpoints.playlistItems.requests,58);
+ assert.equal(result.telemetry.endpoints.videos.requests,23);assert.equal(result.telemetry.endpoints.playlistItems.requests,57);
  assert.equal(result.telemetry.endpoints.search.retries,0);
  t.diagnostic(JSON.stringify({mock_http_ms:250,elapsed_ms:timer.now()-ms('2026-11-29T10:00Z'),searches:searches.length}));
  const workflow=readFileSync('.github/workflows/update.yml','utf8');assert.match(workflow,/timeout-minutes: 10/);
@@ -170,5 +170,5 @@ test('public snapshot schema is unchanged; only private fetch-state gains the la
  const published=JSON.parse(readFileSync(path.join(dir,'streams.json'))),state=JSON.parse(readFileSync(path.join(dir,'fetch-state.json')));
  assert.deepEqual(Object.keys(published).sort(),['schema_version','generated_at','last_success_at','streams','checks','providers','resolutions','telemetry'].sort());
  assert.equal(published.last_search_started_at,undefined);assert.ok(Number.isFinite(Date.parse(state.YouTube.last_search_started_at)));
- assert.equal(published.telemetry.YouTube.search_requests,1);assert.equal(published.checks.length,58*3);
+ assert.equal(published.telemetry.YouTube.search_requests,1);assert.equal(published.checks.length,57*3);
 });

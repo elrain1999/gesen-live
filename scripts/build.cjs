@@ -4,11 +4,11 @@ const model = require('../dist/model.js');
 
 const input = fs.readFileSync('data/channels.public.json');
 const source = JSON.parse(input);
-const registryHash = '00feb852f35a858e8c9ea1ba31ca84d2d8cb64ddf9c6e0ebf327e038e3d09858';
+const registryHash = 'a416bed69db5eb7b37d92aac95bc9dbfd7acdf4a9a107c6ce16599f819a9c7d7';
 if (crypto.createHash('sha256').update(input).digest('hex') !== registryHash) throw Error('Public registry changed: review required');
 const channels = model.channels(source);
 const active = model.activeChannels(channels);
-if (source.channels.length !== 70 || channels.length !== 69 || active.length !== 58) throw Error('Platform count mismatch');
+if (source.channels.length !== 69 || channels.length !== 68 || active.length !== 57) throw Error('Platform count mismatch');
 const fixedIds = active.map(c => c.youtube_channel_id).filter(Boolean);
 if (new Set(fixedIds).size !== fixedIds.length) throw Error('Duplicate YouTube channel ID');
 

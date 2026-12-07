@@ -86,13 +86,13 @@ test('winter and summer PT-day simulation: 42 collections, 39 live plus 3 upcomi
  }
  const live=searches.filter(c=>c.kind==='live'),upcoming=searches.filter(c=>c.kind==='upcoming');
  assert.equal(updates,42);assert.equal(live.length,39);assert.equal(new Set(live.map(c=>c.channel)).size,39);
- assert.equal(upcoming.length,3);assert.equal(searches.length,42);assert.equal(state.search_used,42);assert.equal(playlists.length,58*42);
+ assert.equal(upcoming.length,3);assert.equal(searches.length,42);assert.equal(state.search_used,42);assert.equal(playlists.length,57*42);
  assert.deepEqual(upcoming.map(c=>new Date(Date.parse(c.now)+9*3600000).getUTCHours()).sort((a,b)=>a-b),[0,12,17]);
  t.diagnostic(JSON.stringify({updates,live:live.length,upcoming:upcoming.length,total:searches.length,playlists:playlists.length}));
  }
 });
 
-test('live rotation covers all 58 approved channels across three PT days without adding searches',async()=>{
+test('live rotation covers all 57 approved channels across three PT days without adding searches',async()=>{
  let state={uploads:uploaded(all)};const selected=new Set();let upcoming=0;
  const start=Date.parse('2026-12-01T08:00:00Z');
  for(let offset=0;offset<4320;offset++){
@@ -102,7 +102,7 @@ test('live rotation covers all 58 approved channels across three PT days without
   const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1);
   if(searches[0].kind==='live')selected.add(searches[0].channel);else upcoming++;
  }
- assert.equal(selected.size,58);assert.equal(upcoming,9);
+ assert.equal(selected.size,57);assert.equal(upcoming,9);
 });
 
 test('future upcoming results survive intervening updates and an empty next scheduled search',async()=>{
