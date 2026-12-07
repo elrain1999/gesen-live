@@ -80,3 +80,14 @@ test('reporting runs after deploy, receives both job results, and does not turn 
  assert.doesNotMatch(workflow.slice(workflow.indexOf('  acquisition_status:')),/needs.collect.result != 'success'/);
  assert.doesNotMatch(workflow,/continue-on-error/);
 });
+
+test('a restore failure is reported by collect without a duplicate acquisition-evidence failure',()=>{
+ const workflow=fs.readFileSync('.github/workflows/update.yml','utf8');
+ assert.match(workflow,/restore_result: \$\{\{ steps.restore.outcome \}\}/);
+ assert.match(workflow,/name: Restore freshest published data\n        id: restore/);
+ const condition=workflow.slice(workflow.indexOf('  acquisition_status:')).split('\n').find(line=>line.trim().startsWith('if:'));
+ assert.match(condition,/needs.collect.outputs.restore_result != 'failure'/);
+ assert.match(condition,/needs.collect.outputs.acquired == 'true'/);
+ assert.match(condition,/needs.collect.result == 'failure'/);
+ assert.doesNotMatch(workflow,/continue-on-error/);
+});

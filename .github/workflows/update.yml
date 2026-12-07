@@ -49,6 +49,7 @@ jobs:
     outputs:
       deployable: ${{ steps.snapshot.outputs.deployable }}
       acquired: ${{ steps.acquisition.outcome == 'success' }}
+      restore_result: ${{ steps.restore.outcome }}
     env:
       CACHE_SCOPE: ${{ github.ref_name }}
       AUTOMATED_COLLECTION: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.cloudflare == true) }}
@@ -73,6 +74,7 @@ jobs:
           key: stream-v6-${{ env.CACHE_SCOPE }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: stream-v6-${{ env.CACHE_SCOPE }}-
       - name: Restore freshest published data
+        id: restore
         if: github.repository == 'elrain1999/gesen-live' && github.ref == 'refs/heads/main'
         run: node scripts/snapshot-guard.cjs restore
       - name: Check recent automatic collection
@@ -194,7 +196,8 @@ jobs:
 
   acquisition_status:
     needs: [collect, deploy]
-    if: always() && (needs.collect.result == 'failure' || needs.collect.result == 'cancelled' || needs.collect.outputs.acquired == 'true')
+    # Restore failures are already reported by collect before API acquisition.
+    if: always() && needs.collect.outputs.restore_result != 'failure' && (needs.collect.result == 'failure' || needs.collect.result == 'cancelled' || needs.collect.outputs.acquired == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

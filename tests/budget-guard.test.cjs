@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {reserve}=require('../scripts/search-budget.cjs');
-const {canReplace,guard}=require('../scripts/snapshot-guard.cjs');
+const {canReplace,guard,run:runGuard}=require('../scripts/snapshot-guard.cjs');
 const Y=require('../scripts/providers/youtube.cjs');
 const {production}=require('./helpers.cjs');
 const now='2026-11-25T10:00:00Z';
@@ -101,7 +101,7 @@ test('restore selects newer published snapshot, preserves newer local data and r
   await guard('restore',{fetcher:async()=>({ok:true,json:async()=>old})});assert.deepEqual(JSON.parse(fs.readFileSync('data/streams.json')),recent);
   fs.writeFileSync('dist/streams.json',JSON.stringify(old));await assert.rejects(guard('publish',{fetcher}),/ROLLBACK/);
   fs.writeFileSync('dist/streams.json',JSON.stringify(recent));await guard('publish',{fetcher});
-  await assert.rejects(guard('publish',{fetcher:async()=>({ok:false})}),/UNAVAILABLE/);
+  await assert.rejects(guard('publish',{fetcher:async()=>({ok:false})}),/PUBLISHED_SNAPSHOT_HTTP_ERROR/);
  }finally{process.chdir(cwd);fs.rmSync(dir,{recursive:true,force:true});}
 });
 
@@ -157,4 +157,91 @@ test('PT reset inside the :05 target frame does not duplicate a previous-day res
   assert.equal((await reserve({...options(mock),now:after})).allowed,0);
   assert.equal((await reserve({...options(mock),now:next})).allowed,1);
  }
+});
+
+async function withGuardFiles(action){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'freshness-retry-')),cwd=process.cwd();
+ try{
+  process.chdir(dir);fs.mkdirSync('data');fs.mkdirSync('dist');
+  const old=snapshot('2026-11-23T14:34Z'),recent=snapshot(now),logs=[],waits=[];
+  fs.writeFileSync('data/streams.json',JSON.stringify(old));
+  fs.writeFileSync('dist/streams.json',JSON.stringify(recent));
+  await action({old,recent,logs,waits,options:{pause:async n=>waits.push(n),logger:{warn:s=>logs.push(s),error:s=>logs.push(s)}}});
+ }finally{process.chdir(cwd);fs.rmSync(dir,{recursive:true,force:true});}
+}
+const pageReply=data=>({ok:true,status:200,json:async()=>data});
+
+test('a transient Pages HTTP error retries the public JSON read and restores only a validated snapshot',async()=>{
+ await withGuardFiles(async({recent,options,waits,logs})=>{
+  const urls=[];
+  await guard('restore',{...options,fetcher:async(url,request)=>{
+   urls.push(url);assert.equal(request.redirect,'manual');assert.equal(request.cache,'no-store');
+   return urls.length===1?{ok:false,status:503}:pageReply(recent);
+  }});
+  assert.equal(urls.length,2);assert.ok(urls.every(url=>new URL(url).origin==='https://elrain1999.github.io'&&new URL(url).pathname==='/gesen-live/streams.json'));
+  assert.deepEqual(waits,[500]);assert.match(logs[0],/PUBLISHED_SNAPSHOT_HTTP_ERROR.*503/);
+  assert.deepEqual(JSON.parse(fs.readFileSync('data/streams.json')),recent);
+ });
+});
+test('network and timeout failures recover within three reads without logging raw exception text',async()=>{
+ await withGuardFiles(async({old,options,waits,logs})=>{
+  let calls=0;
+  await guard('publish',{...options,fetcher:async()=>{
+   calls++;
+   if(calls===1)throw Object.assign(Error('do-not-log-credential'),{cause:{code:'ECONNRESET'}});
+   if(calls===2)throw Object.assign(Error('do-not-log-credential'),{name:'TimeoutError'});
+   return pageReply(old);
+  }});
+  assert.equal(calls,3);assert.deepEqual(waits,[500,1500]);
+  assert.match(logs.join('\n'),/ECONNRESET/);assert.match(logs.join('\n'),/PUBLISHED_SNAPSHOT_TIMEOUT/);
+  assert.doesNotMatch(logs.join('\n'),/do-not-log-credential/);
+ });
+});
+test('exhausted reads fail closed in both modes and never replace a valid local cache',async()=>{
+ await withGuardFiles(async({options})=>{
+  const before=fs.readFileSync('data/streams.json','utf8'),dist=fs.readFileSync('dist/streams.json','utf8');
+  for(const mode of ['restore','publish']){
+   let calls=0;
+   await assert.rejects(guard(mode,{...options,fetcher:async()=>{calls++;return {ok:false,status:502};}}),e=>e.code==='PUBLISHED_SNAPSHOT_HTTP_ERROR'&&e.status===502&&e.attempts===3);
+   assert.equal(calls,3);
+  }
+  assert.equal(fs.readFileSync('data/streams.json','utf8'),before);assert.equal(fs.readFileSync('dist/streams.json','utf8'),dist);
+ });
+});
+test('invalid JSON, invalid dates/schema and permanent HTTP failures are not retried or accepted',async()=>{
+ await withGuardFiles(async({recent,options,waits})=>{
+  const future=new Date(Date.now()+3600000).toISOString();
+  for(const reply of [
+   {ok:false,status:403},{ok:false,status:302},
+   {ok:true,status:200,json:async()=>{throw SyntaxError('do-not-log-body');}},
+   pageReply({...recent,checks:null}),pageReply({...recent,generated_at:future}),pageReply({...recent,last_success_at:future})
+  ]){
+   let calls=0;
+   await assert.rejects(guard('restore',{...options,fetcher:async()=>{calls++;return reply;}}));
+   assert.equal(calls,1);
+  }
+  assert.deepEqual(waits,[]);
+ });
+});
+test('retry success still enforces both timestamp rollback checks and preserves newer local data',async()=>{
+ await withGuardFiles(async({old,recent,options})=>{
+  for(const mode of ['restore','publish']){
+   let calls=0;
+   fs.writeFileSync('data/streams.json',JSON.stringify(recent));
+   const fetcher=async()=>++calls===1?{ok:false,status:500}:pageReply(mode==='restore'?old:snapshot('2026-11-25T10:15Z'));
+   if(mode==='restore')await guard(mode,{...options,fetcher});
+   else await assert.rejects(guard(mode,{...options,fetcher}),/SNAPSHOT_ROLLBACK_REFUSED/);
+   assert.deepEqual(JSON.parse(fs.readFileSync('data/streams.json')),recent);
+  }
+ });
+});
+test('CLI reports restore failure safely at its source instead of implying YouTube acquisition failed',async()=>{
+ await withGuardFiles(async({options,logs})=>{
+  const env={GITHUB_STEP_SUMMARY:'summary'};
+  assert.equal(await runGuard('restore',{...options,env,fetcher:async()=>({ok:false,status:503})}),1);
+  const summary=fs.readFileSync('summary','utf8');
+  assert.match(summary,/PUBLISHED_SNAPSHOT_HTTP_ERROR/);assert.match(summary,/"http_status":503/);assert.match(summary,/"attempts":3/);
+  assert.match(summary,/Stopped before YouTube acquisition/);assert.doesNotMatch(summary,/missing_or_invalid_acquisition_evidence/);
+  assert.equal(logs.filter(line=>line.startsWith('::error::')).length,1);
+ });
 });
