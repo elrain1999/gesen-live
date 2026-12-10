@@ -12,7 +12,7 @@ const searchRunLimit=()=>1;
 const upcomingSearchSlot=now=>{
   const time=Date.parse(now),target=time-5*60000;
   const frame=Math.floor(target/3600000)*3600000+5*60000;
-  return [0,12,17].includes(jstHour(frame))?new Date(frame+9*3600000).toISOString().slice(0,16):null;
+  return collectionSlot(time)===collectionSlot(frame)&&[0,12,17].includes(jstHour(frame))?new Date(frame+9*3600000).toISOString().slice(0,16):null;
 };
 const handle=value=>String(value||'').normalize('NFC').toLowerCase();
 const channelId=value=>/^UC[\w-]{22}$/.test(value);

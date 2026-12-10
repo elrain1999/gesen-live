@@ -5,7 +5,9 @@ const {collectionSlot}=require('./collection-schedule.cjs');
 const branch='youtube-quota-state',file='search-budget.json',limit=80;
 async function reserve({token,repository,now=new Date().toISOString(),fetcher=fetch}={}){
   if(!token||repository!=='elrain1999/gesen-live')return {allowed:0,reason:'shared_ledger_unavailable'};
-  const day=quotaDay(now),slot=collectionSlot(Date.parse(now)),legacySlot=String(Math.floor(Date.parse(now)/900000));
+  const time=Date.parse(now),day=quotaDay(now),slot=collectionSlot(time);
+  // Conservatively honor earlier 15/60-minute reservations during the rollout.
+  const aliases=[slot,String(Math.floor(time/900000)),`quarter:${Math.floor((time-300000)/900000)}`,`hour:${Math.floor((time-300000)/3600000)}`];
   const base='https://api.github.com/repos/'+repository;
   async function api(route,method='GET',body){
     const r=await fetcher(base+route,{method,headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json','content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(10000)});
@@ -26,10 +28,10 @@ async function reserve({token,repository,now=new Date().toISOString(),fetcher=fe
       const stored=JSON.parse(Buffer.from(read.data.content,'base64').toString());
       if(!/^\d{4}-\d{2}-\d{2}$/.test(stored.day)||stored.day>day||!Number.isInteger(stored.used)||stored.used<0||stored.used>limit||!Array.isArray(stored.slots))break;
       // PT midnight can fall inside a :03-anchored frame; do not reserve it twice.
-      if(stored.day!==day&&stored.slots.includes(slot))return {allowed:0,day,used:0,reason:'slot_already_reserved'};
+      if(stored.day!==day&&aliases.some(key=>stored.slots.includes(key)))return {allowed:0,day,used:0,reason:'slot_already_reserved'};
       const ledger=stored.day===day?stored:{day,used:0,slots:[]};
-      // Honor pre-migration 15-minute reservations until their PT day expires.
-      if(ledger.slots.includes(slot)||ledger.slots.includes(legacySlot))return {allowed:0,day,used:ledger.used,reason:'slot_already_reserved'};
+      // Old frame aliases can skip a transition search; they never grant extra quota.
+      if(aliases.some(key=>ledger.slots.includes(key)))return {allowed:0,day,used:ledger.used,reason:'slot_already_reserved'};
       const allowed=Math.min(searchRunLimit(now),limit-ledger.used);
       if(!allowed)return {allowed:0,day,used:ledger.used,reason:'daily_limit'};
       const next={day,used:ledger.used+allowed,slots:[...ledger.slots,slot]};

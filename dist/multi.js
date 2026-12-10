@@ -8,6 +8,14 @@
   let snapshot = {}, error = '', pending = false, selected = null, apiPromise;
   const mobile = matchMedia('(max-width:540px)');
   const slots = [];
+  let controlsVisible = true;
+  const controlsToggle = byId('controls-toggle');
+  controlsToggle.onclick = () => {
+    controlsVisible = !controlsVisible;
+    controlsToggle.textContent = controlsVisible ? '操作を隠す' : '操作を表示';
+    controlsToggle.setAttribute('aria-expanded', String(controlsVisible));
+    for (const slot of slots) slot.overlay.hidden = !slot.item || !controlsVisible;
+  };
   function button(text, action) {
     const element = document.createElement('button');
     element.type = 'button'; element.textContent = text; element.onclick = action;
@@ -26,14 +34,6 @@
   function captions(player) {
     // Apply again when YouTube makes the captions module available.
     try { player.setOption('captions', 'track', {}); } catch { /* Not all videos have captions. */ }
-  }
-  function wake(slot) {
-    slot.root.classList.remove('quiet');
-    clearTimeout(slot.timer);
-    slot.timer = setTimeout(() => {
-      if (slot.dragging) { wake(slot); return; }
-      slot.root.classList.add('quiet');
-    }, 4000);
   }
   function loadAPI() {
     if (window.YT?.Player) return Promise.resolve();
@@ -56,15 +56,14 @@
     slot.version++;
     slot.player?.destroy(); slot.player = null; slot.ready = false; slot.item = null;
     slot.holder.replaceChildren(); slot.overlay.hidden = true; slot.empty.hidden = false;
-    slot.message.textContent = ''; slot.reveal.hidden = true;
+    slot.message.textContent = '';
   }
   async function assign(slot, item) {
     clear(slot); slot.item = item;
     const version = slot.version;
-    slot.empty.hidden = true; slot.overlay.hidden = false; slot.reveal.hidden = false;
+    slot.empty.hidden = true; slot.overlay.hidden = !controlsVisible;
     slot.name.textContent = `${slot.number} · ${item.channel.display_name} — ${item.title}`;
     slot.message.textContent = 'プレイヤーを読み込み中…';
-    wake(slot);
     try {
       await loadAPI();
       if (slot.version !== version) return;
@@ -119,24 +118,14 @@
     const label = document.createElement('label'); label.textContent = '音量';
     const volume = document.createElement('input'); volume.type = 'range'; volume.min = '0'; volume.max = '100'; volume.value = '100';
     volume.setAttribute('aria-label', `画面${number}の音量`);
-    volume.oninput = () => { slot.volume = Number(volume.value); audio(slot); wake(slot); };
-    volume.onpointerdown = () => { slot.dragging = true; };
+    volume.oninput = () => { slot.volume = Number(volume.value); audio(slot); };
     label.append(volume);
     actions.append(button('変更', () => open(slot)), slot.mute, label);
     slot.overlay.append(slot.name, actions);
     slot.message = document.createElement('p'); slot.message.className = 'slot-error'; slot.message.setAttribute('role','status');
-    slot.reveal = button('操作を表示', () => wake(slot));
-    slot.reveal.className = 'reveal-controls'; slot.reveal.hidden = true;
-    slot.reveal.setAttribute('aria-label', `画面${number}の操作を表示`);
-    root.append(slot.holder, slot.empty, slot.overlay, slot.message, slot.reveal);
-    for (const type of ['pointermove','pointerdown','focusin','keydown']) root.addEventListener(type, event => {
-      if (!event.target.closest?.('.reveal-controls')) wake(slot);
-    });
+    root.append(slot.holder, slot.empty, slot.overlay, slot.message);
     slots.push(slot); byId('slots').append(root);
   }
-  for (const type of ['pointerup','pointercancel']) document.addEventListener(type, () => {
-    for (const slot of slots) if (slot.dragging) { slot.dragging = false; wake(slot); }
-  });
   mobile.addEventListener('change', () => {
     // Do not leave a hidden fourth player playing audio on portrait phones.
     const slot = slots[3];

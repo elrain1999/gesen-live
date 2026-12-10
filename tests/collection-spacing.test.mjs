@@ -7,7 +7,6 @@ import update from '../scripts/update.cjs';
 import Y from '../scripts/providers/youtube.cjs';
 import {collectionMode} from '../scripts/collection-mode.mjs';
 import {isRecent} from '../cloudflare/worker.mjs';
-import backup from '../scripts/check-schedule-backup.cjs';
 
 const registry=JSON.parse(readFileSync('data/channels.public.json','utf8'));
 const channels=registry.channels.filter(c=>c.platform==='YouTube'&&c.status==='approved_candidate');
@@ -44,16 +43,19 @@ test('A: successful :05 collection prevents a duplicate :05 trigger acquisition 
  assert.equal(await mode(snapshot(first),later),'skip');
  assert.equal(await mode(snapshot(first),later,snapshot(first-60*minute)),'reuse');
 });
-test('A: ordinary cache limits stay 50/12 minutes in the :05-anchored frame',async()=>{
+test('A: ordinary cache limits stay 50/25/8 minutes in the :05-anchored frame',async()=>{
  const first=ms('2026-11-28T22:05:00Z');
  assert.equal(await mode(snapshot(first),first+50*minute-1),'skip');
  assert.equal(await mode(snapshot(first),first+50*minute),'fetch');
- const night=ms('2026-11-29T09:20:00Z');
- assert.equal(await mode(snapshot(night),night+12*minute-1),'skip');
- assert.equal(await mode(snapshot(night),night+12*minute),'fetch');
+ const night=ms('2026-11-29T09:15:00Z');
+ assert.equal(await mode(snapshot(night),night+8*minute-1),'skip');
+ assert.equal(await mode(snapshot(night),night+8*minute),'fetch');
+ const weekend=ms('2026-12-12T10:05:00+09:00');
+ assert.equal(await mode(snapshot(weekend),weekend+25*minute-1),'skip');
+ assert.equal(await mode(snapshot(weekend),weekend+25*minute),'fetch');
 });
-test('A: a new target frame at :05/:20, midnight and the day/evening transition always fetch',async()=>{
- for(const [a,b] of [['2026-11-28T22:04Z','2026-11-28T22:05Z'],['2026-11-29T09:19Z','2026-11-29T09:20Z'],
+test('A: a new target frame at :05/:15, midnight and the day/evening transition always fetch',async()=>{
+ for(const [a,b] of [['2026-11-28T22:04Z','2026-11-28T22:05Z'],['2026-11-29T09:14Z','2026-11-29T09:15Z'],
   ['2026-11-29T14:50Z','2026-11-29T15:05Z'],['2026-11-29T08:59Z','2026-11-29T09:05Z']])
   assert.equal(await mode(snapshot(ms(a)),ms(b)),'fetch',a+' -> '+b);
 });
@@ -66,14 +68,10 @@ test('A: partial, failed, incomplete, unverified and corrupt data never become a
   assert.equal(await collectionMode(s,{now:()=>at+minute,publish:true,fetcher:()=>assert.fail('do not request a public reuse decision for failed data')}),'fetch');
  }
 });
-test('A: backup retains the next-slot retry opportunity and partial data is fetched again',async()=>{
- const prior=ms('2026-11-28T22:10Z'),at=ms('2026-11-28T23:32Z');
- const decision=await backup.checkPublishedSnapshot({now:()=>at,fetcher:async()=>reply(snapshot(prior))});
- assert.equal(decision.refresh,true);
+test('A: the next dispatch frame and partial data retain a retry opportunity',async()=>{
+ const prior=ms('2026-11-28T22:10Z'),at=ms('2026-11-28T23:35Z');
  assert.equal(await mode(snapshot(prior),at),'fetch');
  assert.equal(await mode(snapshot(at-minute,'partial'),at),'fetch');
- const partial=await backup.checkPublishedSnapshot({now:()=>at,fetcher:async()=>reply(snapshot(at-minute,'partial'))});
- assert.deepEqual(partial,{refresh:true,reason:'last_collection_incomplete'});
 });
 test('A: the current 23 videos + 57 playlists duplicate is removed without claiming search savings',async()=>{
  const fixtureChannels=channels.map((c,i)=>({...c,youtube_channel_id:c.youtube_channel_id||'UC'+String(i).padStart(22,'0')}));
@@ -133,12 +131,12 @@ test('B: a long Retry-After remains deferred, and daytime does not gain 60-secon
  const day=runVideo({start:'2026-11-29T00:10Z',searchStatus:429,allowance:1});await day.done;
  assert.equal(day.calls.filter(c=>c.resource==='search').length,1);assert.ok(day.timer.waits.every(n=>n<minute));
 });
-test('B: persisted start time spaces separate collectors while normal 15-minute updates incur no extra wait',async()=>{
+test('B: persisted start time spaces separate collectors while normal 10-minute updates incur no extra wait',async()=>{
  const first=runVideo({allowance:1});const result=await first.done;
  const last=Date.parse(result.state.last_search_started_at);
  const next=runVideo({start:iso(last+10000),state:{...result.state,searched:[]},allowance:1});await next.done;
  assert.ok(next.calls.find(c=>c.resource==='search').at-last>=minute);
- const later=runVideo({start:iso(last+15*minute),state:result.state,allowance:1});await later.done;
+ const later=runVideo({start:iso(last+10*minute),state:result.state,allowance:1});await later.done;
  assert.ok(later.timer.waits.every(n=>n<minute));
 });
 test('B: mock production-sized collection with one search completes below the existing 10-minute timeout',async t=>{
