@@ -5,9 +5,7 @@ header { display:flex; justify-content:space-between; align-items:center; gap:12
 .slot { position:relative; aspect-ratio:16/9; background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; min-width:0 }
 .player, .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0 }
 .slot-empty { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:0 }
-.slot-overlay { position:absolute; left:0; right:0; top:0; padding:6px; background:#101516e8; transition:opacity .25s }
-.slot.quiet .slot-overlay { opacity:0; pointer-events:none }
-.slot.quiet .slot-overlay:has(:focus-visible) { opacity:1; pointer-events:auto }
+.slot-overlay { position:absolute; left:0; right:0; top:0; padding:6px; background:#101516e8 }
 .slot-name { margin:0 0 4px; font-size:.75rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .slot-actions { display:flex; gap:6px; align-items:center }
 .slot-actions button { padding:4px 8px; font-size:.75rem; white-space:nowrap }
@@ -30,7 +28,6 @@ dialog::backdrop { background:#000b }
   .help { margin:8px 0 }
   .live-option img { width:90px }
 }
-@media(prefers-reduced-motion:reduce) { .slot-overlay { transition:none } }
 
-.reveal-controls { position:absolute; right:6px; bottom:6px; font-size:.75rem; background:#101516e8 }
-.slot:not(.quiet) .reveal-controls { opacity:0; pointer-events:none }
+
+#controls-toggle { margin-bottom:12px }

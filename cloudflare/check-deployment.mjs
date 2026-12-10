@@ -2,7 +2,7 @@ import {pathToFileURL} from 'node:url';
 
 const worker = 'gesen-live-scheduler';
 const secretName = 'GITHUB_DISPATCH_TOKEN';
-const expectedCrons = ['5 0-8,15-23 * * *', '5,20,35,50 9-14 * * *'];
+const expectedCrons = ['5 0-8,15-23 * * *', '5,15,25,35,45,55 9-14 * * *', '35 1-8 * * SAT,SUN'];
 
 export async function checkDeployment(phase, {accountId, token, fetcher = fetch}) {
   if (!['preflight', 'verify'].includes(phase)) throw new Error('Unknown deployment check');
@@ -42,7 +42,7 @@ export async function checkDeployment(phase, {accountId, token, fetcher = fetch}
   const {schedules} = (await read('/schedules', 'Cron schedules')) || {};
   if (!Array.isArray(schedules) || schedules.length !== expectedCrons.length ||
       !expectedCrons.every(cron => schedules.some(schedule => schedule?.cron === cron))) {
-    throw new Error('The two expected UTC Cron Triggers were not confirmed');
+    throw new Error('The three expected UTC Cron Triggers were not confirmed');
   }
 }
 
@@ -54,7 +54,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       token: process.env.CLOUDFLARE_API_TOKEN
     });
     console.log(phase === 'verify'
-      ? 'Existing Worker Secret binding and both UTC Cron Triggers verified'
+      ? 'Existing Worker Secret binding and all three UTC Cron Triggers verified'
       : 'Existing Worker and Secret binding verified');
   } catch (error) {
     console.error(error.message);

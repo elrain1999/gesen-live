@@ -62,20 +62,19 @@ module.exports = async function testMulti(browser, base, projectPath, fixture) {
     await slots.nth(0).getByRole('slider').fill('35');
     assert.deepEqual(await page.evaluate(()=>window.testPlayers.map(p=>p.volume)),[35,100]);
     assert.deepEqual(await page.evaluate(()=>window.testPlayers.map(p=>p.caption.value)),[{},{}]);
-    await page.locator('h1').click();
-    await page.evaluate(()=>document.activeElement.blur());
-    await page.clock.runFor(4500);
-    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.slot-overlay')).opacity==='0',null,{timeout:5000});
-    await slots.nth(0).getByRole('button',{name:'画面1の操作を表示'}).click();
-    await page.clock.runFor(300);
-    assert.equal(await slots.nth(0).locator('.slot-overlay').evaluate(n=>getComputedStyle(n).opacity),'1');
+    const toggle = page.getByRole('button',{name:'操作を隠す',exact:true});
+    await toggle.click();
+    assert.equal(await slots.nth(0).locator('.slot-overlay').isVisible(),false);
+    assert.equal(await slots.nth(1).locator('.slot-overlay').isVisible(),false);
+    await page.getByRole('button',{name:'操作を表示',exact:true}).click();
+    assert.equal(await slots.nth(0).locator('.slot-overlay').isVisible(),true);
+    assert.equal(await slots.nth(1).locator('.slot-overlay').isVisible(),true);
     // Refreshing the static snapshot must not recreate a selected player.
     snapshot.streams=[];
     await page.clock.runFor(300000);
     await page.waitForFunction(()=>document.querySelectorAll('.live-option').length===0);
     assert.equal(await slots.locator('iframe').count(),2);
     assert.equal(await page.evaluate(()=>window.testPlayers.length),2);
-    await slots.nth(0).dispatchEvent('pointermove');
     await slots.nth(0).getByRole('button',{name:'変更',exact:true}).click();
     assert.match(await page.locator('#picker-empty').innerText(),/ありません/);
     await page.locator('#clear-slot').click();
@@ -110,6 +109,30 @@ module.exports = async function testMulti(browser, base, projectPath, fixture) {
     await page.keyboard.press('Enter'); assert.equal(await page.locator('#picker').isVisible(),true);
     await page.keyboard.press('Escape'); assert.equal(await page.locator('#picker').isVisible(),false);
     assert.equal(await page.locator('#live-options img[src="x"]').count(),0);
+    // All three portrait players share a single control outside the embedded region.
+    for (const n of [0,2]) {
+      await slots.nth(n).getByRole('button',{name:`画面${n+1}：ライブを選択`}).click();
+      await page.locator('.live-option').first().click();
+    }
+    await page.waitForFunction(()=>window.testPlayers.length===5&&window.testPlayers[4].playing);
+    const playerState = () => page.evaluate(()=>window.testPlayers.map(p=>({src:p.frame.src,muted:p.muted,volume:p.volume,playing:p.playing,destroyed:!!p.destroyed})));
+    const beforeToggle = await playerState();
+    const common = page.locator('#controls-toggle');
+    assert.equal(await page.locator('.reveal-controls').count(),0);
+    assert.equal(await page.getByRole('button',{name:'操作を隠す',exact:true}).count(),1);
+    assert.equal(await page.evaluate(()=>document.querySelector('#controls-toggle').getBoundingClientRect().bottom<=document.querySelector('.slot').getBoundingClientRect().top),true);
+    for (let n=0;n<3;n++) assert.equal(await slots.nth(n).locator('.slot-overlay').isVisible(),true);
+    await common.click();
+    assert.equal(await common.innerText(),'操作を表示');assert.equal(await common.getAttribute('aria-expanded'),'false');
+    for (let n=0;n<3;n++) assert.equal(await slots.nth(n).locator('.slot-overlay').isVisible(),false);
+    await slots.nth(0).dispatchEvent('pointermove');
+    await page.clock.runFor(5000);
+    assert.equal(await slots.nth(0).locator('.slot-overlay').isVisible(),false);
+    assert.deepEqual(await playerState(),beforeToggle);
+    await common.click();
+    assert.equal(await common.innerText(),'操作を隠す');assert.equal(await common.getAttribute('aria-expanded'),'true');
+    for (let n=0;n<3;n++) assert.equal(await slots.nth(n).locator('.slot-overlay').isVisible(),true);
+    assert.deepEqual(await playerState(),beforeToggle);
     // Fresh load with no usable data reports an error, never inventing live options.
     fail=true; await page.reload();
     await page.waitForFunction(()=>document.querySelector('#multi-status').textContent.includes('読み込めません'));
@@ -118,5 +141,5 @@ module.exports = async function testMulti(browser, base, projectPath, fixture) {
     assert.equal(requests.some(url=>/googleapis\.com/.test(url)),false);
     await context.close();
   }
-  console.log('PASS Multi Live: both paths, layouts, picker, independent players/audio, captions, idle overlay, refresh preservation, errors, keyboard and no Data API requests');
+  console.log('PASS Multi Live: both paths, layouts, picker, independent players/audio, captions, shared overlay toggle, refresh preservation, errors, keyboard and no Data API requests');
 };

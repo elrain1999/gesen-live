@@ -5,6 +5,7 @@ const Y=require('../scripts/providers/youtube.cjs');
 const registry=JSON.parse(readFileSync('data/channels.public.json'));
 const all=registry.channels.filter(c=>c.platform==='YouTube'&&c.status==='approved_candidate').map((c,i)=>({...c,youtube_channel_id:c.youtube_channel_id||'UC'+String(i).padStart(22,'0')}));
 const small=all.slice(0,3);
+const {collectionInterval}=require('../scripts/collection-schedule.cjs');
 const reply=(data,status=200)=>({ok:status===200,status,headers:{get:()=>null},json:async()=>data});
 const uploaded=channels=>Object.fromEntries(channels.map(c=>[c.youtube_channel_id,{playlist:c.record_id}]));
 const skipLive=(channels,now)=>({day:Y.quotaDay(now),searched:channels.map(c=>c.record_id+':live')});
@@ -75,18 +76,18 @@ test('429 response counting is exact, no search retry, cooldown survives, and th
  assert.equal(stopped.calls.filter(c=>c.resource==='search').length,0);assert.ok(stopped.result.telemetry.search.skipped.includes('daily_limit'));
  assert.ok(first.waits.every(n=>n<60000));
 });
-test('winter and summer PT-day simulation: 42 collections, 39 live plus 3 upcoming',async t=>{
+test('winter and summer PT-day simulation: 54 collections, 51 live plus 3 upcoming',async t=>{
  for(const start of [Date.parse('2026-11-30T08:00:00Z'),Date.parse('2026-07-01T07:00:00Z')]){
  let state={uploads:uploaded(all)},updates=0;const searches=[],playlists=[];
  for(let offset=0;offset<1440;offset++){
   const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
-  if(!(hour>=18?minute%15===5:minute===5))continue;
+  if(!((minute-5+60)%collectionInterval(at)===0))continue;
   const now=new Date(at).toISOString(),r=await collect({now,state,channels:all,allowance:Y.searchRunLimit(now)});state=r.result.state;updates++;
   searches.push(...r.calls.filter(c=>c.resource==='search').map(c=>({...c,now})));playlists.push(...r.calls.filter(c=>c.resource==='playlistItems'));
  }
  const live=searches.filter(c=>c.kind==='live'),upcoming=searches.filter(c=>c.kind==='upcoming');
- assert.equal(updates,42);assert.equal(live.length,39);assert.equal(new Set(live.map(c=>c.channel)).size,39);
- assert.equal(upcoming.length,3);assert.equal(searches.length,42);assert.equal(state.search_used,42);assert.equal(playlists.length,57*42);
+ assert.equal(updates,54);assert.equal(live.length,51);assert.equal(new Set(live.map(c=>c.channel )).size,51);
+ assert.equal(upcoming.length,3);assert.equal(searches.length,54);assert.equal(state.search_used,54);assert.equal(playlists.length,57*54);
  assert.deepEqual(upcoming.map(c=>new Date(Date.parse(c.now)+9*3600000).getUTCHours()).sort((a,b)=>a-b),[0,12,17]);
  t.diagnostic(JSON.stringify({updates,live:live.length,upcoming:upcoming.length,total:searches.length,playlists:playlists.length}));
  }
@@ -97,7 +98,7 @@ test('live rotation covers all 57 approved channels across three PT days without
  const start=Date.parse('2026-12-01T08:00:00Z');
  for(let offset=0;offset<4320;offset++){
   const at=start+offset*60000,jst=new Date(at+9*3600000),hour=jst.getUTCHours(),minute=jst.getUTCMinutes();
-  if(!(hour>=18?minute%15===5:minute===5))continue;
+  if(!((minute-5+60)%collectionInterval(at)===0))continue;
   const now=new Date(at).toISOString(),r=await collect({now,state,channels:all});state=r.result.state;
   const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1);
   if(searches[0].kind==='live')selected.add(searches[0].channel);else upcoming++;
@@ -125,4 +126,23 @@ test('future upcoming results survive intervening updates and an empty next sche
   if(failDetails)assert.equal(previous[0].fetched_at,before);
  }
  assert.deepEqual(queries.map(q=>q[1]),['upcoming','live','live','upcoming']);
+});
+
+test('weekend half-hour frames do not add upcoming searches at 12:35 or 17:35',async()=>{
+ for(const day of ['2026-12-12','2026-12-13'])for(const [time,kind] of [['00:05','upcoming'],['12:05','upcoming'],['12:34','upcoming'],['12:35','live'],['17:05','upcoming'],['17:35','live'],['18:05','live']]){
+  const r=await collect({now:day+'T'+time+':00+09:00'});
+  const searches=r.calls.filter(c=>c.resource==='search');assert.equal(searches.length,1);assert.equal(searches[0].kind,kind,day+time);
+ }
+});
+test('a weekend JST day retains three upcoming slots and never exceeds one search per update or the PT cap',async t=>{
+ let state={uploads:uploaded(all)},updates=0;const searches=[];
+ const start=Date.parse('2026-12-12T00:00:00+09:00');
+ for(let offset=0;offset<1440;offset++){
+  const at=start+offset*60000,minute=new Date(at).getUTCMinutes();
+  if((minute-5+60)%collectionInterval(at)!==0)continue;
+  const r=await collect({now:new Date(at).toISOString(),state,channels:all});state=r.result.state;updates++;
+  const called=r.calls.filter(c=>c.resource==='search');assert.ok(called.length<=1);assert.ok(state.search_used<=80);searches.push(...called);
+ }
+ assert.equal(updates,62);assert.ok(searches.length<=62);assert.equal(searches.filter(c=>c.kind==='upcoming').length,3);
+ t.diagnostic(JSON.stringify({weekend_updates:updates,search_requests:searches.length,upcoming:3}));
 });

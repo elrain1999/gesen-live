@@ -5,6 +5,7 @@ const {reserve}=require('../scripts/search-budget.cjs');
 const {canReplace,guard,run:runGuard}=require('../scripts/snapshot-guard.cjs');
 const Y=require('../scripts/providers/youtube.cjs');
 const {production}=require('./helpers.cjs');
+const {collectionInterval}=require('../scripts/collection-schedule.cjs');
 const now='2026-11-25T10:00:00Z';
 function mockLedger(initial){
  let state=initial,version=1;
@@ -52,21 +53,21 @@ test('PT midnight resets ledger and summer reset uses Los Angeles daylight savin
  assert.equal(Y.quotaDay('2026-07-01T06:59:59Z'),'2026-06-30');
  assert.equal(Y.quotaDay('2026-07-01T07:00:00Z'),'2026-07-01');
 });
-test('normal 18 hourly and 24 evening slots reserve 42 attempts in one PT day',async()=>{
+test('normal weekday slots reserve 54 attempts in one PT day',async()=>{
  const mock=mockLedger({day:'2026-11-25',used:0,slots:[]});
  let total=0;
  for(let minute=0;minute<1440;minute++){
   const time=new Date(Date.parse('2026-11-25T08:00:00Z')+minute*60000);
   const hour=new Date(time.getTime()+9*3600000).getUTCHours();
-  if(hour>=18?time.getUTCMinutes()%15===5:time.getUTCMinutes()===5)
+  if((time.getUTCMinutes()-5+60)%collectionInterval(time.getTime())===0)
    total+=(await reserve({...options(mock),now:time.toISOString()})).allowed;
  }
- assert.equal(total,42);assert.equal(mock.state.used,42);
+ assert.equal(total,54);assert.equal(mock.state.used,54);
 });
 test('minute-by-minute manual runs respect each frame and the daily cap, including the partial reset frame',async()=>{
  const mock=mockLedger({day:Y.quotaDay(now),used:0,slots:[]});let total=0;
  for(let i=0;i<1440;i++)total+=(await reserve({...options(mock),now:new Date(Date.parse('2026-11-25T08:00Z')+i*60000).toISOString()})).allowed;
- assert.equal(total,43);assert.equal(mock.state.used,43);assert.ok(total<=80); // Includes a manual partial frame before 17:05.
+ assert.equal(total,55);assert.equal(mock.state.used,55);assert.ok(total<=80); // Includes a manual partial frame before 17:05.
 });
 test('normal/daytime/near-limit/429 obey the one-attempt ceiling while non-search still works',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id);
@@ -114,14 +115,14 @@ test('a reservation from yesterday cannot authorize calls after collection start
 });
 
 
-test('migration honors legacy 15-minute reservations and new quarter-hour frames are independent',async()=>{
+test('migration honors legacy 15-minute reservations and new ten-minute frames are independent',async()=>{
  const at=Date.parse('2026-12-02T10:14:00Z'),day=Y.quotaDay(new Date(at).toISOString());
  const mock=mockLedger({day,used:2,slots:[String(Math.floor(at/900000))]});
  const blocked=await reserve({...options(mock),now:new Date(at).toISOString()});
  assert.equal(blocked.allowed,0);assert.equal(blocked.reason,'slot_already_reserved');
- const next=await reserve({...options(mock),now:'2026-12-02T10:20:00Z'});assert.equal(next.allowed,1);assert.equal(next.used,3);
- assert.equal((await reserve({...options(mock),now:'2026-12-02T10:25:00Z'})).allowed,0);
- assert.equal((await reserve({...options(mock),now:'2026-12-02T10:35:00Z'})).allowed,1);
+ const next=await reserve({...options(mock),now:'2026-12-02T10:15:00Z'});assert.equal(next.allowed,1);assert.equal(next.used,3);
+ assert.equal((await reserve({...options(mock),now:'2026-12-02T10:24:00Z'})).allowed,0);
+ assert.equal((await reserve({...options(mock),now:'2026-12-02T10:25:00Z'})).allowed,1);
 });
 test('search pacing crossing PT midnight never sends or counts an unauthorized HTTP request',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id);
@@ -134,12 +135,12 @@ test('search pacing crossing PT midnight never sends or counts an unauthorized H
  assert.ok(result.telemetry.search.skipped.includes('pt_day_changed_before_request'));
 });
 
-test('a reservation cannot move into another quarter-hour frame during startup or request pacing',async()=>{
+test('a reservation cannot move into another ten-minute frame during startup or request pacing',async()=>{
  const channel=production().channels.find(c=>c.youtube_channel_id),{collectionSlot}=require('../scripts/collection-schedule.cjs');
- const now='2026-12-02T10:19:59.900Z',routes=[];
+ const now='2026-12-02T10:24:59.900Z',routes=[];
  for(const startup of [true,false]){
   let time=Date.parse(now);
-  const result=await Y.collect([channel],{key:'fixture',now:startup?'2026-12-02T10:20:00Z':now,
+  const result=await Y.collect([channel],{key:'fixture',now:startup?'2026-12-02T10:25:00Z':now,
    reservationSlot:collectionSlot(time),clock:()=>time,pause:async n=>{time+=n;},state:{last_search_started_at:now,uploads:{[channel.youtube_channel_id]:{playlist:'u'}}},fetcher:async url=>{
     routes.push(new URL(url).pathname.split('/').pop());return {ok:true,status:200,json:async()=>({items:[]})};
    }});
@@ -244,4 +245,29 @@ test('CLI reports restore failure safely at its source instead of implying YouTu
   assert.match(summary,/Stopped before YouTube acquisition/);assert.doesNotMatch(summary,/missing_or_invalid_acquisition_evidence/);
   assert.equal(logs.filter(line=>line.startsWith('::error::')).length,1);
  });
+});
+
+test('new 10/30-minute frames honor old reservations during rollout without granting additional searches',async()=>{
+ for(const [at,legacy,blocked,next] of [
+  ['2026-12-10T18:05:00+09:00','quarter','2026-12-10T18:15:00+09:00','2026-12-10T18:25:00+09:00'],
+  ['2026-12-12T10:05:00+09:00','hour','2026-12-12T10:35:00+09:00','2026-12-12T11:05:00+09:00']
+ ]){
+  const span=legacy==='quarter'?900000:3600000;
+  const mock=mockLedger({day:Y.quotaDay(at),used:1,slots:[legacy+':'+Math.floor((Date.parse(at)-300000)/span)]});
+  assert.equal((await reserve({...options(mock),now:at})).allowed,0);
+  assert.equal((await reserve({...options(mock),now:blocked})).allowed,0);
+  assert.equal((await reserve({...options(mock),now:next})).allowed,1);
+  assert.equal(mock.state.used,2);
+ }
+});
+test('a weekend PT day reserves at most 62 planned searches and every duplicate remains blocked',async()=>{
+ const start=Date.parse('2026-12-12T08:00:00Z'),mock=mockLedger({day:Y.quotaDay(new Date(start).toISOString()),used:0,slots:[]});let total=0;
+ for(let offset=0;offset<1440;offset++){
+  const at=start+offset*60000,time=new Date(at);
+  if((time.getUTCMinutes()-5+60)%collectionInterval(at)!==0)continue;
+  const optionsAt={...options(mock),now:time.toISOString()};
+  total+=(await reserve(optionsAt)).allowed;
+  assert.equal((await reserve(optionsAt)).allowed,0);
+ }
+ assert.equal(total,62);assert.equal(mock.state.used,62);assert.ok(mock.state.used<80);
 });

@@ -9,39 +9,13 @@ on:
         default: false
   push:
     branches: [main]
-  schedule:
-    # UTC 15–23 and 00–08 = JST 00–17; UTC 09–14 = JST 18–23.
-    - cron: '5 0-8,15-23 * * *'
-    - cron: '5,20,35,50 9-14 * * *'
-    # Extra opportunity on the same scheduler. Collect only when Pages is stale.
-    - cron: '32 * * * *'
 permissions:
   contents: read
 concurrency:
   group: broadcast-snapshot-production
   cancel-in-progress: false
 jobs:
-  check_backup:
-    if: github.event_name == 'schedule' && github.event.schedule == '32 * * * *' && github.repository == 'elrain1999/gesen-live' && github.event.repository.private == false && github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    outputs:
-      refresh: ${{ steps.freshness.outputs.refresh }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - id: freshness
-        run: node scripts/check-schedule-backup.cjs
   collect:
-    needs: check_backup
-    if: >-
-      !cancelled() && (github.event_name != 'schedule' ||
-      github.event.schedule != '32 * * * *' ||
-      (needs.check_backup.result != 'skipped' && needs.check_backup.outputs.refresh != 'false'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -52,14 +26,13 @@ jobs:
       restore_result: ${{ steps.restore.outcome }}
     env:
       CACHE_SCOPE: ${{ github.ref_name }}
-      AUTOMATED_COLLECTION: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.cloudflare == true) }}
+      AUTOMATED_COLLECTION: ${{ github.event_name == 'workflow_dispatch' && inputs.cloudflare == true }}
     steps:
       - name: Log trigger
         env:
           TRIGGER_EVENT: ${{ github.event_name }}
-          TRIGGER_CRON: ${{ github.event.schedule }}
         run: |
-          printf 'Trigger: %s %s (automatic=%s)\n' "$TRIGGER_EVENT" "$TRIGGER_CRON" "$AUTOMATED_COLLECTION"
+          printf 'Trigger: %s (automatic=%s)\n' "$TRIGGER_EVENT" "$AUTOMATED_COLLECTION"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
