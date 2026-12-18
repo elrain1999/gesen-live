@@ -23,6 +23,13 @@ module.exports = async function testPreview(browser) {
       checks:active.flatMap(c=>['live','upcoming','archive'].map(kind=>({channel_id:c.record_id,kind,status:'ok'}))),
       streams:[{id:'aaa00000001',channel_id:owner.record_id,source_channel_id:owner.youtube_channel_id,
         status:'live',title:'CSP検証用の配信',starts_at:now,fetched_at:now,url:'https://www.youtube.com/watch?v=aaa00000001'}]};
+    const at = hours => new Date(Date.parse(now)+hours*3600000).toISOString();
+    // The scheduled start is still in the future at +25h. Only freshness can hide it.
+    for (const [id,status,starts_at,ends_at] of [
+      ['aaa00000002','upcoming',at(48)],
+      ['aaa00000003','archive',at(-2),at(-1)],
+      ['aaa00000004','archive',at(-29*24),at(-29*24+1)]
+    ]) snapshot.streams.push({...snapshot.streams[0],id,status,starts_at,ends_at,url:'https://www.youtube.com/watch?v='+id});
     fs.writeFileSync(path.join(directory,'data/channels.public.json'),JSON.stringify(registry));
     fs.writeFileSync(path.join(directory,'dist/streams.json'),JSON.stringify(snapshot));
     execFileSync(process.execPath,['scripts/prepare-https-preview.cjs'],{cwd:directory,stdio:'pipe'});
@@ -48,7 +55,7 @@ module.exports = async function testPreview(browser) {
         throw error;
       }
       await page.waitForSelector('.card');
-      assert.equal(await page.locator('.card').count(),1);
+      assert.equal(await page.locator('.card').count(),snapshot.streams.length);
       assert.deepEqual(violations,[]);
       assert.equal(await page.getByRole('button',{name:'Multi Live',exact:true}).isVisible(),false);
       await page.click('#about-link');
@@ -56,7 +63,8 @@ module.exports = async function testPreview(browser) {
       await page.locator('.back').click();
       await page.locator('#offline-about').waitFor({state:'hidden'});
       await page.selectOption('#sort','time');
-      assert.equal(await page.locator('.card').count(),1);
+      assert.equal(await page.locator('.card').count(),snapshot.streams.length);
+      await checkExpiry(page,snapshot);
       assert.deepEqual(requests,[]);
       assert.deepEqual(violations,[]);
       await page.close();
@@ -67,3 +75,30 @@ module.exports = async function testPreview(browser) {
     fs.rmSync(directory,{recursive:true,force:true});
   }
 };
+
+// Use the same checks for collected previews and the always-run fixture.
+// Compute expected IDs independently of the production freshness predicate.
+async function checkExpiry(page,snapshot) {
+  const day = 86400000;
+  const after25h = Date.parse(snapshot.generated_at)+25*3600000;
+  const archives = snapshot.streams.filter(row=>row.status==='archive');
+  const expected = archives.filter(row=>after25h-Date.parse(row.starts_at)<=30*day);
+  async function renderAt(time) {
+    await page.clock.setFixedTime(new Date(time));
+    await page.locator('#sort').dispatchEvent('change');
+  }
+  await renderAt(after25h);
+  assert.equal(await page.locator('.card.live').count(),0);
+  assert.equal(await page.locator('.card.upcoming').count(),0);
+  const ids = await page.locator('.card.archive').evaluateAll(cards=>cards.map(card=>card.dataset.video));
+  assert.deepEqual(ids.sort(),expected.map(row=>row.id).sort());
+  if (expected.length) {
+    const lastStart = Math.max(...expected.map(row=>Date.parse(row.starts_at)));
+    await renderAt(lastStart+30*day);
+    assert.equal(await page.locator('.card.archive').count(),expected.filter(row=>Date.parse(row.starts_at)===lastStart).length);
+    await renderAt(lastStart+30*day+1);
+  }
+  assert.equal(await page.locator('.card.archive').count(),0);
+  assert.equal(await page.locator('.card').count(),0);
+}
+module.exports.checkExpiry = checkExpiry;
