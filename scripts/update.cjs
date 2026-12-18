@@ -1,6 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const M=require('../dist/model.js');
+const {restore}=require('./recover-archives.cjs');
 const {failure}=require('./providers/http.cjs');
 // Twitch is frozen: do not import, authenticate, collect, or probe its adapter.
 const providers={YouTube:require('./providers/youtube.cjs')};
@@ -11,16 +12,17 @@ function merge(previous,result,registered,now){
   const freshIds=new Set(fresh.map(s=>s.channel_id+':'+s.id));
   // Positive observations survive a failed discovery scan. Verified ID transitions
   // remove old live/upcoming copies even when the new state is an archive.
-  const kept=previous.filter(s=>!successful.has(s.channel_id+':'+s.status)&&!verified.has(s.channel_id+':'+s.id)&&!freshIds.has(s.channel_id+':'+s.id));
+  const kept=previous.filter(s=>(s.status==='archive'||!successful.has(s.channel_id+':'+s.status))&&!verified.has(s.channel_id+':'+s.id)&&!freshIds.has(s.channel_id+':'+s.id));
   return M.streams({streams:[...fresh,...kept]},registered,Date.parse(now),{keepUnconfirmedLive:true}).map(({game,stale,channel,...s})=>s);
 }
 function atomicWrite(filename,value){
   fs.mkdirSync(path.dirname(filename),{recursive:true});const temporary=filename+'.tmp';
   fs.writeFileSync(temporary,JSON.stringify(value,null,2)+'\n');fs.renameSync(temporary,filename);
 }
-async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Date().toISOString(),collectors=providers,env=process.env}={}){
+async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Date().toISOString(),collectors=providers,env=process.env,recovery}={}){
   // Always use the authoritative approved population, even for an isolated probe.
-  const registered=M.channels(JSON.parse(fs.readFileSync('data/channels.public.json')));
+  const registry=JSON.parse(fs.readFileSync('data/channels.public.json'));
+  const registered=M.channels(registry);
   let previous={streams:[]};try{previous=JSON.parse(fs.readFileSync(path.join(dataDir,'streams.json')));if(!Array.isArray(previous.streams))throw Error();}catch{console.error('SNAPSHOT_MISSING_OR_INVALID: starting without cache');previous={streams:[]};}
   if(Date.parse(previous.generated_at)>Date.parse(now)||Date.parse(previous.last_success_at)>Date.parse(now))throw Error('SNAPSHOT_ROLLBACK_REFUSED');
   previous.streams=M.streams(previous,registered,Date.parse(now),{keepUnconfirmedLive:true}).map(({game,stale,channel,...s})=>s);
@@ -36,6 +38,14 @@ async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Dat
     if(update.telemetry?.daily)update.telemetry.daily.shared_reserved=/^\d+$/.test(env.YOUTUBE_SEARCH_RESERVED||'')?Number(env.YOUTUBE_SEARCH_RESERVED):null;
     if(env.YOUTUBE_SEARCH_REASON&&update.telemetry?.search)update.telemetry.search.reservation_reason=env.YOUTUBE_SEARCH_REASON;
     if(update.state)state[name]=update.state;
+    // The collector never sees the recovery batch. Publish through the normal
+    // audit/build path and remember verified removals separately from quota state.
+    if(recovery && Date.parse(now)>=Date.parse(recovery.as_of)){
+      const restored=restore(result,recovery,registry,update.verified_ids,state.suppressedArchiveIds);
+      console.log('Historical archives added: '+(restored.streams.length-result.streams.length));
+      result.streams=restored.streams;
+      state.suppressedArchiveIds=restored.suppressed;
+    }
     const checkCounts={};
     const liveCounts={ok:0,partial:0,deferred:0,error:0};
     for(const check of update.checks){

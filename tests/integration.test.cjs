@@ -236,6 +236,7 @@ test('videos.list cooldown preserves the last observation and recovery archives 
    }]:[]})});
  const rows=merge(cached,recovered,[yt],recoveredAt);
  assert.deepEqual(rows.map(s=>[s.id,s.status,s.fetched_at]),[[old.id,'archive',recoveredAt]]);
+ assert.equal(rows[0].url,old.url);
  assert.equal(recovered.state.cooldowns.videos,undefined);
 });
 
@@ -410,4 +411,45 @@ test('old archives add no lookup requests and verified deletion still removes th
  }
  assert.deepEqual(await requests([archive]),await requests([]));
  assert.deepEqual(merge([archive],{checks:[],streams:[],verified_ids:[archive]},[yt],now),[]);
+});
+
+test('offline archive reconciliation partitions IDs, checks owners and never infers an end',()=>{
+ const {reconcile,restore}=require('../scripts/recover-archives.cjs');
+ const archive=id=>stream(yt,{id,url:'https://www.youtube.com/watch?v='+id,status:'archive',ends_at:now,source_channel_id:yt.youtube_channel_id});
+ const a=archive('aaa00000001'),b=archive('bbb00000002');
+ const c={...archive('ccc00000003'),status:'live',ends_at:undefined};
+ const d={...archive('ddd00000004'),starts_at:'2026-10-01T10:00:00Z'};
+ const e={...archive('eee00000005'),source_channel_id:'UC'+'x'.repeat(22)};
+ const f={...archive('fff00000006'),ends_at:null};
+ const current={generated_at:now,streams:[a]};
+ const prior={generated_at:now,streams:[a,b,c,d,e,f]};
+ const result=reconcile(current,[['one',prior],['two',prior]],production());
+ assert.equal(result.unique,6);
+ assert.deepEqual(Object.values(result.groups).map(rows=>rows.length),[1,1,1,1,2]);
+ assert.equal(result.groups.C[0].row.id,c.id);
+ const batch={as_of:now,archives:Object.values(result.groups).flat()};
+ const once=restore(current,batch,production());
+ assert.deepEqual(once.streams.map(r=>r.id),[a.id,b.id]);
+ assert.deepEqual(restore({...current,streams:once.streams},batch,production()).streams,once.streams);
+ assert.deepEqual(restore({...current,streams:[{...b,status:'live'}]}, {as_of:now,archives:result.groups.B},production()).streams,[{...b,status:'live'}]);
+ assert.deepEqual(restore({...current,generated_at:'2026-12-18T10:00:00Z'},batch,production()).streams,[a]);
+});
+
+test('recovery survives collection and 429 without discovery; verified removal wins on replay',async t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archive-recovery-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const row=stream(yt,{id:'bbb00000002',url:'https://www.youtube.com/watch?v=bbb00000002',status:'archive',ends_at:now,source_channel_id:yt.youtube_channel_id});
+ const recovery={as_of:now,archives:[{row,last_seen:now}]};
+ const file=path.join(dir,'streams.json');
+ fs.writeFileSync(file,JSON.stringify({generated_at:now,streams:[]}));
+ for(const [index,status] of ['ok','error','ok','removed','ok'].entries()){
+   const collectors={YouTube:{collect:async(_channels,{previous})=>{
+     if(!index)assert.deepEqual(previous,[]);
+     return {streams:[],checks:[{channel_id:yt.record_id,kind:'archive',status,category:status==='error'?'rate_limit':undefined}],
+       provider:{status},verified_ids:status==='removed'?[row]:[]};
+   }}};
+   const at=new Date(Date.parse(now)+index*3600000).toISOString();
+   await main({dataDir:dir,now:at,env:{},collectors,recovery});
+   assert.deepEqual(JSON.parse(fs.readFileSync(file)).streams.map(s=>s.id),index<3?[row.id]:[]);
+ }
 });

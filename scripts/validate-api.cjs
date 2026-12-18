@@ -24,7 +24,8 @@ function report(snapshot,registered){
 }
 async function validate(){
   const dir=process.env.RETRO_RING_DATA_DIR||'data';
-  const snapshot=await main({dataDir:dir});
+  const recovery=require('../data/archive-recovery.json');
+  const snapshot=await main({dataDir:dir,recovery});
   const registered=M.channels(JSON.parse(fs.readFileSync('data/channels.public.json')));
   const result=report(snapshot,registered);atomicWrite(path.join(dir,'api-validation.json'),result);
   console.log('API_VALIDATION '+JSON.stringify(result.counts)+' channels='+JSON.stringify(result.channel_counts));
