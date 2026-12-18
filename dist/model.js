@@ -79,9 +79,14 @@
     ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
     ['big-one','BIG-ONE 2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
     ['will','ゲームセンターWILL',['CH-13-000006','CH-13-000007','CH-13-000008']],
-    ['sporan','新宿スポラン',['CH-13-000016','CH-13-000020']],
+    ['sporan','新宿スポラン',['CH-13-000016','CH-13-000020','CH-13-000018']],
     ['tecnopolis','テクノポリス',['CH-15-000001','CH-15-000002']],
-    ['athena','アテナ',['CH-27-000001','CH-27-000003','CH-27-000006','CH-27-000007','CH-27-000009']]
+    ['athena','アテナ',['CH-27-000001','CH-27-000003','CH-27-000006','CH-27-000007','CH-27-000009','CH-27-000010','CH-27-000011','P11-YT-UCILsvs07_VpwKgHeWXwA5FA']],
+    ['port24','ポート24',['CH-23-000001','CH-22-000001']],
+    ['robot','ロボット深谷',['CH-11-000006','P11-YT-UCIJmJ1fRurSYiLpOFySxk0Q']],
+    ['kohatsu','コーハツ',['CH-27-000029']],
+    ['ace','津田沼エース',['CH-12-000001']],
+    ['ikebukuro-gigo','池袋GiGO',['CH-13-000017']]
   ];
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube');
   return {archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};

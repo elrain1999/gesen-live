@@ -27,7 +27,12 @@ button[aria-pressed=true]::before { content:'✓ '; }
 #games, #archive-groups { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
 #groups-toggle { max-width:100%; overflow-wrap:anywhere }
 #archive-groups { max-height:40vh; overflow-y:auto }
-#archive-groups button { overflow-wrap:anywhere }
+#archive-groups button { display:flex; align-items:center; gap:6px; text-align:left }
+#archive-groups button span:first-child { flex:1; min-width:0; overflow-wrap:anywhere }
+#archive-groups button span:last-child { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums }
+@media (max-width:540px) {
+  #archive-groups { grid-template-columns:minmax(0,1fr) }
+}
 #archive-cards { margin-top:10px }
 .archive-search { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:10px; color:var(--muted); font-size:.82rem }
 .archive-search input { width:min(100%,18rem); min-height:44px; font:inherit; font-size:1rem; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px }
