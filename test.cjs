@@ -3,6 +3,7 @@ const fs=require('node:fs/promises');
 const http=require('node:http');
 const path=require('node:path');
 const {chromium}=require('playwright');
+const testPreview=require('./tests/preview-browser.cjs');
 const {root,production}=require('./tests/helpers.cjs');
 (async()=>{
   let browser,host;
@@ -59,7 +60,7 @@ const {root,production}=require('./tests/helpers.cjs');
       await page.addInitScript(()=>{Math.random=()=>Number(sessionStorage.getItem('testBannerDraw')??'0.1');});
       await page.goto(base+prefix,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(()=>!document.getElementById('fetch-status').textContent.includes('読み込み中'));
-      assert.equal(await page.locator('.card').count(),baseline.length);
+      await testPreview.checkResults(page,baseline);
       const banner=page.locator('#top-banner');
       const fallbackTitle=page.locator('header h1');
       const controlsFit=()=>page.evaluate(()=>{
@@ -364,8 +365,7 @@ const {root,production}=require('./tests/helpers.cjs');
         await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>window.recordPolicy(e.violatedDirective)));
         page.on('request',req=>{if(/streams\.json|googleapis\.com/.test(req.url()))requests.push(req.url());});
         await page.goto(location,{waitUntil:'domcontentloaded'});
-        await page.waitForSelector('.card');
-        assert.equal(await page.locator('.card').count(),baseline.length);
+        await testPreview.checkResults(page,baseline);
         await page.click('#about-link');
         const about=page.locator('#offline-about:visible');
         await about.waitFor();
@@ -373,13 +373,13 @@ const {root,production}=require('./tests/helpers.cjs');
         assert.ok(await about.locator('#analytics-disabled').isVisible());
         assert.equal(await about.locator('#analytics-enabled').isVisible(),false);
         await page.locator('.back').click();await page.locator('#offline-about').waitFor({state:'hidden'});assert.equal(await page.locator('#offline-about').isVisible(),false);
-        await require('./tests/preview-browser.cjs').checkExpiry(page,sourceSnapshot);
+        await testPreview.checkExpiry(page,sourceSnapshot);
         assert.deepEqual(requests,[]);assert.deepEqual(violations,[]);
         await fs.writeFile(path.join(root,'artifacts',reportName),JSON.stringify({...report,passed:true,expired_hidden:true,android_brave_device_verified:false},null,2));
         await page.close();
       }
     }
-    await require('./tests/preview-browser.cjs')(browser);
+    await testPreview(browser);
     await require('./tests/multi-browser.cjs')(browser,base,projectPath,fixture);
     console.log('PASS browser: both site paths, mobile widths, keyboard and card targets, filters, sorting, errors and available real previews');
   }finally{if(browser)await browser.close();if(host)host.close();}

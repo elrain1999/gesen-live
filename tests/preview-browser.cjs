@@ -8,7 +8,7 @@ const {pathToFileURL} = require('node:url');
 const {root,production} = require('./helpers.cjs');
 module.exports = async function testPreview(browser) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(),'multi-preview-'));
-  let context;
+  let page;
   try {
     for (const name of ['dist','scripts','data']) fs.mkdirSync(path.join(directory,name));
     for (const name of ['index.html','about.html','style.css','model.js','data.js','app.js'])
@@ -31,16 +31,29 @@ module.exports = async function testPreview(browser) {
       ['aaa00000004','archive',at(-29*24),at(-29*24+1)]
     ]) snapshot.streams.push({...snapshot.streams[0],id,status,starts_at,ends_at,url:'https://www.youtube.com/watch?v='+id});
     fs.writeFileSync(path.join(directory,'data/channels.public.json'),JSON.stringify(registry));
-    fs.writeFileSync(path.join(directory,'dist/streams.json'),JSON.stringify(snapshot));
+    // HTTPS preparation intentionally requires records. Exercise a valid empty
+    // snapshot through the portable exporter without weakening that guard.
+    const input = path.join(directory,'dist/streams.json');
+    fs.writeFileSync(input,JSON.stringify({...snapshot,streams:[]}));
+    execFileSync(process.execPath,['scripts/export-preview.cjs'],{cwd:directory,stdio:'pipe'});
+    const emptyHTML = fs.readFileSync(path.join(directory,'artifacts/youtube-preview.html'),'utf8');
+    fs.writeFileSync(input,JSON.stringify(snapshot));
     execFileSync(process.execPath,['scripts/prepare-https-preview.cjs'],{cwd:directory,stdio:'pipe'});
-    context = await browser.newContext();
+    const emptyURL = 'https://preview.invalid/empty';
     const httpsURL = 'https://preview.invalid/';
     const fileURL = pathToFileURL(path.join(directory,'artifacts/youtube-preview.html')).href;
-    await context.route('**/*',route=>route.request().url()===fileURL ? route.continue() : route.request().url()===httpsURL
-      ? route.fulfill({contentType:'text/html',path:path.join(directory,'artifacts/https-preview/index.html')})
-      : route.abort());
-    for (const url of [httpsURL,fileURL]) {
-      const page = await context.newPage(), violations = [], requests = [];
+    for (const url of [httpsURL,fileURL,emptyURL]) {
+      // Playwright clocks are context-wide. Never reuse a context after checkExpiry.
+      page = await browser.newPage();
+      const expected = url===emptyURL ? [] : snapshot.streams;
+      const violations = [], requests = [];
+      await page.route('**/*',route=>{
+        const target = route.request().url();
+        if (target===fileURL) return route.continue();
+        if (target===emptyURL) return route.fulfill({contentType:'text/html',body:emptyHTML});
+        if (target===httpsURL) return route.fulfill({contentType:'text/html',path:path.join(directory,'artifacts/https-preview/index.html')});
+        return route.abort();
+      });
       page.setDefaultTimeout(10000);
       await page.exposeFunction('recordPreviewPolicy',value=>violations.push(value));
       await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>window.recordPreviewPolicy(e.violatedDirective)));
@@ -54,8 +67,8 @@ module.exports = async function testPreview(browser) {
         }
         throw error;
       }
-      await page.waitForSelector('.card');
-      assert.equal(await page.locator('.card').count(),snapshot.streams.length);
+      if (!expected.length) assert.equal(await page.locator('#fetch-status').textContent(),'');
+      await checkResults(page,expected);
       assert.deepEqual(violations,[]);
       assert.equal(await page.getByRole('button',{name:'Multi Live',exact:true}).isVisible(),false);
       await page.click('#about-link');
@@ -63,15 +76,15 @@ module.exports = async function testPreview(browser) {
       await page.locator('.back').click();
       await page.locator('#offline-about').waitFor({state:'hidden'});
       await page.selectOption('#sort','time');
-      assert.equal(await page.locator('.card').count(),snapshot.streams.length);
-      await checkExpiry(page,snapshot);
+      await checkResults(page,expected);
+      if (expected.length) await checkExpiry(page,snapshot);
       assert.deepEqual(requests,[]);
       assert.deepEqual(violations,[]);
       await page.close();
     }
-    console.log('PASS preview regression: nonempty fixture, production exporter, HTTPS CSP and portable file preview, no external requests');
+    console.log('PASS preview regression: empty and populated fixtures, production exporter, HTTPS CSP and portable file preview, no external requests');
   } finally {
-    if (context) await context.close();
+    if (page && !page.isClosed()) await page.close();
     fs.rmSync(directory,{recursive:true,force:true});
   }
 };
@@ -102,3 +115,21 @@ async function checkExpiry(page,snapshot) {
   assert.equal(await page.locator('.card').count(),0);
 }
 module.exports.checkExpiry = checkExpiry;
+
+async function checkResults(page,expected) {
+  const empty = page.locator('#empty-results');
+  const cards = page.locator('.card');
+  if (!expected.length) {
+    await empty.waitFor({state:'visible'});
+    assert.equal(await cards.count(),0);
+    const notice = await page.locator('#fetch-status').textContent();
+    assert.equal(await empty.textContent(),notice ? '現在の配信件数は未確認です。' : '条件に該当する配信情報がありません。');
+    return;
+  }
+  await cards.first().waitFor({state:'visible'});
+  assert.equal(await empty.isVisible(),false);
+  const ids = await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.video));
+  assert.deepEqual(ids.sort(),expected.map(row=>row.id).sort());
+  assert.equal(await page.locator('.card:visible').count(),expected.length);
+}
+module.exports.checkResults = checkResults;
