@@ -23,8 +23,12 @@ button[aria-pressed=true]::before { content:'✓ '; }
 #states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; max-width:520px }
 .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:10px }
 .controls label,.stamp,.meta { color:var(--muted); font-size:.82rem }
-#games-toggle::after { content:' ▾' } #games-toggle[aria-expanded=true]::after { content:' ▴' }
-#games { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
+:is(#games-toggle,#groups-toggle)::after { content:' ▾' } :is(#games-toggle,#groups-toggle)[aria-expanded=true]::after { content:' ▴' }
+#games, #archive-groups { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
+#groups-toggle { max-width:100%; overflow-wrap:anywhere }
+#archive-groups { max-height:40vh; overflow-y:auto }
+#archive-groups button { overflow-wrap:anywhere }
+#archive-cards { margin-top:10px }
 .archive-search { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:10px; color:var(--muted); font-size:.82rem }
 .archive-search input { width:min(100%,18rem); min-height:44px; font:inherit; font-size:1rem; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 12px }
 .stamp { display:flex; flex-wrap:wrap; column-gap:12px; margin:0 }

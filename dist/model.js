@@ -74,6 +74,15 @@
         return game==='other' ? tags.length===0 : tags.includes(game);
       }));
   }
+  // Group by stable registry IDs. Unlisted channels retain their own identity.
+  const archiveGroups = [
+    ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
+    ['big-one','BIG-ONE 2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
+    ['will','ゲームセンターWILL',['CH-13-000006','CH-13-000007','CH-13-000008']],
+    ['sporan','新宿スポラン',['CH-13-000016','CH-13-000020']],
+    ['tecnopolis','テクノポリス',['CH-15-000001','CH-15-000002']],
+    ['athena','アテナ',['CH-27-000001','CH-27-000003','CH-27-000006','CH-27-000007','CH-27-000009']]
+  ];
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube');
-  return {games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
+  return {archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
 });

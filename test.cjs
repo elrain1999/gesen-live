@@ -47,6 +47,8 @@ const {root,production}=require('./tests/helpers.cjs');
       ['aaa00000011','archive','スパ2X 対戦',null,-3600000]]){
       fixture.streams.push({id,status,title,concurrent_viewers:viewers,starts_at:iso(start),fetched_at:iso(0),channel_id:active[0].record_id,url:'https://www.youtube.com/watch?v='+id});
     }
+    fixture.streams.find(s=>s.id==='aaa00000007').channel_id='CH-13-000016';
+    fixture.streams.find(s=>s.id==='aaa00000008').channel_id='CH-13-000020';
     fixture.streams[2].thumbnail_url='https://i.ytimg.com/vi/aaa00000003/mqdefault.jpg';
     fixture.streams.push(fixture.streams[2]);
     for(const prefix of ['/',projectPath]){
@@ -199,6 +201,12 @@ const {root,production}=require('./tests/helpers.cjs');
       assert.equal(await page.locator('#archive > h2 + label').getByRole('searchbox').count(),1);
       assert.equal(await page.locator('#live input, #upcoming input, .filters input').count(),0);
       await page.click('[data-game=kof]');
+      await page.click('#groups-toggle');
+      await page.click('[data-group=athena]');
+      assert.equal(await page.locator('#archive-count').textContent(),'0件');
+      await page.click('[data-group=sporan]');
+      assert.equal(await page.locator('#archive-count').textContent(),'1件');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await archiveSearch.fill('  ｋｏｆ９８　店舗  ');
       assert.ok(await archiveSearch.evaluate(node=>document.activeElement===node));
       assert.equal(await page.locator('#archive h2 small').textContent(),'1件');
@@ -214,6 +222,10 @@ const {root,production}=require('./tests/helpers.cjs');
       await page.click('[data-state=archive]');
       assert.equal(await archiveSearch.inputValue(),'  ｋｏｆ９８　店舗  ');
       await archiveSearch.fill('');
+      assert.equal(await page.locator('#archive-count').textContent(),'2件');
+      assert.ok(await page.locator('#archive-cards').getByText('よこ卯',{exact:false}).isVisible());
+      await page.click('[data-group=""]');
+      await page.click('#groups-toggle');
       assert.equal(await page.locator('#archive h2 small').textContent(),'7件');
       await page.click('#games-toggle');
       const empty={...fixture,streams:[]};
