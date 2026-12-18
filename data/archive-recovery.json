@@ -1,0 +1,5566 @@
+{
+  "as_of": "2026-12-18T05:06:01.678Z",
+  "archives": [
+    {
+      "row": {
+        "id": "_7luZyS2eok",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇ 445のボルテ隠居生活30 in マジカル 2026/11/24",
+        "starts_at": "2026-11-24T08:59:06Z",
+        "ends_at": "2026-11-24T11:01:46Z",
+        "fetched_at": "2026-12-05T08:06:01.759Z",
+        "url": "https://www.youtube.com/watch?v=_7luZyS2eok",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47621143389-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T07:06:02.930Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "_cnPBdMhvUM",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "status": "archive",
+        "title": "2026.12.05 AC北斗の拳 対戦会＆大会【ポート24八事2号館】】",
+        "starts_at": "2026-12-05T05:02:08Z",
+        "ends_at": "2026-12-05T09:48:43Z",
+        "url": "https://www.youtube.com/watch?v=_cnPBdMhvUM",
+        "thumbnail_url": "https://i.ytimg.com/vi/_cnPBdMhvUM/mqdefault.jpg",
+        "fetched_at": "2026-12-16T15:06:12.211Z",
+        "kind": "broadcast"
+      },
+      "source": "17129686171.json",
+      "first_seen": "2026-12-05T05:06:02.835Z",
+      "last_seen": "2026-12-17T14:55:15.081Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "_FmhaCRfB1g",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK! 月曜ぷよぷよ通配信　2026/11/30",
+        "starts_at": "2026-11-30T11:47:09Z",
+        "ends_at": "2026-11-30T14:51:53Z",
+        "fetched_at": "2026-12-12T11:25:21.733Z",
+        "url": "https://www.youtube.com/watch?v=_FmhaCRfB1g",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49103624507-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T11:25:13.210Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "_GComucFIj8",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇プレイ配信  in マジカル 2026/11/28",
+        "starts_at": "2026-11-28T04:30:53Z",
+        "ends_at": "2026-11-28T08:13:26Z",
+        "fetched_at": "2026-12-08T09:20:41.627Z",
+        "url": "https://www.youtube.com/watch?v=_GComucFIj8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48269725803-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T09:20:40.650Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "_QbE7z4J2Io",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261127 アクアパッツァフリープレイ対戦会",
+        "starts_at": "2026-11-27T11:36:57Z",
+        "ends_at": "2026-11-27T13:37:28Z",
+        "fetched_at": "2026-12-16T09:55:24.050Z",
+        "url": "https://www.youtube.com/watch?v=_QbE7z4J2Io",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50025600372-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T09:55:14.407Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "-MsAX-3wXjE",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド VF5REVO 火曜5先 20261208",
+        "starts_at": "2026-12-08T10:04:19Z",
+        "ends_at": "2026-12-08T15:36:15Z",
+        "fetched_at": "2026-12-12T08:36:13.199Z",
+        "url": "https://www.youtube.com/watch?v=-MsAX-3wXjE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49087920209-1.json",
+      "first_seen": "2026-12-08T09:50:50.203Z",
+      "last_seen": "2026-12-13T08:36:00.449Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "-QC6zBbML3Q",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ときメモ対戦ぱずるだま世界大会2026 前夜祭(無差別級大会) 2026/12/11",
+        "starts_at": "2026-12-11T11:06:04Z",
+        "ends_at": "2026-12-11T11:54:57Z",
+        "fetched_at": "2026-12-14T10:05:13.410Z",
+        "url": "https://www.youtube.com/watch?v=-QC6zBbML3Q",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49512808043-1.json",
+      "first_seen": "2026-12-09T09:20:40.650Z",
+      "last_seen": "2026-12-15T09:55:25.071Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "0Fw-FEqIbXY",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月26日(木) 総合配信",
+        "starts_at": "2026-11-26T09:46:26Z",
+        "ends_at": "2026-11-26T14:30:41Z",
+        "fetched_at": "2026-12-05T05:06:02.835Z",
+        "url": "https://www.youtube.com/watch?v=0Fw-FEqIbXY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47606503405-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T04:06:14.840Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "0ItLiWvcnBI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときめきメモリアル対戦ぱずるだま　水曜対戦会　2026/12/09",
+        "starts_at": "2026-12-09T13:26:02Z",
+        "ends_at": "2026-12-09T14:32:54Z",
+        "fetched_at": "2026-12-13T04:36:00.335Z",
+        "url": "https://www.youtube.com/watch?v=0ItLiWvcnBI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49209849278-1.json",
+      "first_seen": "2026-12-09T13:35:51.773Z",
+      "last_seen": "2026-12-14T04:06:10.994Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "0UcBENjW7Yw",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "テスト配信【ボンバーガール レインボー】VGMロボット深谷店",
+        "starts_at": "2026-11-28T05:30:19Z",
+        "ends_at": "2026-11-28T15:00:07Z",
+        "fetched_at": "2026-12-14T12:05:24.564Z",
+        "url": "https://www.youtube.com/watch?v=0UcBENjW7Yw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49534121892-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T11:55:13.796Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "0UFEYrbW2cw",
+        "channel_id": "CH-15-000002",
+        "source_channel_id": "UCe1M8lPjkHFQOaOFHG9zJVw",
+        "title": "2026/12/12【 #電脳戦機バーチャロンOT 5.66 】対戦配信会配信 #オラタン  #新潟 #長岡",
+        "starts_at": "2026-12-12T12:03:23Z",
+        "ends_at": "2026-12-12T12:07:23Z",
+        "fetched_at": "2026-12-12T12:25:14.260Z",
+        "url": "https://www.youtube.com/watch?v=0UFEYrbW2cw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49108266297-1.json",
+      "first_seen": "2026-12-12T05:06:15.753Z",
+      "last_seen": "2026-12-13T12:15:12.451Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "1aCtB0lt0_A",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261126 ウルトラストリートファイター4　フリープレイ対戦会",
+        "starts_at": "2026-11-26T10:32:42Z",
+        "ends_at": "2026-11-26T14:39:14Z",
+        "fetched_at": "2026-12-14T09:05:15.290Z",
+        "url": "https://www.youtube.com/watch?v=1aCtB0lt0_A",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49503868289-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T09:05:13.956Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "1MhM41HtRFo",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【USFⅣ】ウルトラストリートファイターⅣフリープレイ対戦会　2026/11/23",
+        "starts_at": "2026-11-23T10:21:11Z",
+        "ends_at": "2026-11-23T14:09:12Z",
+        "fetched_at": "2026-12-10T10:25:19.308Z",
+        "url": "https://www.youtube.com/watch?v=1MhM41HtRFo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48761829367-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T10:15:13.471Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "1ThK7u3Xn4w",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月3日(木) アストロ筐体＋テーブル 専用配信",
+        "starts_at": "2026-12-03T10:03:13Z",
+        "ends_at": "2026-12-03T11:39:36Z",
+        "fetched_at": "2026-12-12T04:36:02.830Z",
+        "url": "https://www.youtube.com/watch?v=1ThK7u3Xn4w",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49067393668-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T04:36:00.335Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "1UrEMr5nDlo",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "【北斗の拳】261121 西日暮里世紀末対戦会 定額フリープレイ",
+        "starts_at": "2026-11-21T04:15:00Z",
+        "ends_at": "2026-11-21T14:32:51Z",
+        "fetched_at": "2026-12-10T02:06:14.308Z",
+        "url": "https://www.youtube.com/watch?v=1UrEMr5nDlo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48695436962-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T02:06:03.926Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "1WC2iRhEXOQ",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) ティンクルスタースプライツ 専用配信",
+        "starts_at": "2026-11-28T04:41:36Z",
+        "ends_at": "2026-11-28T15:01:18Z",
+        "fetched_at": "2026-12-08T10:05:41.362Z",
+        "url": "https://www.youtube.com/watch?v=1WC2iRhEXOQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48277502104-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T10:05:39.567Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "2dxltIMQuCE",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月23日(祝) アストロ筐体＋テーブル 専用配信",
+        "starts_at": "2026-11-23T07:19:15Z",
+        "ends_at": "2026-11-23T11:23:37Z",
+        "fetched_at": "2026-12-03T09:54:16.545Z",
+        "url": "https://www.youtube.com/watch?v=2dxltIMQuCE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47310785567-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T09:53:52.462Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "2gUtGsC9X20",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【SFA3】ストリートファイターZERO3金曜日定例対戦会　2026/11/27",
+        "starts_at": "2026-11-27T11:55:49Z",
+        "ends_at": "2026-11-27T15:01:08Z",
+        "fetched_at": "2026-12-15T09:35:23.740Z",
+        "url": "https://www.youtube.com/watch?v=2gUtGsC9X20",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49765410439-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T09:35:23.480Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "2lGc5kybP_I",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "ヴァンパイアハンター水曜日定例対戦会　2026/11/25",
+        "starts_at": "2026-11-25T10:57:50Z",
+        "ends_at": "2026-11-25T10:58:57Z",
+        "fetched_at": "2026-12-13T03:36:04.524Z",
+        "url": "https://www.youtube.com/watch?v=2lGc5kybP_I",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "2mvpVaeGVjk",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "【MARVEL SUPER HEROES／MARVERL VS STREET FIGHTER】261128 マーヴル対戦会 ＠西日暮里バーサス",
+        "starts_at": "2026-11-28T06:03:26Z",
+        "ends_at": "2026-11-28T09:08:35Z",
+        "fetched_at": "2026-12-16T05:06:13.489Z",
+        "url": "https://www.youtube.com/watch?v=2mvpVaeGVjk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49980857390-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T05:06:03.958Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "3aDtxCTAO3g",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261202開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-12-01T15:04:27Z",
+        "ends_at": "2026-12-02T02:41:09Z",
+        "fetched_at": "2026-12-12T02:36:00.388Z",
+        "url": "https://www.youtube.com/watch?v=3aDtxCTAO3g",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49054537685-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T02:06:01.688Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "3C8Vj0zU0iU",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】AC北斗の拳 野試合配信 2026/11/28",
+        "starts_at": "2026-11-28T04:06:48Z",
+        "ends_at": "2026-11-28T06:02:40Z",
+        "fetched_at": "2026-12-08T06:06:15.847Z",
+        "url": "https://www.youtube.com/watch?v=3C8Vj0zU0iU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48241026728-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T06:06:03.831Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "3uxoJwXJ0Z8",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "title": "【2026.11.20】新宿スポーツランド本館　カプエス2　野試合配信【CVS2】",
+        "starts_at": "2026-12-04T13:29:28Z",
+        "ends_at": "2026-12-04T14:05:51Z",
+        "fetched_at": "2026-12-04T23:06:15.985Z",
+        "url": "https://www.youtube.com/watch?v=3uxoJwXJ0Z8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47580537952-1.json",
+      "first_seen": "2026-12-04T13:35:39.460Z",
+      "last_seen": "2026-12-05T23:06:09.072Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "3XelWdPq_5U",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/12/10",
+        "starts_at": "2026-12-10T09:11:12Z",
+        "ends_at": "2026-12-10T11:12:23Z",
+        "fetched_at": "2026-12-13T00:06:16.024Z",
+        "url": "https://www.youtube.com/watch?v=3XelWdPq_5U",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49182717853-1.json",
+      "first_seen": "2026-12-10T09:15:25.224Z",
+      "last_seen": "2026-12-14T00:06:13.148Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "3ZqW73Mk8R0",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261126開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-25T15:03:07Z",
+        "ends_at": "2026-11-26T02:36:31Z",
+        "fetched_at": "2026-12-05T17:06:08.208Z",
+        "url": "https://www.youtube.com/watch?v=3ZqW73Mk8R0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47677014814-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T17:06:02.959Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "4-Iy5hRshS4",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときめきメモリアル対戦ぱずるだま 対戦会 2nd（後半戦）　2026/11/28",
+        "starts_at": "2026-11-28T10:50:44Z",
+        "ends_at": "2026-11-28T13:43:46Z",
+        "fetched_at": "2026-12-03T07:03:32.748Z",
+        "url": "https://www.youtube.com/watch?v=4-Iy5hRshS4",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47286124481-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T07:03:31.726Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "4cdvJiwfrsM",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】餓狼伝説スペシャル 土曜のピクシー Vol.7 2026/12/05",
+        "starts_at": "2026-12-05T10:00:23Z",
+        "ends_at": "2026-12-05T14:15:20Z",
+        "fetched_at": "2026-12-12T05:35:59.948Z",
+        "url": "https://www.youtube.com/watch?v=4cdvJiwfrsM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49069894421-1.json",
+      "first_seen": "2026-12-05T09:05:53.260Z",
+      "last_seen": "2026-12-13T05:06:00.430Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "51KI_G_Rlaw",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】闘魂烈伝4大会 2026/11/29",
+        "starts_at": "2026-11-29T10:06:21Z",
+        "ends_at": "2026-11-29T11:14:37Z",
+        "fetched_at": "2026-12-04T09:53:52.462Z",
+        "url": "https://www.youtube.com/watch?v=51KI_G_Rlaw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47506301193-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T09:50:47.502Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "5cbTadkwORc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "GAME木曜ヤ噺〜All About TMN〜 2026/12/10",
+        "starts_at": "2026-12-10T11:02:11Z",
+        "ends_at": "2026-12-10T12:15:16Z",
+        "fetched_at": "2026-12-13T05:36:08.537Z",
+        "url": "https://www.youtube.com/watch?v=5cbTadkwORc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49216864310-1.json",
+      "first_seen": "2026-12-10T09:05:17.851Z",
+      "last_seen": "2026-12-14T05:06:01.533Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "5lLekTjJeag",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261128開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-27T15:07:34Z",
+        "ends_at": "2026-11-28T02:42:52Z",
+        "fetched_at": "2026-12-06T08:06:04.577Z",
+        "url": "https://www.youtube.com/watch?v=5lLekTjJeag",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47777262325-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T08:06:03.427Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "5MUO0NPmzLo",
+        "channel_id": "CH-22-000001",
+        "source_channel_id": "UCneXDEPhuSyrifl-n974PgA",
+        "title": "配信round786　スパ2ｘ　17時頃から店舗大会G2ランダムチーム杯　野試合　19時頃から17キャラ使い切りキャラランダム東西戦　FT6　ポート24浜松店　ダルシム誕生日　おめでとうございます！",
+        "starts_at": "2026-11-22T02:58:24Z",
+        "ends_at": "2026-11-22T14:54:39Z",
+        "fetched_at": "2026-12-10T08:06:06.655Z",
+        "url": "https://www.youtube.com/watch?v=5MUO0NPmzLo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48733523366-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T07:06:04.923Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "5TCyXaHQOsc",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/12/05",
+        "starts_at": "2026-12-05T01:13:32Z",
+        "ends_at": "2026-12-05T07:44:46Z",
+        "fetched_at": "2026-12-12T04:36:02.830Z",
+        "url": "https://www.youtube.com/watch?v=5TCyXaHQOsc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49067393668-1.json",
+      "first_seen": "2026-12-05T02:06:06.935Z",
+      "last_seen": "2026-12-13T04:36:00.335Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "5wvSQ0gKXfI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：ヴァンパイアセイヴァーフリプ＆大会Vol.11　2026/11/23",
+        "starts_at": "2026-11-23T06:00:53Z",
+        "ends_at": "2026-11-23T10:01:18Z",
+        "fetched_at": "2026-12-04T10:05:49.218Z",
+        "url": "https://www.youtube.com/watch?v=5wvSQ0gKXfI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47507568908-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T10:05:46.178Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "5x5Z0Vvuh0k",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261201麻雀ファイトガール配信　プレイヤー：ミンボー（岡山ファンタジスタ）",
+        "starts_at": "2026-12-01T04:59:24Z",
+        "ends_at": "2026-12-01T07:00:34Z",
+        "fetched_at": "2026-12-11T14:45:16.230Z",
+        "url": "https://www.youtube.com/watch?v=5x5Z0Vvuh0k",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48987225965-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T14:45:13.352Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "5Z_fskvHEls",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-24T00:48:53Z",
+        "ends_at": "2026-11-24T14:31:54Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=5Z_fskvHEls",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "61D08CGne_c",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "beatmania IIDX33　プレー配信inマジカル　2026/12/02",
+        "starts_at": "2026-12-02T13:28:33Z",
+        "ends_at": "2026-12-02T14:33:53Z",
+        "fetched_at": "2026-12-12T01:06:13.754Z",
+        "url": "https://www.youtube.com/watch?v=61D08CGne_c",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49049232112-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T01:06:12.423Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "6bOuHvCoYas",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ボンバーガール配信  in マジカル   2026/11/23",
+        "starts_at": "2026-11-23T05:40:14Z",
+        "ends_at": "2026-11-23T11:09:48Z",
+        "fetched_at": "2026-12-05T03:06:01.125Z",
+        "url": "https://www.youtube.com/watch?v=6bOuHvCoYas",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47596431942-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T02:06:11.721Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "6JuqYmhj0vA",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月2日(水) 店外配信 適当にファミコン",
+        "starts_at": "2026-12-01T17:44:02Z",
+        "ends_at": "2026-12-01T18:34:12Z",
+        "fetched_at": "2026-12-11T11:15:26.127Z",
+        "url": "https://www.youtube.com/watch?v=6JuqYmhj0vA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48967543267-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T11:15:22.093Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "6mTb8dwMsWg",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "【北斗の拳】261123 西日暮里世紀末対戦会 定額フリープレイ",
+        "starts_at": "2026-11-23T03:55:32Z",
+        "ends_at": "2026-11-23T09:29:25Z",
+        "fetched_at": "2026-12-10T09:35:25.737Z",
+        "url": "https://www.youtube.com/watch?v=6mTb8dwMsWg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48755450264-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:35:15.226Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "6RS9L42NAfE",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月27日(金) アストロ筐体＋テーブル 専用配信",
+        "starts_at": "2026-11-27T09:57:15Z",
+        "ends_at": "2026-11-27T14:49:58Z",
+        "fetched_at": "2026-12-05T09:05:53.260Z",
+        "url": "https://www.youtube.com/watch?v=6RS9L42NAfE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47631253831-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T09:05:39.867Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "6u87o11dqYQ",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月25日(水) 総合配信",
+        "starts_at": "2026-11-25T09:51:45Z",
+        "ends_at": "2026-11-25T14:32:27Z",
+        "fetched_at": "2026-12-04T10:20:44.167Z",
+        "url": "https://www.youtube.com/watch?v=6u87o11dqYQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47508864700-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T10:20:40.066Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "7cNw7LliaVI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【高田馬場】わくわく7大会 2026/12/05",
+        "starts_at": "2026-12-05T04:50:09Z",
+        "ends_at": "2026-12-05T06:14:16Z",
+        "fetched_at": "2026-12-08T09:35:38.624Z",
+        "url": "https://www.youtube.com/watch?v=7cNw7LliaVI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48269725803-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T09:20:40.650Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "7evHSzWR07c",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261129『毎週土曜日の閉店後「ジスラジ」』（岡山ファンタジスタ）（岡山ファンタジスタ）",
+        "starts_at": "2026-11-28T15:27:49Z",
+        "ends_at": "2026-11-28T17:03:09Z",
+        "fetched_at": "2026-12-06T21:06:02.029Z",
+        "url": "https://www.youtube.com/watch?v=7evHSzWR07c",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47907343556-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T20:06:08.526Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "7kUSNRLZnxA",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇　TELの隠居生活2　プレイ配信  in マジカル 2026/12/06",
+        "starts_at": "2026-12-06T03:46:32Z",
+        "ends_at": "2026-12-06T06:27:11Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=7kUSNRLZnxA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-06T04:06:14.840Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "7RQyjJgq18I",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：KOF98＆02UM＆NEOWAVE　2026/11/22",
+        "starts_at": "2026-11-22T11:40:01Z",
+        "ends_at": "2026-11-22T14:57:49Z",
+        "fetched_at": "2026-12-04T09:24:10.349Z",
+        "url": "https://www.youtube.com/watch?v=7RQyjJgq18I",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47503746528-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T09:20:47.010Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "801K_XNYM0U",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "【カプエス2】261129 CvS2 第4日曜対戦会 @西日暮里バーサス",
+        "starts_at": "2026-11-29T05:58:44Z",
+        "ends_at": "2026-11-29T14:58:10Z",
+        "fetched_at": "2026-12-16T10:55:23.900Z",
+        "url": "https://www.youtube.com/watch?v=801K_XNYM0U",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50036370126-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T10:55:19.683Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "8BC9-zlrHmw",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【SFA3】ストリートファイターZERO3金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T11:23:53Z",
+        "ends_at": "2026-11-20T11:51:14Z",
+        "fetched_at": "2026-12-05T02:06:06.935Z",
+        "url": "https://www.youtube.com/watch?v=8BC9-zlrHmw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47591283635-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T01:06:12.771Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "8IvNALzyISU",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月24日(火) 総合配信",
+        "starts_at": "2026-11-24T10:23:03Z",
+        "ends_at": "2026-11-24T14:50:06Z",
+        "fetched_at": "2026-12-04T10:20:44.167Z",
+        "url": "https://www.youtube.com/watch?v=8IvNALzyISU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47508864700-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T10:20:40.066Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "990cXW-wwEo",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.21 ヴァンパイアセイヴァー野試合配信 【PORT24八事2号館】",
+        "starts_at": "2026-11-21T11:07:20Z",
+        "ends_at": "2026-11-21T14:09:29Z",
+        "fetched_at": "2026-12-05T04:06:01.888Z",
+        "url": "https://www.youtube.com/watch?v=990cXW-wwEo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47601499304-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T03:06:10.619Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "9BSgEagy-hc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】UNDER NIGHT IN-BIRTH II Sys:Celes 対戦会　2026/12/04",
+        "starts_at": "2026-12-04T12:06:55Z",
+        "ends_at": "2026-12-04T14:07:10Z",
+        "fetched_at": "2026-12-07T08:06:03.427Z",
+        "url": "https://www.youtube.com/watch?v=9BSgEagy-hc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48016374135-1.json",
+      "first_seen": "2026-12-04T12:05:40.675Z",
+      "last_seen": "2026-12-08T08:06:03.158Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "9MeZMCVuojI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ノーコンアナウンサー 第18回「ゴールデンアックスI」その18　生徒：愛沢めみ　2026/12/11",
+        "starts_at": "2026-12-11T04:03:27Z",
+        "ends_at": "2026-12-11T05:02:58Z",
+        "fetched_at": "2026-12-13T10:45:12.081Z",
+        "url": "https://www.youtube.com/watch?v=9MeZMCVuojI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49266448063-1.json",
+      "first_seen": "2026-12-11T03:06:02.659Z",
+      "last_seen": "2026-12-14T10:35:18.041Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "9YHAcJEgxJs",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】電脳戦機バーチャロン月例大会　2026/12/2",
+        "starts_at": "2026-12-02T11:06:56Z",
+        "ends_at": "2026-12-02T12:45:00Z",
+        "fetched_at": "2026-12-05T09:35:50.041Z",
+        "url": "https://www.youtube.com/watch?v=9YHAcJEgxJs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47633928691-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T09:35:39.028Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "A-0wouWPGBE",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ガロスペ無差別級大会 2026/12/12",
+        "starts_at": "2026-12-12T06:59:26Z",
+        "ends_at": "2026-12-12T10:01:08Z",
+        "fetched_at": "2026-12-15T08:06:12.011Z",
+        "url": "https://www.youtube.com/watch?v=A-0wouWPGBE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49749851874-1.json",
+      "first_seen": "2026-12-06T11:50:40.280Z",
+      "last_seen": "2026-12-16T08:06:04.553Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "a8KLwHKHYHg",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "機動戦士ガンダムSEEDDESTINY連合vs.Z.A.F.T.Ⅱ店内対戦　2026/11/23",
+        "starts_at": "2026-11-23T11:25:49Z",
+        "ends_at": "2026-11-23T14:34:20Z",
+        "fetched_at": "2026-12-15T09:05:13.956Z",
+        "url": "https://www.youtube.com/watch?v=a8KLwHKHYHg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49749851874-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T08:06:04.553Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "A9WvSbYsbXk",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE　土曜TINK！＃スーパーストリートファイター2X　配信台　2026/11/28",
+        "starts_at": "2026-11-28T11:19:16Z",
+        "ends_at": "2026-11-28T14:40:54Z",
+        "fetched_at": "2026-12-11T09:25:26.417Z",
+        "url": "https://www.youtube.com/watch?v=A9WvSbYsbXk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48956624680-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T09:15:16.991Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "AiWS3gOglvw",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-19T00:43:34Z",
+        "ends_at": "2026-11-19T14:31:35Z",
+        "fetched_at": "2026-12-08T00:06:11.341Z",
+        "url": "https://www.youtube.com/watch?v=AiWS3gOglvw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48192861898-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T00:06:11.110Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Ap_6Ss61EeA",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "【VSAV】ヴァンパイアセイヴァー火曜日定例対戦会※サブ　2026/11/24",
+        "starts_at": "2026-11-24T11:51:08Z",
+        "ends_at": "2026-11-24T14:04:34Z",
+        "fetched_at": "2026-12-16T12:55:15.928Z",
+        "url": "https://www.youtube.com/watch?v=Ap_6Ss61EeA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50057710633-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T12:55:13.183Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "B-g44sPL2kQ",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "Stellar Blade、その9。ジャイゲーム。【ポート24八事2号館】】",
+        "starts_at": "2026-12-03T15:54:42Z",
+        "ends_at": "2026-12-03T19:45:41Z",
+        "fetched_at": "2026-12-12T08:06:17.235Z",
+        "url": "https://www.youtube.com/watch?v=B-g44sPL2kQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49085229152-1.json",
+      "first_seen": "2026-12-03T16:03:29.291Z",
+      "last_seen": "2026-12-13T08:06:08.738Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "be5Jm173cJI",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "KOF2002UM野試合＆雑談261118＠西日暮里バーサス",
+        "starts_at": "2026-11-18T12:01:27Z",
+        "ends_at": "2026-11-18T14:33:06Z",
+        "fetched_at": "2026-12-09T08:06:04.310Z",
+        "url": "https://www.youtube.com/watch?v=be5Jm173cJI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48492740315-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T07:06:04.006Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "BEot6vWmmh8",
+        "channel_id": "CH-17-000003",
+        "source_channel_id": "UCmkSl1XoHHzFyL53AWKs3gg",
+        "title": "【加賀レジャ配信】加賀レジャ第197回QMA大会【通算第218戦目】",
+        "starts_at": "2026-12-05T09:17:33Z",
+        "ends_at": "2026-12-05T09:18:23Z",
+        "fetched_at": "2026-12-05T09:20:47.010Z",
+        "url": "https://www.youtube.com/watch?v=BEot6vWmmh8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47632588109-1.json",
+      "first_seen": "2026-12-05T09:20:47.010Z",
+      "last_seen": "2026-12-06T09:20:41.838Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "BGRSrmajmFs",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "status": "archive",
+        "title": "【2026.11.20】新宿スポーツランド本館　GGXrd REV2　金曜フリプ",
+        "starts_at": "2026-11-20T11:04:30Z",
+        "ends_at": "2026-11-20T14:02:37Z",
+        "url": "https://www.youtube.com/watch?v=BGRSrmajmFs",
+        "thumbnail_url": "https://i.ytimg.com/vi/BGRSrmajmFs/mqdefault.jpg",
+        "fetched_at": "2026-12-16T07:06:02.866Z",
+        "kind": "broadcast"
+      },
+      "source": "17086197977.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T06:06:02.215Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "BISRKXF9MCM",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "SAMURAI SPIRITS 2 アスラ斬魔伝定例対戦会　2026/11/18",
+        "starts_at": "2026-11-18T12:10:32Z",
+        "ends_at": "2026-11-18T13:58:51Z",
+        "fetched_at": "2026-12-10T10:05:26.760Z",
+        "url": "https://www.youtube.com/watch?v=BISRKXF9MCM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48760234777-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T10:05:14.163Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "BkyZegfoLWs",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【MBAACC】メルティブラッドAACC水曜日定例対戦会　2026/11/18",
+        "starts_at": "2026-11-18T11:16:33Z",
+        "ends_at": "2026-11-18T13:46:55Z",
+        "fetched_at": "2026-12-05T12:35:49.251Z",
+        "url": "https://www.youtube.com/watch?v=BkyZegfoLWs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47648702892-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T12:20:41.105Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "C_cijm5zUZw",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "アクアパッツァフリープレイ対戦会～シングル大会2026/11/28",
+        "starts_at": "2026-11-28T06:19:43Z",
+        "ends_at": "2026-11-28T10:26:21Z",
+        "fetched_at": "2026-12-14T07:06:03.821Z",
+        "url": "https://www.youtube.com/watch?v=C_cijm5zUZw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49476352172-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T06:06:04.819Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "c_daoY-M5iI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "GAME木曜ヤ噺〜タイトーマイルストーン5のお話〜 2026/12/3",
+        "starts_at": "2026-12-03T11:00:02Z",
+        "ends_at": "2026-12-03T12:12:24Z",
+        "fetched_at": "2026-12-06T09:35:39.028Z",
+        "url": "https://www.youtube.com/watch?v=c_daoY-M5iI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47791306052-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:34:21.647Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "C--uPy49R2o",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ボンバーガール配信  in マジカル   2026/12/06",
+        "starts_at": "2026-12-06T06:22:31Z",
+        "ends_at": "2026-12-06T08:10:26Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=C--uPy49R2o",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-06T07:06:02.930Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "C71Gezb8FgM",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261125開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-24T14:59:00Z",
+        "ends_at": "2026-11-25T02:39:06Z",
+        "fetched_at": "2026-12-05T10:05:46.178Z",
+        "url": "https://www.youtube.com/watch?v=C71Gezb8FgM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47636560442-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T10:05:41.255Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CC9POLT_y5o",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "アクセルシティ2ザ・ファイナルストーム店内対戦　2026/11/26",
+        "starts_at": "2026-11-26T09:44:25Z",
+        "ends_at": "2026-11-26T15:08:59Z",
+        "fetched_at": "2026-12-14T09:15:14.769Z",
+        "url": "https://www.youtube.com/watch?v=CC9POLT_y5o",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49503868289-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T09:05:13.956Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CDYzoKZWT1Y",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】第353回 餓狼伝説SPECIAL ピクシー会 2026/12/09",
+        "starts_at": "2026-12-09T10:18:14Z",
+        "ends_at": "2026-12-09T13:31:38Z",
+        "fetched_at": "2026-12-12T11:25:21.733Z",
+        "url": "https://www.youtube.com/watch?v=CDYzoKZWT1Y",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49103624507-1.json",
+      "first_seen": "2026-12-09T09:05:50.617Z",
+      "last_seen": "2026-12-13T11:25:13.210Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "CfUricRzAeI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE　火曜GUILTY GEAR XX #RELOAD　2026/11/24",
+        "starts_at": "2026-11-24T10:42:57Z",
+        "ends_at": "2026-11-24T14:44:24Z",
+        "fetched_at": "2026-12-06T09:05:39.867Z",
+        "url": "https://www.youtube.com/watch?v=CfUricRzAeI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47777262325-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T08:06:03.427Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CGtq3PdY3WI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE　火曜GUILTY GEAR XX #RELOAD　2026/12/01",
+        "starts_at": "2026-12-01T10:39:29Z",
+        "ends_at": "2026-12-01T14:43:16Z",
+        "fetched_at": "2026-12-14T10:55:14.712Z",
+        "url": "https://www.youtube.com/watch?v=CGtq3PdY3WI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49521867686-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T10:45:18.868Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "chKRj9YZEMI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド/25-26VFGP6/R10/20261128【BHフェンス】",
+        "starts_at": "2026-11-28T12:33:13Z",
+        "ends_at": "2026-11-28T15:33:34Z",
+        "fetched_at": "2026-12-03T10:24:14.720Z",
+        "url": "https://www.youtube.com/watch?v=chKRj9YZEMI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47314985583-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:20:44.167Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "COeI7epV-qY",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-27T00:54:20Z",
+        "ends_at": "2026-11-27T14:53:02Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=COeI7epV-qY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CplAbFnm2yY",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.19 AC北斗の拳 野試合【ポート24八事2号館】",
+        "starts_at": "2026-11-19T10:04:44Z",
+        "ends_at": "2026-11-19T13:41:19Z",
+        "fetched_at": "2026-12-03T19:03:38.661Z",
+        "url": "https://www.youtube.com/watch?v=CplAbFnm2yY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47394059797-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T18:06:02.371Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CsPnNDkFvoE",
+        "channel_id": "CH-22-000001",
+        "source_channel_id": "UCneXDEPhuSyrifl-n974PgA",
+        "title": "配信round787　12.12日店舗大会G3同キャラ杯【豪鬼】　21時頃から東西戦　野試合　FT5　FT6　Twitter　X　@super2hamamatsu　ポート24浜松店",
+        "starts_at": "2026-11-28T05:10:09Z",
+        "ends_at": "2026-11-28T14:46:49Z",
+        "fetched_at": "2026-12-15T12:55:22.056Z",
+        "url": "https://www.youtube.com/watch?v=CsPnNDkFvoE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49801508385-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T12:55:15.928Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "CuoLMqyO8LY",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ときメモ対戦ぱずるだま世界大会2026 組み合わせ抽選会 2026/12/11",
+        "starts_at": "2026-12-11T10:02:45Z",
+        "ends_at": "2026-12-11T10:11:59Z",
+        "fetched_at": "2026-12-14T09:55:14.717Z",
+        "url": "https://www.youtube.com/watch?v=CuoLMqyO8LY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49511006169-1.json",
+      "first_seen": "2026-12-09T09:20:40.650Z",
+      "last_seen": "2026-12-15T09:45:23.087Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "cwl45aZD1Z4",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.12.5【でもこれも…『TG』だよねッ】カオネク草むしり検定5級の集い 【カオスコードNEXT】【PORT24八事2号館】",
+        "starts_at": "2026-12-05T10:20:48Z",
+        "ends_at": "2026-12-05T14:26:30Z",
+        "fetched_at": "2026-12-16T18:06:05.719Z",
+        "url": "https://www.youtube.com/watch?v=cwl45aZD1Z4",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50121774309-1.json",
+      "first_seen": "2026-12-05T10:20:40.066Z",
+      "last_seen": "2026-12-17T18:06:03.292Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "D_c1QC1_1CA",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【B筐体】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 2 団体戦　2026/11/22",
+        "starts_at": "2026-11-22T02:40:09Z",
+        "ends_at": "2026-11-22T14:42:38Z",
+        "fetched_at": "2026-12-09T13:50:45.721Z",
+        "url": "https://www.youtube.com/watch?v=D_c1QC1_1CA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48559733779-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T13:45:29.048Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "D7aV02HsQCs",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.29 サムライスピリッツ零SP対戦会【ポート24八事2号館】】",
+        "starts_at": "2026-11-29T05:06:19Z",
+        "ends_at": "2026-11-29T08:59:13Z",
+        "fetched_at": "2026-12-10T09:15:25.224Z",
+        "url": "https://www.youtube.com/watch?v=D7aV02HsQCs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48752298878-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:15:23.514Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "DIlSSuiEF0s",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "title": "【2026.11.18】新宿スポーツランド本館　電撃FCI　フリープレイ対戦会【＃83】",
+        "starts_at": "2026-11-18T09:59:16Z",
+        "ends_at": "2026-11-18T13:01:56Z",
+        "fetched_at": "2026-12-11T10:05:14.163Z",
+        "url": "https://www.youtube.com/watch?v=DIlSSuiEF0s",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48961175927-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T10:05:12.738Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "DJdEU9fETRo",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261205開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-12-04T15:04:33Z",
+        "ends_at": "2026-12-05T02:39:43Z",
+        "fetched_at": "2026-12-13T12:05:21.881Z",
+        "url": "https://www.youtube.com/watch?v=DJdEU9fETRo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49280353868-1.json",
+      "first_seen": "2026-12-04T15:06:02.640Z",
+      "last_seen": "2026-12-14T11:55:18.147Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "DJz9yTdWZws",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】GGXXAC対戦会 2026/12/03",
+        "starts_at": "2026-12-03T10:50:46Z",
+        "ends_at": "2026-12-03T13:23:54Z",
+        "fetched_at": "2026-12-06T09:35:39.028Z",
+        "url": "https://www.youtube.com/watch?v=DJz9yTdWZws",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47791306052-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:34:21.647Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "DLhX-eTmAog",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【MBAACC】メルティブラッドAACC金曜日定例対戦会2026/11/27",
+        "starts_at": "2026-11-27T10:51:58Z",
+        "ends_at": "2026-11-27T15:02:54Z",
+        "fetched_at": "2026-12-13T11:25:13.210Z",
+        "url": "https://www.youtube.com/watch?v=DLhX-eTmAog",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49273461244-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T11:15:20.923Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "dMh5aCdr4rU",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261127開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-26T15:00:43Z",
+        "ends_at": "2026-11-27T02:34:05Z",
+        "fetched_at": "2026-12-06T07:06:02.930Z",
+        "url": "https://www.youtube.com/watch?v=dMh5aCdr4rU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47761129986-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T06:06:14.760Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "dSeDhZcfPfI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】アスラ斬魔伝大会 2026/12/08",
+        "starts_at": "2026-12-08T10:31:35Z",
+        "ends_at": "2026-12-08T11:50:28Z",
+        "fetched_at": "2026-12-12T08:36:13.199Z",
+        "url": "https://www.youtube.com/watch?v=dSeDhZcfPfI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49087920209-1.json",
+      "first_seen": "2026-12-06T11:50:40.280Z",
+      "last_seen": "2026-12-13T08:36:00.449Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "DULazGA0xGM",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】第351回 餓狼伝説SPECIAL ピクシー会 2026/11/25",
+        "starts_at": "2026-11-25T10:24:25Z",
+        "ends_at": "2026-11-25T13:30:45Z",
+        "fetched_at": "2026-12-06T03:06:10.619Z",
+        "url": "https://www.youtube.com/watch?v=DULazGA0xGM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47739990249-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T03:06:02.119Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "DvZhhbQZSVU",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】パズルボブル２大会 2026/12/02",
+        "starts_at": "2026-12-02T10:44:23Z",
+        "ends_at": "2026-12-02T12:28:36Z",
+        "fetched_at": "2026-12-05T12:20:49.888Z",
+        "url": "https://www.youtube.com/watch?v=DvZhhbQZSVU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47648702892-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T12:20:41.105Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "dWNB4HQH5Qc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【GMクロスラ】ベースが格好いいゲームミュージック10選【ゲームミュージック】　2026.11.29",
+        "starts_at": "2026-11-29T12:02:56Z",
+        "ends_at": "2026-11-29T13:10:44Z",
+        "fetched_at": "2026-12-03T11:54:04.539Z",
+        "url": "https://www.youtube.com/watch?v=dWNB4HQH5Qc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47328800431-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T11:50:50.101Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "DXykz7IxDxc",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月23日(祝) 総合配信",
+        "starts_at": "2026-11-23T03:29:27Z",
+        "ends_at": "2026-11-23T14:49:48Z",
+        "fetched_at": "2026-12-03T09:54:16.545Z",
+        "url": "https://www.youtube.com/watch?v=DXykz7IxDxc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47310785567-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T09:53:52.462Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "E0WVOI4uC1Y",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "KOF2002UM野試合＆雑談261125＠西日暮里バーサス",
+        "starts_at": "2026-11-25T12:02:40Z",
+        "ends_at": "2026-11-25T14:39:24Z",
+        "fetched_at": "2026-12-12T10:55:15.378Z",
+        "url": "https://www.youtube.com/watch?v=E0WVOI4uC1Y",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49099923098-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T10:45:12.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "e4qx_Re9puI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ストリートファイターⅢ 3rd strike 月例大会 2026/12/05",
+        "starts_at": "2026-12-05T05:30:17Z",
+        "ends_at": "2026-12-05T08:57:12Z",
+        "fetched_at": "2026-12-07T11:05:52.693Z",
+        "url": "https://www.youtube.com/watch?v=e4qx_Re9puI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48046268616-1.json",
+      "first_seen": "2026-12-05T06:06:05.726Z",
+      "last_seen": "2026-12-08T11:05:42.419Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "ecD5M_sStwM",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) テトリス専用配信",
+        "starts_at": "2026-11-28T07:34:05Z",
+        "ends_at": "2026-11-28T12:06:34Z",
+        "fetched_at": "2026-12-06T07:06:02.930Z",
+        "url": "https://www.youtube.com/watch?v=ecD5M_sStwM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47761129986-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T06:06:14.760Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "EcoOUK8HTNo",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "餓狼伝説 City of the Wolves。嵐(ラオコーン)が・・・来た！夜明けのレジェンド　ジャイゲーム。【ポート24八事2号館】",
+        "starts_at": "2026-11-19T16:04:06Z",
+        "ends_at": "2026-11-19T18:47:25Z",
+        "fetched_at": "2026-12-04T13:05:39.126Z",
+        "url": "https://www.youtube.com/watch?v=EcoOUK8HTNo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47521782943-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T12:50:47.012Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "eG6H5dffTR8",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-28T00:53:18Z",
+        "ends_at": "2026-11-28T14:35:35Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=eG6H5dffTR8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "EgISNuJoM3U",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】龍虎の拳２ユキ・サカザキ生誕記念大会　2026/12/07",
+        "starts_at": "2026-12-07T11:31:20Z",
+        "ends_at": "2026-12-07T12:15:59Z",
+        "fetched_at": "2026-12-10T10:35:16.830Z",
+        "url": "https://www.youtube.com/watch?v=EgISNuJoM3U",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48765028974-1.json",
+      "first_seen": "2026-12-05T13:50:40.852Z",
+      "last_seen": "2026-12-11T10:35:16.742Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "EhZkdtg-txI",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261128ゲーセンを救うボンバーガールレインボー配信　プレイヤー：YESMAN（岡山ファンタジスタ）",
+        "starts_at": "2026-11-28T05:07:49Z",
+        "ends_at": "2026-11-28T09:58:08Z",
+        "fetched_at": "2026-12-06T14:20:58.771Z",
+        "url": "https://www.youtube.com/watch?v=EhZkdtg-txI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47840715726-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T14:20:55.220Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "eju_880WgvU",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "#ドルアーガの塔 30階までノーコン目指す",
+        "starts_at": "2026-12-07T12:03:54Z",
+        "ends_at": "2026-12-07T14:46:06Z",
+        "fetched_at": "2026-12-11T02:06:03.926Z",
+        "url": "https://www.youtube.com/watch?v=eju_880WgvU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48913850333-1.json",
+      "first_seen": "2026-12-07T09:05:45.703Z",
+      "last_seen": "2026-12-12T01:36:21.987Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "ekt2RTkSqW0",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.12.04 AC北斗の拳 野試合【ポート24八事2号館】",
+        "starts_at": "2026-12-04T11:46:54Z",
+        "ends_at": "2026-12-04T15:00:26Z",
+        "fetched_at": "2026-12-13T04:06:02.055Z",
+        "url": "https://www.youtube.com/watch?v=ekt2RTkSqW0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-04T11:50:50.101Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "eLj_vu-BaBU",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【VSAV】ヴァンパイアセイヴァー店内対戦　2026/11/18",
+        "starts_at": "2026-11-18T06:06:34Z",
+        "ends_at": "2026-11-18T09:15:11Z",
+        "fetched_at": "2026-12-05T02:06:06.935Z",
+        "url": "https://www.youtube.com/watch?v=eLj_vu-BaBU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47591283635-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T01:06:12.771Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "elSxp9Z6FIo",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "title": "【2026.11.19】カプエス２ 野試合配信【CVS2】",
+        "starts_at": "2026-11-19T10:37:39Z",
+        "ends_at": "2026-11-19T14:23:25Z",
+        "fetched_at": "2026-12-12T05:06:15.753Z",
+        "url": "https://www.youtube.com/watch?v=elSxp9Z6FIo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49069894421-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T05:06:00.430Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "eP3KFGeXCTA",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド　ヴァンパイアセイヴァー木曜対戦会　2026/12/03",
+        "starts_at": "2026-12-03T11:58:03Z",
+        "ends_at": "2026-12-03T14:31:57Z",
+        "fetched_at": "2026-12-06T10:05:41.255Z",
+        "url": "https://www.youtube.com/watch?v=eP3KFGeXCTA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47794060025-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:50:43.108Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "ewoMtxd7NoE",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月29日(日) 総合配信",
+        "starts_at": "2026-11-29T07:49:06Z",
+        "ends_at": "2026-11-29T14:48:44Z",
+        "fetched_at": "2026-12-10T09:05:17.851Z",
+        "url": "https://www.youtube.com/watch?v=ewoMtxd7NoE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48750710225-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:05:14.872Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "EyO0VsSS_Zs",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "STREET FIGHTER ZERO3　2026/12/02",
+        "starts_at": "2026-12-02T11:29:24Z",
+        "ends_at": "2026-12-02T14:15:43Z",
+        "fetched_at": "2026-12-14T11:15:20.923Z",
+        "url": "https://www.youtube.com/watch?v=EyO0VsSS_Zs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49525435507-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T11:05:13.167Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "f-2DDfUxybo",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：3rdStrike定額対戦会Vol.288　2026/12/04",
+        "starts_at": "2026-12-04T10:27:39Z",
+        "ends_at": "2026-12-04T15:01:21Z",
+        "fetched_at": "2026-12-16T09:25:25.395Z",
+        "url": "https://www.youtube.com/watch?v=f-2DDfUxybo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50020207865-1.json",
+      "first_seen": "2026-12-04T10:35:40.935Z",
+      "last_seen": "2026-12-17T09:25:19.092Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "fKZ0fK5KUR0",
+        "channel_id": "CH-13-000008",
+        "source_channel_id": "UCUj6C_pkVfePu4AqVH4zKAA",
+        "title": "20261118 KOFフリープレイ対戦会",
+        "starts_at": "2026-11-18T11:10:05Z",
+        "ends_at": "2026-11-18T13:09:40Z",
+        "fetched_at": "2026-12-16T09:35:23.480Z",
+        "url": "https://www.youtube.com/watch?v=fKZ0fK5KUR0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50021995666-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T09:35:16.768Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "FTkvcp0ZCeY",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261205ゲーセンを救うボンバーガールレインボー配信後編　プレイヤー：YESMAN（岡山ファンタジスタ）",
+        "starts_at": "2026-12-05T12:13:57Z",
+        "ends_at": "2026-12-05T14:47:37Z",
+        "fetched_at": "2026-12-14T02:06:12.948Z",
+        "url": "https://www.youtube.com/watch?v=FTkvcp0ZCeY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49443866102-1.json",
+      "first_seen": "2026-12-05T12:20:49.888Z",
+      "last_seen": "2026-12-15T02:06:03.478Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "fWoPMgkV0Zs",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261121　アルカナハート20周年大会　はーとふるとらいあすろん2nd day1",
+        "starts_at": "2026-11-21T04:05:00Z",
+        "ends_at": "2026-11-21T10:53:14Z",
+        "fetched_at": "2026-12-07T08:06:03.427Z",
+        "url": "https://www.youtube.com/watch?v=fWoPMgkV0Zs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48016374135-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T08:06:03.158Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "fX58JkYc5wQ",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときめきメモリアル対戦ぱずるだま　清川望 生誕祭　2026/12/06",
+        "starts_at": "2026-12-06T10:06:15Z",
+        "ends_at": "2026-12-06T10:46:05Z",
+        "fetched_at": "2026-12-09T13:20:48.461Z",
+        "url": "https://www.youtube.com/watch?v=fX58JkYc5wQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48554175437-1.json",
+      "first_seen": "2026-12-06T09:50:41.462Z",
+      "last_seen": "2026-12-10T13:15:26.573Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "G4FS4bK7PaU",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) バーチャファイター3tb 専用配信",
+        "starts_at": "2026-11-28T08:14:15Z",
+        "ends_at": "2026-11-28T12:34:28Z",
+        "fetched_at": "2026-12-06T07:06:02.930Z",
+        "url": "https://www.youtube.com/watch?v=G4FS4bK7PaU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47761129986-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T06:06:14.760Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "g51btcPdzIc",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/11/25",
+        "starts_at": "2026-11-25T10:23:44Z",
+        "ends_at": "2026-11-25T12:34:48Z",
+        "fetched_at": "2026-12-06T06:06:12.781Z",
+        "url": "https://www.youtube.com/watch?v=g51btcPdzIc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47753773689-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T05:06:02.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "gDOih0nPAyo",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261205ゲーセンを救うボンバーガールレインボー配信　プレイヤー：YESMAN（岡山ファンタジスタ）",
+        "starts_at": "2026-12-05T06:06:46Z",
+        "ends_at": "2026-12-05T09:45:40Z",
+        "fetched_at": "2026-12-13T21:06:01.919Z",
+        "url": "https://www.youtube.com/watch?v=gDOih0nPAyo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49380567207-1.json",
+      "first_seen": "2026-12-05T07:06:03.268Z",
+      "last_seen": "2026-12-14T20:06:05.097Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "gHnuicOcPAE",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】餓狼伝説スペシャル 野試合配信 2026/11/23",
+        "starts_at": "2026-11-23T01:30:08Z",
+        "ends_at": "2026-11-23T08:04:43Z",
+        "fetched_at": "2026-12-05T01:06:15.357Z",
+        "url": "https://www.youtube.com/watch?v=gHnuicOcPAE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47591283635-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T01:06:12.771Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "GKo94gIQpEg",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月6日(日) MVS(NEOGEO)専用配信",
+        "starts_at": "2026-12-06T07:22:59Z",
+        "ends_at": "2026-12-06T12:06:39Z",
+        "fetched_at": "2026-12-13T03:36:04.524Z",
+        "url": "https://www.youtube.com/watch?v=GKo94gIQpEg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-06T08:06:04.577Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "glcwmoJAVkw",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-26T00:44:50Z",
+        "ends_at": "2026-11-26T14:31:09Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=glcwmoJAVkw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "GQVtTTug7yw",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】マジカルドロップ３ 上級者 大会2026/12/05",
+        "starts_at": "2026-12-05T07:41:30Z",
+        "ends_at": "2026-12-05T08:32:50Z",
+        "fetched_at": "2026-12-09T09:05:50.617Z",
+        "url": "https://www.youtube.com/watch?v=GQVtTTug7yw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48510884660-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:05:17.851Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "h7ckZpyy9Yk",
+        "channel_id": "CH-22-000001",
+        "source_channel_id": "UCneXDEPhuSyrifl-n974PgA",
+        "title": "配信round785　スパ2X　11.22日店舗大会G2ランダムチーム杯　野試合　FT6　21時頃から東西戦　X　@super2hamamatsu　ポート24浜松店",
+        "starts_at": "2026-11-21T03:43:26Z",
+        "ends_at": "2026-11-21T14:14:03Z",
+        "fetched_at": "2026-12-09T12:50:43.566Z",
+        "url": "https://www.youtube.com/watch?v=h7ckZpyy9Yk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48548831997-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T12:45:24.416Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "H8ClZhtCkgE",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-23T00:39:20Z",
+        "ends_at": "2026-11-23T14:33:51Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=H8ClZhtCkgE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "hfPpfJ_TNiQ",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月29日(日) グラディウスIII 専用配信",
+        "starts_at": "2026-11-29T03:34:56Z",
+        "ends_at": "2026-11-29T09:06:32Z",
+        "fetched_at": "2026-12-09T18:06:16.075Z",
+        "url": "https://www.youtube.com/watch?v=hfPpfJ_TNiQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48612109557-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T18:06:13.211Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "hhs4HifBd0I",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-20T00:48:02Z",
+        "ends_at": "2026-11-20T14:32:20Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=hhs4HifBd0I",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "HJQo3T3y1Uw",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 1【クイズ機動戦士ガンダム 問・戦士(Mobile Suit Gundam: Quiz Warrior)】VGMロボット深谷店",
+        "starts_at": "2026-11-22T03:10:09Z",
+        "ends_at": "2026-11-22T15:00:04Z",
+        "fetched_at": "2026-12-03T10:54:16.141Z",
+        "url": "https://www.youtube.com/watch?v=HJQo3T3y1Uw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47319668964-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:50:47.174Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "HMTGHsFBKmg",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】マジカルドロップ３ 初中級者 大会 2026/12/05",
+        "starts_at": "2026-12-05T06:20:14Z",
+        "ends_at": "2026-12-05T07:39:09Z",
+        "fetched_at": "2026-12-09T01:06:02.006Z",
+        "url": "https://www.youtube.com/watch?v=HMTGHsFBKmg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48443447988-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T00:51:51.763Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "hR9G2JbTNoE",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "Stellar Blade、その7。ジャイゲーム。【ポート24八事2号館】】",
+        "starts_at": "2026-11-18T16:04:44Z",
+        "ends_at": "2026-11-18T18:59:46Z",
+        "fetched_at": "2026-12-03T15:03:43.923Z",
+        "url": "https://www.youtube.com/watch?v=hR9G2JbTNoE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47358222996-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T14:50:45.315Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "hWit7fXz0rI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ノーコンアイドル 第42回「R-TYPE」その３　生徒：村下小粒　2026/12/9",
+        "starts_at": "2026-12-09T05:00:03Z",
+        "ends_at": "2026-12-09T06:11:49Z",
+        "fetched_at": "2026-12-12T10:25:16.679Z",
+        "url": "https://www.youtube.com/watch?v=hWit7fXz0rI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49098082987-1.json",
+      "first_seen": "2026-12-09T02:06:15.524Z",
+      "last_seen": "2026-12-13T10:25:13.662Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "hZdfH4xwuGo",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ジャイアントグラム2000大会 2026/11/29",
+        "starts_at": "2026-11-29T07:04:50Z",
+        "ends_at": "2026-11-29T08:25:21Z",
+        "fetched_at": "2026-12-04T06:03:40.534Z",
+        "url": "https://www.youtube.com/watch?v=hZdfH4xwuGo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47482048220-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T05:06:02.835Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "i-_81vEXvyU",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：3rdStrike定額対戦会Vol.287　2026/12/01",
+        "starts_at": "2026-12-01T10:04:42Z",
+        "ends_at": "2026-12-01T14:30:46Z",
+        "fetched_at": "2026-12-14T10:35:18.041Z",
+        "url": "https://www.youtube.com/watch?v=i-_81vEXvyU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49518262721-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T10:25:24.960Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "id3qKiRoUbI",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "Super Street Fighter 2X 261122 第3日曜大会 @西日暮里バーサス",
+        "starts_at": "2026-11-22T10:59:50Z",
+        "ends_at": "2026-11-22T12:43:12Z",
+        "fetched_at": "2026-12-10T09:35:25.737Z",
+        "url": "https://www.youtube.com/watch?v=id3qKiRoUbI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48755450264-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:35:15.226Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ifUxp4T_G0w",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "status": "archive",
+        "title": "アクセルシティ2ザ・ファイナルストーム店内対戦2026/11/29",
+        "starts_at": "2026-11-29T12:43:24Z",
+        "ends_at": "2026-11-29T15:03:50Z",
+        "url": "https://www.youtube.com/watch?v=ifUxp4T_G0w",
+        "thumbnail_url": "https://i.ytimg.com/vi/ifUxp4T_G0w/mqdefault.jpg",
+        "fetched_at": "2026-12-16T11:45:15.114Z",
+        "kind": "broadcast"
+      },
+      "source": "17108828818.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T11:35:13.974Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "iKQaQXN0OLQ",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ワンダーランドウォーズ野試合配信 inマジカル 2026/12/08",
+        "starts_at": "2026-12-08T09:37:03Z",
+        "ends_at": "2026-12-08T12:28:44Z",
+        "fetched_at": "2026-12-12T08:36:13.199Z",
+        "url": "https://www.youtube.com/watch?v=iKQaQXN0OLQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49087920209-1.json",
+      "first_seen": "2026-12-08T09:50:50.203Z",
+      "last_seen": "2026-12-13T08:36:00.449Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "IM5-Bu9MynM",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【SFA3】ストリートファイターZERO3金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T12:09:02Z",
+        "ends_at": "2026-11-20T12:57:10Z",
+        "fetched_at": "2026-12-06T03:06:10.619Z",
+        "url": "https://www.youtube.com/watch?v=IM5-Bu9MynM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47739990249-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T03:06:02.119Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "IQ7gDNuoReM",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) NAOMI専用配信(GGXXAC)",
+        "starts_at": "2026-11-28T10:05:01Z",
+        "ends_at": "2026-11-28T14:36:45Z",
+        "fetched_at": "2026-12-07T11:20:52.265Z",
+        "url": "https://www.youtube.com/watch?v=IQ7gDNuoReM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48048787045-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T11:20:52.128Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "irin-8oGS9Y",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "「ストリートファイターⅢ 3rdSTRIKE」初心者向け対戦会",
+        "starts_at": "2026-11-21T04:04:09Z",
+        "ends_at": "2026-11-21T13:10:16Z",
+        "fetched_at": "2026-12-03T10:44:16.911Z",
+        "url": "https://www.youtube.com/watch?v=irin-8oGS9Y",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47317361289-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:35:40.935Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ISR8-kZjmkc",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261124開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-23T14:59:25Z",
+        "ends_at": "2026-11-24T02:42:15Z",
+        "fetched_at": "2026-12-05T02:38:17.241Z",
+        "url": "https://www.youtube.com/watch?v=ISR8-kZjmkc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47596431942-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T02:06:11.721Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "jaOQ69OcLX0",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【TRF2】ザ・ランブルフィッシュ2 for NESiCAxLive火曜日定例対戦会　2026/11/24",
+        "starts_at": "2026-11-24T13:26:29Z",
+        "ends_at": "2026-11-24T15:03:06Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=jaOQ69OcLX0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "JbhYnZAwrTY",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261206『毎週土曜日の閉店後「ジスラジ」』（岡山ファンタジスタ）（岡山ファンタジスタ）",
+        "starts_at": "2026-12-05T15:28:37Z",
+        "ends_at": "2026-12-05T17:05:55Z",
+        "fetched_at": "2026-12-15T08:06:12.011Z",
+        "url": "https://www.youtube.com/watch?v=JbhYnZAwrTY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49749851874-1.json",
+      "first_seen": "2026-12-05T16:06:02.437Z",
+      "last_seen": "2026-12-16T08:06:04.553Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "JcdkJmGe_9w",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261123開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-22T15:03:14Z",
+        "ends_at": "2026-11-23T02:36:22Z",
+        "fetched_at": "2026-12-04T04:03:29.343Z",
+        "url": "https://www.youtube.com/watch?v=JcdkJmGe_9w",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47471313539-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T03:06:01.125Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "JCerziWJyrU",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.22 ヴァンパイアセイヴァー対戦会 【PORT24八事2号館】",
+        "starts_at": "2026-11-22T05:00:03Z",
+        "ends_at": "2026-11-22T09:05:03Z",
+        "fetched_at": "2026-12-05T10:05:46.178Z",
+        "url": "https://www.youtube.com/watch?v=JCerziWJyrU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47636560442-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T10:05:41.255Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "jEtKkxMuOyE",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド VF5REVO 月曜5先 20261130",
+        "starts_at": "2026-11-30T12:31:10Z",
+        "ends_at": "2026-11-30T14:15:34Z",
+        "fetched_at": "2026-12-05T05:06:02.835Z",
+        "url": "https://www.youtube.com/watch?v=jEtKkxMuOyE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47606503405-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T04:06:14.840Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "jH_9ct03vYg",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド VF5REVO 火曜5先 20261201",
+        "starts_at": "2026-12-01T12:21:28Z",
+        "ends_at": "2026-12-01T14:48:11Z",
+        "fetched_at": "2026-12-05T06:06:05.726Z",
+        "url": "https://www.youtube.com/watch?v=jH_9ct03vYg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47611379102-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T05:06:13.078Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "jPkI-vAtNGw",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ティンクルスタースプライツ対戦会 2026/12/10",
+        "starts_at": "2026-12-10T10:58:09Z",
+        "ends_at": "2026-12-10T14:24:04Z",
+        "fetched_at": "2026-12-13T10:45:12.081Z",
+        "url": "https://www.youtube.com/watch?v=jPkI-vAtNGw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49266448063-1.json",
+      "first_seen": "2026-12-10T10:45:16.302Z",
+      "last_seen": "2026-12-14T10:35:18.041Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "jtLzt4kwHB8",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇ 445のボルテ隠居生活31 in マジカル 2026/12/05",
+        "starts_at": "2026-12-05T03:33:09Z",
+        "ends_at": "2026-12-05T07:27:26Z",
+        "fetched_at": "2026-12-12T06:06:12.948Z",
+        "url": "https://www.youtube.com/watch?v=jtLzt4kwHB8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49074907027-1.json",
+      "first_seen": "2026-12-05T04:06:01.888Z",
+      "last_seen": "2026-12-13T06:06:01.860Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "jTnM8IngpM0",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：KOF98＆02UM　2026/12/05",
+        "starts_at": "2026-12-05T10:16:13Z",
+        "ends_at": "2026-12-05T14:23:23Z",
+        "fetched_at": "2026-12-16T11:35:24.722Z",
+        "url": "https://www.youtube.com/watch?v=jTnM8IngpM0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50043454415-1.json",
+      "first_seen": "2026-12-05T10:20:40.066Z",
+      "last_seen": "2026-12-17T11:35:13.974Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "JuxNZ8TH5Oo",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/12/02",
+        "starts_at": "2026-12-02T10:58:00Z",
+        "ends_at": "2026-12-02T13:57:02Z",
+        "fetched_at": "2026-12-12T00:06:21.735Z",
+        "url": "https://www.youtube.com/watch?v=JuxNZ8TH5Oo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49043754147-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T00:06:16.024Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "JwyU3NB98CI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ゲーセンミカド1周クリア番長18結果発表！ 2026/12/2",
+        "starts_at": "2026-12-02T06:29:26Z",
+        "ends_at": "2026-12-02T06:55:19Z",
+        "fetched_at": "2026-12-05T07:06:03.268Z",
+        "url": "https://www.youtube.com/watch?v=JwyU3NB98CI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47621143389-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T07:06:02.930Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "jZykUE2nSVA",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：3rdStrike月例会Vol.32　2026/11/29",
+        "starts_at": "2026-11-29T06:02:52Z",
+        "ends_at": "2026-11-29T14:05:55Z",
+        "fetched_at": "2026-12-12T09:35:25.398Z",
+        "url": "https://www.youtube.com/watch?v=jZykUE2nSVA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49093441330-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T09:35:14.536Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "k_Ln1EqXzZI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：水曜スパ2Xは東西戦Vol.58　2026/11/25",
+        "starts_at": "2026-11-25T11:00:57Z",
+        "ends_at": "2026-11-25T15:04:20Z",
+        "fetched_at": "2026-12-08T09:35:38.624Z",
+        "url": "https://www.youtube.com/watch?v=k_Ln1EqXzZI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48269725803-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T09:20:40.650Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "K2KUnH_Mdhc",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【A筐体メイン】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 1 個人戦　2026/11/21",
+        "starts_at": "2026-11-21T01:09:37Z",
+        "ends_at": "2026-11-21T13:26:41Z",
+        "fetched_at": "2026-12-06T09:50:41.462Z",
+        "url": "https://www.youtube.com/watch?v=K2KUnH_Mdhc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47791522397-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:36:14.980Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "k5WPWQYNKwc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときめきメモリアル対戦ぱずるだま　水曜対戦会　2026/12/02",
+        "starts_at": "2026-12-02T12:20:14Z",
+        "ends_at": "2026-12-02T14:36:42Z",
+        "fetched_at": "2026-12-05T10:50:46.188Z",
+        "url": "https://www.youtube.com/watch?v=k5WPWQYNKwc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47640586352-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T10:50:38.543Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "kBJgI48Jl1M",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 1【豪血寺一族 先祖供養(Goketsuji Ichizoku: Senzo Kuyo)】VGMロボット深谷店",
+        "starts_at": "2026-11-21T03:10:12Z",
+        "ends_at": "2026-11-21T15:00:07Z",
+        "fetched_at": "2026-12-03T10:44:16.911Z",
+        "url": "https://www.youtube.com/watch?v=kBJgI48Jl1M",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47317361289-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:35:40.935Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "KEQn38dCQtk",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月6日(日) 総合配信",
+        "starts_at": "2026-12-06T05:37:07Z",
+        "ends_at": "2026-12-06T14:47:15Z",
+        "fetched_at": "2026-12-15T09:05:13.956Z",
+        "url": "https://www.youtube.com/watch?v=KEQn38dCQtk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49749851874-1.json",
+      "first_seen": "2026-12-06T06:06:12.781Z",
+      "last_seen": "2026-12-16T08:06:04.553Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "kj57TvvRzP0",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【B筐体】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 1 個人戦　2026/11/21",
+        "starts_at": "2026-11-21T03:36:08Z",
+        "ends_at": "2026-11-21T12:35:53Z",
+        "fetched_at": "2026-12-09T11:20:43.781Z",
+        "url": "https://www.youtube.com/watch?v=kj57TvvRzP0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48533466047-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T11:15:23.779Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "kKgCza4-tyo",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【英傑大戦】　トモキの英傑大戦配信 　part2 2026/11/22",
+        "starts_at": "2026-11-22T03:58:13Z",
+        "ends_at": "2026-11-22T06:47:54Z",
+        "fetched_at": "2026-12-02T13:19:38.738Z",
+        "url": "https://www.youtube.com/watch?v=kKgCza4-tyo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47113525991-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-03T13:14:05.704Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "klSVenUKhGQ",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.12.04 スーパーストリートファイターIIX 野試合【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-12-04T13:14:49Z",
+        "ends_at": "2026-12-04T14:55:13Z",
+        "fetched_at": "2026-12-14T09:35:25.456Z",
+        "url": "https://www.youtube.com/watch?v=klSVenUKhGQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49509221240-1.json",
+      "first_seen": "2026-12-04T13:20:46.672Z",
+      "last_seen": "2026-12-15T09:35:23.740Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "KPcriTfaD_s",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ユリ・サカザキ誕生記念　シングルプレイ 脱衣配信　2026/12/07",
+        "starts_at": "2026-12-07T12:35:05Z",
+        "ends_at": "2026-12-07T13:27:27Z",
+        "fetched_at": "2026-12-10T11:05:15.172Z",
+        "url": "https://www.youtube.com/watch?v=KPcriTfaD_s",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48768169079-1.json",
+      "first_seen": "2026-12-05T14:05:48.512Z",
+      "last_seen": "2026-12-11T10:55:21.969Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "KPfwlFOjneg",
+        "channel_id": "CH-11-000004",
+        "source_channel_id": "UC8ui7IDQIEuqBwtp4oAKkWA",
+        "title": "【SFⅢ3rd】ストリートファイターⅢ 3rd STRIKE店内対戦　2026/11/20",
+        "starts_at": "2026-11-20T10:57:11Z",
+        "ends_at": "2026-11-20T15:05:38Z",
+        "fetched_at": "2026-12-15T10:15:25.634Z",
+        "url": "https://www.youtube.com/watch?v=KPfwlFOjneg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49772739254-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T10:15:24.840Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "kt96O8oXBBc",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "Street Fighter III 3rdSTRIKE :East vs West 2026/11/19",
+        "starts_at": "2026-11-19T12:14:05Z",
+        "ends_at": "2026-11-19T15:16:20Z",
+        "fetched_at": "2026-12-09T10:35:38.321Z",
+        "url": "https://www.youtube.com/watch?v=kt96O8oXBBc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48526509921-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T10:35:16.830Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "KWxxP0c17oQ",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 2【麻雀ファイトガール(Mahjong Fight Girl)】VGMロボット深谷店",
+        "starts_at": "2026-11-21T03:30:09Z",
+        "ends_at": "2026-11-21T15:00:15Z",
+        "fetched_at": "2026-12-03T10:54:16.141Z",
+        "url": "https://www.youtube.com/watch?v=KWxxP0c17oQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47319668964-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:50:47.174Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "kXOHfTKqetE",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド ビグテト WBC大会 20261209",
+        "starts_at": "2026-12-09T11:16:24Z",
+        "ends_at": "2026-12-09T13:14:17Z",
+        "fetched_at": "2026-12-12T10:45:16.230Z",
+        "url": "https://www.youtube.com/watch?v=kXOHfTKqetE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49099923098-1.json",
+      "first_seen": "2026-12-09T11:20:43.781Z",
+      "last_seen": "2026-12-13T10:45:12.081Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "l-c55t4wJnU",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/12/08",
+        "starts_at": "2026-12-08T07:04:46Z",
+        "ends_at": "2026-12-08T10:40:56Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=l-c55t4wJnU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-08T07:06:11.791Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "LDVZ5CNHr14",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【MBAACC】メルティブラッドAACC金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T11:01:26Z",
+        "ends_at": "2026-11-20T11:56:19Z",
+        "fetched_at": "2026-12-06T06:06:12.781Z",
+        "url": "https://www.youtube.com/watch?v=LDVZ5CNHr14",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47753773689-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T05:06:02.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Le_nRuCJpTo",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：KOF98＆02UM　2026/11/28",
+        "starts_at": "2026-11-28T11:11:41Z",
+        "ends_at": "2026-11-28T15:02:42Z",
+        "fetched_at": "2026-12-11T09:55:20.783Z",
+        "url": "https://www.youtube.com/watch?v=Le_nRuCJpTo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48960276171-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T09:55:13.553Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Len-2fORSvk",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "STREET FIGHTER ZERO3　2026/11/25",
+        "starts_at": "2026-11-25T11:10:12Z",
+        "ends_at": "2026-11-25T14:20:18Z",
+        "fetched_at": "2026-12-08T09:35:38.624Z",
+        "url": "https://www.youtube.com/watch?v=Len-2fORSvk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48269725803-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T09:20:40.650Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "lHmRMJis0qk",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-29T00:44:17Z",
+        "ends_at": "2026-11-29T14:32:24Z",
+        "fetched_at": "2026-12-09T00:06:11.110Z",
+        "url": "https://www.youtube.com/watch?v=lHmRMJis0qk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48436588777-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T00:06:04.937Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "LHoOEG2eYe0",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月1日(火) 総合配信",
+        "starts_at": "2026-12-01T10:19:18Z",
+        "ends_at": "2026-12-01T14:55:23Z",
+        "fetched_at": "2026-12-11T10:35:16.742Z",
+        "url": "https://www.youtube.com/watch?v=LHoOEG2eYe0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48963015271-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T10:25:16.679Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "LJDGpFj6YJw",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：3rdStrike定額対戦会Vol.285　2026/11/24",
+        "starts_at": "2026-11-24T10:14:20Z",
+        "ends_at": "2026-11-24T14:46:29Z",
+        "fetched_at": "2026-12-06T10:05:41.255Z",
+        "url": "https://www.youtube.com/watch?v=LJDGpFj6YJw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47794060025-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:50:43.108Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "LLf47-WevPg",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) 総合配信",
+        "starts_at": "2026-11-28T03:42:16Z",
+        "ends_at": "2026-11-28T14:57:39Z",
+        "fetched_at": "2026-12-08T10:05:41.362Z",
+        "url": "https://www.youtube.com/watch?v=LLf47-WevPg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48277502104-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T10:05:39.567Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "lLPbQMkCcGA",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.28 ヴァンパイアセイヴァー野試合 【PORT24八事2号館】",
+        "starts_at": "2026-11-28T11:09:56Z",
+        "ends_at": "2026-11-28T14:13:18Z",
+        "fetched_at": "2026-12-10T05:06:17.204Z",
+        "url": "https://www.youtube.com/watch?v=lLPbQMkCcGA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48718090243-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T05:06:03.543Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "LNd1rmG879s",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月5日(土) ストリートファイターIII 3rd STRIKE 専用配信",
+        "starts_at": "2026-12-05T09:08:47Z",
+        "ends_at": "2026-12-05T14:58:27Z",
+        "fetched_at": "2026-12-12T10:25:16.679Z",
+        "url": "https://www.youtube.com/watch?v=LNd1rmG879s",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49098082987-1.json",
+      "first_seen": "2026-12-05T09:20:47.010Z",
+      "last_seen": "2026-12-13T10:25:13.662Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "Loq-uQLgVY8",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇プレイ配信  in マジカル 2026/12/01",
+        "starts_at": "2026-12-01T11:43:10Z",
+        "ends_at": "2026-12-01T13:39:34Z",
+        "fetched_at": "2026-12-11T08:06:14.973Z",
+        "url": "https://www.youtube.com/watch?v=Loq-uQLgVY8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48947777356-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T07:36:01.035Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "LusSGRVG7PU",
+        "channel_id": "CH-22-000001",
+        "source_channel_id": "UCneXDEPhuSyrifl-n974PgA",
+        "title": "配信round758　スパ2ｘ　TURBO4　野試合　FT6　FT9　テスト配信　17キャラ使い切りキャラランダム東西戦　ポート24浜松店　Twitter　X　＠super2hamamatsu",
+        "starts_at": "2026-11-23T04:06:42Z",
+        "ends_at": "2026-11-23T12:09:48Z",
+        "fetched_at": "2026-12-11T12:55:13.193Z",
+        "url": "https://www.youtube.com/watch?v=LusSGRVG7PU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48975786645-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T12:45:24.732Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "M2VuYFL1tPs",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "トモキの麻雀ファイトガール配信inマジカル 2026/11/28",
+        "starts_at": "2026-11-28T00:48:23Z",
+        "ends_at": "2026-11-28T06:34:01Z",
+        "fetched_at": "2026-12-08T02:06:01.726Z",
+        "url": "https://www.youtube.com/watch?v=M2VuYFL1tPs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48201853135-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T01:06:02.006Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "m3bR3-Vf2gg",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【SFA3】ストリートファイターZERO3金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T13:01:40Z",
+        "ends_at": "2026-11-20T15:02:22Z",
+        "fetched_at": "2026-12-04T11:05:50.099Z",
+        "url": "https://www.youtube.com/watch?v=m3bR3-Vf2gg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47512667698-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T11:05:39.258Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "m6IBWlri5Z0",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-30T00:45:07Z",
+        "ends_at": "2026-11-30T14:32:47Z",
+        "fetched_at": "2026-12-13T23:06:14.593Z",
+        "url": "https://www.youtube.com/watch?v=m6IBWlri5Z0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49415736650-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T23:06:03.437Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "mcDTVwB5PMg",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】GGSTクラス別大会 2026/11/30",
+        "starts_at": "2026-11-30T11:01:38Z",
+        "ends_at": "2026-11-30T14:04:32Z",
+        "fetched_at": "2026-12-05T04:06:01.888Z",
+        "url": "https://www.youtube.com/watch?v=mcDTVwB5PMg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47601499304-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T03:06:10.619Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "McvXBIiZDzs",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときメモ対戦ぱずるだま「参加費無料」大会　2026/12/09",
+        "starts_at": "2026-12-09T11:45:21Z",
+        "ends_at": "2026-12-09T13:18:56Z",
+        "fetched_at": "2026-12-12T10:35:22.321Z",
+        "url": "https://www.youtube.com/watch?v=McvXBIiZDzs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49099012866-1.json",
+      "first_seen": "2026-12-04T05:03:35.418Z",
+      "last_seen": "2026-12-13T10:35:22.189Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "mgpOo2aDaqI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：3rdStrike定額対戦会Vol.286　2026/11/27",
+        "starts_at": "2026-11-27T10:15:37Z",
+        "ends_at": "2026-11-27T15:02:01Z",
+        "fetched_at": "2026-12-09T10:50:48.044Z",
+        "url": "https://www.youtube.com/watch?v=mgpOo2aDaqI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48528250437-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T10:45:16.302Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "MIFl_ozcxj0",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】AC北斗の拳 野試合配信 2026/11/28",
+        "starts_at": "2026-11-28T06:09:12Z",
+        "ends_at": "2026-11-28T09:58:09Z",
+        "fetched_at": "2026-12-09T04:06:22.488Z",
+        "url": "https://www.youtube.com/watch?v=MIFl_ozcxj0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48469359226-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T04:06:16.323Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "MKBvLWO8aOU",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：水曜スパ2Xは東西戦Vol.59　2026/12/02",
+        "starts_at": "2026-12-02T10:33:27Z",
+        "ends_at": "2026-12-02T14:59:21Z",
+        "fetched_at": "2026-12-15T09:45:23.087Z",
+        "url": "https://www.youtube.com/watch?v=MKBvLWO8aOU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49765410439-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T09:35:23.480Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "mn7Qtxn7XkA",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月4日(金) 総合配信",
+        "starts_at": "2026-12-04T10:28:22Z",
+        "ends_at": "2026-12-04T14:59:10Z",
+        "fetched_at": "2026-12-12T04:36:02.830Z",
+        "url": "https://www.youtube.com/watch?v=mn7Qtxn7XkA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49067393668-1.json",
+      "first_seen": "2026-12-04T10:35:40.935Z",
+      "last_seen": "2026-12-13T04:36:00.335Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "MnUCNzxSYCk",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "ストリートファイターⅢ 3rdSTRIKE対戦会",
+        "starts_at": "2026-11-28T05:05:38Z",
+        "ends_at": "2026-11-28T12:49:02Z",
+        "fetched_at": "2026-12-10T11:15:23.779Z",
+        "url": "https://www.youtube.com/watch?v=MnUCNzxSYCk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48769703298-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T11:05:15.830Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "mtIkYSJJPkc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ときメモ対戦ぱずるだま「弱き者 優遇」大会　2026/12/02",
+        "starts_at": "2026-12-02T12:35:36Z",
+        "ends_at": "2026-12-02T14:00:56Z",
+        "fetched_at": "2026-12-05T13:50:40.852Z",
+        "url": "https://www.youtube.com/watch?v=mtIkYSJJPkc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47657315907-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T13:50:39.573Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "muEATkCDe-Y",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "ヴァンパイアハンター水曜日定例対戦会　2026/11/25",
+        "starts_at": "2026-11-25T11:24:17Z",
+        "ends_at": "2026-11-25T15:03:11Z",
+        "fetched_at": "2026-12-13T04:36:00.335Z",
+        "url": "https://www.youtube.com/watch?v=muEATkCDe-Y",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49209849278-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T04:06:10.994Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "MZtMl14y_Y8",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド ビグテト エキシビションマッチ 20261129",
+        "starts_at": "2026-11-29T12:07:59Z",
+        "ends_at": "2026-11-29T15:12:17Z",
+        "fetched_at": "2026-12-04T11:50:50.101Z",
+        "url": "https://www.youtube.com/watch?v=MZtMl14y_Y8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47516511624-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T11:50:45.489Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "nBq95PlihSA",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "status": "archive",
+        "title": "【ヴァンパイアセイヴァー】261130 月曜定額フリープレイ ＠西日暮里バーサス",
+        "starts_at": "2026-11-30T10:05:00Z",
+        "ends_at": "2026-11-30T14:01:37Z",
+        "url": "https://www.youtube.com/watch?v=nBq95PlihSA",
+        "thumbnail_url": "https://i.ytimg.com/vi/nBq95PlihSA/mqdefault.jpg",
+        "fetched_at": "2026-12-17T03:06:02.934Z",
+        "kind": "broadcast"
+      },
+      "source": "17189132022.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-18T02:50:39.073Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "NbsxpXYaE2o",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/11/23",
+        "starts_at": "2026-11-23T09:32:58Z",
+        "ends_at": "2026-11-23T14:46:11Z",
+        "fetched_at": "2026-12-05T05:06:02.835Z",
+        "url": "https://www.youtube.com/watch?v=NbsxpXYaE2o",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47606503405-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T04:06:14.840Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ncHHUIUbF9o",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "「MSX研究会」第32回「ハイドライド3」part.4　2026.12.11",
+        "starts_at": "2026-12-11T10:59:49Z",
+        "ends_at": "2026-12-11T12:12:36Z",
+        "fetched_at": "2026-12-14T11:15:20.923Z",
+        "url": "https://www.youtube.com/watch?v=ncHHUIUbF9o",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49525435507-1.json",
+      "first_seen": "2026-12-11T09:05:14.872Z",
+      "last_seen": "2026-12-15T11:05:13.167Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "NORdnt_QHLA",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "麻雀ファイトガール配信inマジカル 2026/11/29",
+        "starts_at": "2026-11-29T07:42:08Z",
+        "ends_at": "2026-11-29T10:29:09Z",
+        "fetched_at": "2026-12-09T13:05:42.459Z",
+        "url": "https://www.youtube.com/watch?v=NORdnt_QHLA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48552367900-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T13:05:15.987Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "nOX0kAJlk_U",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "Stellar Blade、その8。ジャイゲーム。【ポート24八事2号館】】",
+        "starts_at": "2026-12-02T15:24:43Z",
+        "ends_at": "2026-12-02T19:08:16Z",
+        "fetched_at": "2026-12-12T07:06:09.646Z",
+        "url": "https://www.youtube.com/watch?v=nOX0kAJlk_U",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "NRCUcM0eD_E",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月5日(土) 総合配信",
+        "starts_at": "2026-12-05T05:54:39Z",
+        "ends_at": "2026-12-05T14:57:52Z",
+        "fetched_at": "2026-12-13T03:36:04.524Z",
+        "url": "https://www.youtube.com/watch?v=NRCUcM0eD_E",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-05T06:06:05.726Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "nrtHMASikRA",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261128　ニトロプラスブラスターズ　シングル大会",
+        "starts_at": "2026-11-28T06:10:24Z",
+        "ends_at": "2026-11-28T12:01:59Z",
+        "fetched_at": "2026-12-17T00:06:15.863Z",
+        "url": "https://www.youtube.com/watch?v=nrtHMASikRA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50189148619-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-18T00:06:04.911Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "O5h3E9MLa6c",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261123　エヌアイン完全世界Anastasis　フリープレイ対戦会",
+        "starts_at": "2026-11-23T05:59:54Z",
+        "ends_at": "2026-11-23T13:19:42Z",
+        "fetched_at": "2026-12-13T02:06:01.688Z",
+        "url": "https://www.youtube.com/watch?v=O5h3E9MLa6c",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49189368480-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T01:06:02.226Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ob-WRgEMXZE",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "アクアパッツァ金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T10:47:11Z",
+        "ends_at": "2026-11-20T14:17:40Z",
+        "fetched_at": "2026-12-12T06:06:12.948Z",
+        "url": "https://www.youtube.com/watch?v=ob-WRgEMXZE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49074907027-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T06:06:01.860Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "oDBeFpf3IQo",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.12.05 AC北斗の拳 野試合配信【ポート24八事2号館】】",
+        "starts_at": "2026-12-05T01:59:23Z",
+        "ends_at": "2026-12-05T05:00:36Z",
+        "fetched_at": "2026-12-15T10:35:19.249Z",
+        "url": "https://www.youtube.com/watch?v=oDBeFpf3IQo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49774607025-1.json",
+      "first_seen": "2026-12-05T02:06:06.935Z",
+      "last_seen": "2026-12-16T10:25:15.354Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "Of26nkQulT4",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.27 AC北斗の拳 野試合【ポート24八事2号館】",
+        "starts_at": "2026-11-27T11:13:25Z",
+        "ends_at": "2026-11-27T13:20:56Z",
+        "fetched_at": "2026-12-06T01:06:12.771Z",
+        "url": "https://www.youtube.com/watch?v=Of26nkQulT4",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47726733204-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T01:06:10.472Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Oj79yKCLGZc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】サムライスピリッツ零SPECIAL大会 2026/12/01",
+        "starts_at": "2026-12-01T10:26:21Z",
+        "ends_at": "2026-12-01T13:52:24Z",
+        "fetched_at": "2026-12-05T05:06:02.835Z",
+        "url": "https://www.youtube.com/watch?v=Oj79yKCLGZc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47606503405-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T04:06:14.840Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "OMTnXTkiUOs",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "アクセルシティ2ザ・ファイナルストーム店内対戦　2026/11/24",
+        "starts_at": "2026-11-24T12:38:56Z",
+        "ends_at": "2026-11-24T13:23:00Z",
+        "fetched_at": "2026-12-11T09:55:20.783Z",
+        "url": "https://www.youtube.com/watch?v=OMTnXTkiUOs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48960276171-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T09:55:13.553Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ooFbSaNfTJg",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【NGBC】ネオジオバトルコロシアム配信対戦会2026/11/29",
+        "starts_at": "2026-11-29T06:00:50Z",
+        "ends_at": "2026-11-29T10:25:24Z",
+        "fetched_at": "2026-12-15T13:45:25.971Z",
+        "url": "https://www.youtube.com/watch?v=ooFbSaNfTJg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49811102629-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T13:45:15.025Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "OS2bS5fPWbg",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "「カラドリウス2発売記念佐伯伊織さん公開トークライブ」 ラミアベリア役 の声優「佐伯伊織」さんトークライブ＆ゲームをプレイ！ 2026.12.6",
+        "starts_at": "2026-12-06T11:06:31Z",
+        "ends_at": "2026-12-06T12:28:43Z",
+        "fetched_at": "2026-12-09T13:20:48.461Z",
+        "url": "https://www.youtube.com/watch?v=OS2bS5fPWbg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48554175437-1.json",
+      "first_seen": "2026-12-04T06:50:22.476Z",
+      "last_seen": "2026-12-10T13:15:26.573Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "OskN31dW-qQ",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.27 スーパーストリートファイターIIX 野試合【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-11-27T13:05:25Z",
+        "ends_at": "2026-11-27T14:56:15Z",
+        "fetched_at": "2026-12-06T04:06:14.840Z",
+        "url": "https://www.youtube.com/watch?v=OskN31dW-qQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47746816327-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T04:06:04.190Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "P_UpDoJ_Spw",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【野試合A筐体】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day2 団体戦　2026/11/22",
+        "starts_at": "2026-11-22T12:03:04Z",
+        "ends_at": "2026-11-22T14:58:07Z",
+        "fetched_at": "2026-12-09T09:50:52.831Z",
+        "url": "https://www.youtube.com/watch?v=P_UpDoJ_Spw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48517771711-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:45:22.869Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "P3-0EyGcYf0",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "エヌアイン完全世界Anastasis　フリープレイ対戦会　2026/11/19",
+        "starts_at": "2026-11-19T10:13:16Z",
+        "ends_at": "2026-11-19T13:04:34Z",
+        "fetched_at": "2026-12-11T09:55:20.783Z",
+        "url": "https://www.youtube.com/watch?v=P3-0EyGcYf0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48960276171-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T09:55:13.553Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "p5YC7pXMUpQ",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【SSFⅡX】スーパーストリートファイターⅡX　店内対戦2026/11/26",
+        "starts_at": "2026-11-26T10:46:55Z",
+        "ends_at": "2026-11-26T14:20:06Z",
+        "fetched_at": "2026-12-13T03:36:04.524Z",
+        "url": "https://www.youtube.com/watch?v=p5YC7pXMUpQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "PbCzkWtfE6k",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "Stellar Blade、その10。ジャイゲーム。【ポート24八事2号館】】",
+        "starts_at": "2026-12-04T15:59:44Z",
+        "ends_at": "2026-12-04T19:01:42Z",
+        "fetched_at": "2026-12-13T04:06:02.055Z",
+        "url": "https://www.youtube.com/watch?v=PbCzkWtfE6k",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-04T16:06:14.367Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "PbWwi1CbpSM",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ガンダムEXVS2IB　プレイ配信  in  マジカル  2026/12/09",
+        "starts_at": "2026-12-09T05:06:49Z",
+        "ends_at": "2026-12-09T08:23:59Z",
+        "fetched_at": "2026-12-13T00:06:16.024Z",
+        "url": "https://www.youtube.com/watch?v=PbWwi1CbpSM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49182717853-1.json",
+      "first_seen": "2026-12-09T06:06:03.831Z",
+      "last_seen": "2026-12-14T00:06:13.148Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "PiNs8DCMyNU",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月4日(金) ストリートファイターIII 3rd STRIKE 専用配信",
+        "starts_at": "2026-12-04T10:30:33Z",
+        "ends_at": "2026-12-04T14:59:52Z",
+        "fetched_at": "2026-12-12T04:36:02.830Z",
+        "url": "https://www.youtube.com/watch?v=PiNs8DCMyNU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49067393668-1.json",
+      "first_seen": "2026-12-04T10:35:40.935Z",
+      "last_seen": "2026-12-13T04:36:00.335Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "PuD4TLoYoXQ",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "ノーコンアイドル 第41回「R-TYPE」その２　生徒：村下小粒　2026/12/2",
+        "starts_at": "2026-12-02T05:00:20Z",
+        "ends_at": "2026-12-02T06:16:16Z",
+        "fetched_at": "2026-12-05T07:06:03.268Z",
+        "url": "https://www.youtube.com/watch?v=PuD4TLoYoXQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47621143389-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T07:06:02.930Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "pzF0jdhmeyA",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "【MBAACC】メルティブラッドAACC金曜日定例対戦会　2026/11/20",
+        "starts_at": "2026-11-20T12:04:04Z",
+        "ends_at": "2026-11-20T13:05:12Z",
+        "fetched_at": "2026-12-07T08:06:03.427Z",
+        "url": "https://www.youtube.com/watch?v=pzF0jdhmeyA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48016374135-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T08:06:03.158Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Q_L-VbkpHqk",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月27日(金) 総合配信",
+        "starts_at": "2026-11-27T09:59:06Z",
+        "ends_at": "2026-11-27T14:49:39Z",
+        "fetched_at": "2026-12-05T10:20:40.066Z",
+        "url": "https://www.youtube.com/watch?v=Q_L-VbkpHqk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47637917115-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T10:20:39.989Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Q06mFeMQLFA",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.28【ｨｨｨｨｨｨ ﾔｧｧｧｧ ｧｱｯﾊ!!!】カオネク草むしり検定5級の集い 【カオスコードNEXT】【PORT24八事2号館】",
+        "starts_at": "2026-11-28T10:00:14Z",
+        "ends_at": "2026-11-28T14:59:48Z",
+        "fetched_at": "2026-12-06T06:06:12.781Z",
+        "url": "https://www.youtube.com/watch?v=Q06mFeMQLFA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47753773689-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T05:06:02.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Q5G5uP7Cx30",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ペンゴ！オンライン（※オフライン）大会　2026/12/05",
+        "starts_at": "2026-12-05T12:22:58Z",
+        "ends_at": "2026-12-05T13:32:11Z",
+        "fetched_at": "2026-12-09T09:20:40.650Z",
+        "url": "https://www.youtube.com/watch?v=Q5G5uP7Cx30",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48512593866-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:15:25.224Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "qBYam1MOUzg",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "title": "Street Fighter III 3rdSTRIKE :East vs West 2026/11/26",
+        "starts_at": "2026-11-26T12:32:32Z",
+        "ends_at": "2026-11-26T14:54:48Z",
+        "fetched_at": "2026-12-14T09:55:14.717Z",
+        "url": "https://www.youtube.com/watch?v=qBYam1MOUzg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49511006169-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-15T09:45:23.087Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "qLRcM2UKMhk",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.29 スーパーストリートファイターIIX 対戦会【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-11-29T06:01:25Z",
+        "ends_at": "2026-11-29T09:03:20Z",
+        "fetched_at": "2026-12-10T14:15:26.164Z",
+        "url": "https://www.youtube.com/watch?v=qLRcM2UKMhk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48800318131-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T14:15:18.782Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "qNTDo8X8AVg",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】第352回 餓狼伝説SPECIAL ピクシー会 2026/12/02",
+        "starts_at": "2026-12-02T10:13:28Z",
+        "ends_at": "2026-12-02T13:32:34Z",
+        "fetched_at": "2026-12-12T01:06:13.754Z",
+        "url": "https://www.youtube.com/watch?v=qNTDo8X8AVg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49049232112-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T01:06:12.423Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "QRg5Rk98nF8",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261201朝10時頃までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-30T15:09:08Z",
+        "ends_at": "2026-12-01T01:01:51Z",
+        "fetched_at": "2026-12-11T01:06:12.782Z",
+        "url": "https://www.youtube.com/watch?v=QRg5Rk98nF8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48903153800-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T00:06:21.735Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "qvkWckFDMuU",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】マジカルドロップ３ 無差別級 大会2026/12/05",
+        "starts_at": "2026-12-05T08:33:50Z",
+        "ends_at": "2026-12-05T09:23:55Z",
+        "fetched_at": "2026-12-09T09:05:50.617Z",
+        "url": "https://www.youtube.com/watch?v=qvkWckFDMuU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48510884660-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:05:17.851Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "qxELH0RZS34",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ワンダーランドウォーズ野試合配信 inマジカル 2026/11/30",
+        "starts_at": "2026-11-30T08:49:04Z",
+        "ends_at": "2026-11-30T13:06:32Z",
+        "fetched_at": "2026-12-10T09:05:17.851Z",
+        "url": "https://www.youtube.com/watch?v=qxELH0RZS34",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48750710225-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:05:14.872Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "QXIHs3nc984",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド ヴァンパイアセイヴァ―対戦会 20261210",
+        "starts_at": "2026-12-10T11:08:48Z",
+        "ends_at": "2026-12-10T13:55:16Z",
+        "fetched_at": "2026-12-13T09:05:16.905Z",
+        "url": "https://www.youtube.com/watch?v=QXIHs3nc984",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49250440851-1.json",
+      "first_seen": "2026-12-10T11:15:23.779Z",
+      "last_seen": "2026-12-14T09:05:15.290Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "QY1qHA3NEl0",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：月曜からスパⅡX 2026/11/30",
+        "starts_at": "2026-11-30T10:57:48Z",
+        "ends_at": "2026-11-30T14:43:29Z",
+        "fetched_at": "2026-12-13T09:05:16.905Z",
+        "url": "https://www.youtube.com/watch?v=QY1qHA3NEl0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49250440851-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T09:05:15.290Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "R2t6WFEz9eY",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【SSFⅡX】スーパーストリートファイターⅡXフリープレイ対戦会　2026/11/22",
+        "starts_at": "2026-11-23T11:50:47Z",
+        "ends_at": "2026-11-23T14:31:53Z",
+        "fetched_at": "2026-12-11T10:45:13.840Z",
+        "url": "https://www.youtube.com/watch?v=R2t6WFEz9eY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48963923666-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T10:35:22.321Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "R6467hZ1tp0",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "麻雀ファイトガール 対戦交流会配信inマジカル 2026/11/29",
+        "starts_at": "2026-11-29T05:07:22Z",
+        "ends_at": "2026-11-29T07:39:32Z",
+        "fetched_at": "2026-12-09T11:05:52.037Z",
+        "url": "https://www.youtube.com/watch?v=R6467hZ1tp0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48531714895-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T11:05:15.172Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "R8GTwdR09tA",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "CHESTERのボルテ∇配信 in マジカル part26 2026/12/09",
+        "starts_at": "2026-12-09T13:12:43Z",
+        "ends_at": "2026-12-09T14:52:38Z",
+        "fetched_at": "2026-12-13T00:06:16.024Z",
+        "url": "https://www.youtube.com/watch?v=R8GTwdR09tA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49182717853-1.json",
+      "first_seen": "2026-12-09T13:20:48.461Z",
+      "last_seen": "2026-12-14T00:06:13.148Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "RA_GIMjo634",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【英傑大戦】　初心者 トモキの英傑大戦配信 　part3 2026/11/29",
+        "starts_at": "2026-11-29T01:01:09Z",
+        "ends_at": "2026-11-29T03:23:35Z",
+        "fetched_at": "2026-12-09T10:35:38.321Z",
+        "url": "https://www.youtube.com/watch?v=RA_GIMjo634",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48526509921-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T10:35:16.830Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "RAyGwcEoL7E",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261119　ウルトラストリートファイター4　フリープレイ対戦会",
+        "starts_at": "2026-11-19T10:31:00Z",
+        "ends_at": "2026-11-19T14:34:59Z",
+        "fetched_at": "2026-12-07T06:06:14.760Z",
+        "url": "https://www.youtube.com/watch?v=RAyGwcEoL7E",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47991560623-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T05:06:10.156Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "RbWGMLoAT2k",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 1【バトルシャーク(Battle Shark)】VGMロボット深谷店",
+        "starts_at": "2026-11-28T03:10:07Z",
+        "ends_at": "2026-11-28T15:00:06Z",
+        "fetched_at": "2026-12-10T11:25:24.852Z",
+        "url": "https://www.youtube.com/watch?v=RbWGMLoAT2k",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48772855655-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T11:25:16.689Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Rc25tbNhu_E",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】餓狼伝説スペシャル 野試合配信 2026/11/22",
+        "starts_at": "2026-11-22T02:31:22Z",
+        "ends_at": "2026-11-22T13:39:25Z",
+        "fetched_at": "2026-12-04T12:05:40.675Z",
+        "url": "https://www.youtube.com/watch?v=Rc25tbNhu_E",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47516511624-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T11:50:45.489Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "rDWFTlNhTsM",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【高田馬場】サムライスピリッツ斬紅郎無双剣大会 2026/12/08",
+        "starts_at": "2026-12-08T11:53:51Z",
+        "ends_at": "2026-12-08T13:31:23Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=rDWFTlNhTsM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-06T11:50:40.280Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "rMNIG6-Jcoc",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.22 餓狼MOW対戦会＆大会【ポート24八事2号館】",
+        "starts_at": "2026-11-22T05:00:06Z",
+        "ends_at": "2026-11-22T08:04:30Z",
+        "fetched_at": "2026-12-05T06:06:05.726Z",
+        "url": "https://www.youtube.com/watch?v=rMNIG6-Jcoc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47611379102-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T05:06:13.078Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "rn76LgvbQK8",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月6日(日) テトリス専用配信",
+        "starts_at": "2026-12-06T07:07:32Z",
+        "ends_at": "2026-12-06T12:06:27Z",
+        "fetched_at": "2026-12-13T04:36:00.335Z",
+        "url": "https://www.youtube.com/watch?v=rn76LgvbQK8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49209849278-1.json",
+      "first_seen": "2026-12-06T08:06:04.577Z",
+      "last_seen": "2026-12-14T04:06:10.994Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "rR1czy5fjvs",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261204開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-12-03T14:43:22Z",
+        "ends_at": "2026-12-04T02:41:48Z",
+        "fetched_at": "2026-12-13T09:25:18.638Z",
+        "url": "https://www.youtube.com/watch?v=rR1czy5fjvs",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49253918856-1.json",
+      "first_seen": "2026-12-03T14:44:15.157Z",
+      "last_seen": "2026-12-14T09:25:13.658Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "ru_gEBNWvBw",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "【C筐体】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 2 団体戦　2026/11/22",
+        "starts_at": "2026-11-22T01:56:56Z",
+        "ends_at": "2026-11-22T14:59:43Z",
+        "fetched_at": "2026-12-13T02:06:01.688Z",
+        "url": "https://www.youtube.com/watch?v=ru_gEBNWvBw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49189368480-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-14T01:06:02.226Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "s_ch_WW2gw8",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ボンバーガール配信  in マジカル   2026/12/04",
+        "starts_at": "2026-12-04T12:07:31Z",
+        "ends_at": "2026-12-04T14:39:25Z",
+        "fetched_at": "2026-12-12T02:36:00.388Z",
+        "url": "https://www.youtube.com/watch?v=s_ch_WW2gw8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49054537685-1.json",
+      "first_seen": "2026-12-04T12:20:49.380Z",
+      "last_seen": "2026-12-13T02:06:01.688Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "SeCjr02kwVI",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド ビグテト WBC大会 20261202",
+        "starts_at": "2026-12-02T11:02:41Z",
+        "ends_at": "2026-12-02T13:08:32Z",
+        "fetched_at": "2026-12-05T13:35:37.511Z",
+        "url": "https://www.youtube.com/watch?v=SeCjr02kwVI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47654402962-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T13:20:42.206Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "sfqgkWUERB0",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "title": "【C筐体】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 1 個人戦　2026/11/21",
+        "starts_at": "2026-11-21T01:27:48Z",
+        "ends_at": "2026-11-21T13:38:35Z",
+        "fetched_at": "2026-12-12T10:55:15.378Z",
+        "url": "https://www.youtube.com/watch?v=sfqgkWUERB0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49099923098-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T10:45:12.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "sgzj988PUag",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 2【麻雀ファイトガール(Mahjong Fight Girl)】VGMロボット深谷店",
+        "starts_at": "2026-11-28T03:30:31Z",
+        "ends_at": "2026-11-28T15:00:15Z",
+        "fetched_at": "2026-12-10T11:25:24.852Z",
+        "url": "https://www.youtube.com/watch?v=sgzj988PUag",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48772855655-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T11:25:16.689Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "SJGL1un6DbQ",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【VSAV】ヴァンパイアセイヴァー火曜日定例対戦会　2026/11/24",
+        "starts_at": "2026-11-24T09:13:12Z",
+        "ends_at": "2026-11-24T14:23:05Z",
+        "fetched_at": "2026-12-12T01:06:13.754Z",
+        "url": "https://www.youtube.com/watch?v=SJGL1un6DbQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49049232112-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T01:06:12.423Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "sMcTmKatoNY",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "AC北斗の拳定例シングル大会　2026/11/28",
+        "starts_at": "2026-11-28T04:46:24Z",
+        "ends_at": "2026-11-28T13:36:24Z",
+        "fetched_at": "2026-12-16T10:55:23.900Z",
+        "url": "https://www.youtube.com/watch?v=sMcTmKatoNY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50036370126-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T10:55:19.683Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Sp-HcrbfHnU",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261203開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-12-02T15:02:45Z",
+        "ends_at": "2026-12-03T02:37:02Z",
+        "fetched_at": "2026-12-12T16:06:03.348Z",
+        "url": "https://www.youtube.com/watch?v=Sp-HcrbfHnU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49125504750-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T15:06:03.339Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "SVfB8ObrWoo",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド ビグテト エキシビションマッチ 20261209",
+        "starts_at": "2026-12-06T12:12:50Z",
+        "ends_at": "2026-12-06T14:46:07Z",
+        "fetched_at": "2026-12-10T08:06:06.655Z",
+        "url": "https://www.youtube.com/watch?v=SVfB8ObrWoo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48733523366-1.json",
+      "first_seen": "2026-12-06T10:20:39.989Z",
+      "last_seen": "2026-12-11T07:06:04.923Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "sWA-sGIWlCI",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-21T00:49:25Z",
+        "ends_at": "2026-11-21T15:04:41Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=sWA-sGIWlCI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "TaE3KJezvlg",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月27日(金) ストリートファイターIII 3rd STRIKE 専用配信",
+        "starts_at": "2026-11-27T10:02:33Z",
+        "ends_at": "2026-11-27T15:01:24Z",
+        "fetched_at": "2026-12-05T09:05:53.260Z",
+        "url": "https://www.youtube.com/watch?v=TaE3KJezvlg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47631253831-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T09:05:39.867Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "tbGXYvkIXIo",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "Robot Live 2【麻雀ファイトガール(Mahjong Fight Girl)】VGMロボット深谷店",
+        "starts_at": "2026-11-22T03:30:13Z",
+        "ends_at": "2026-11-22T15:00:15Z",
+        "fetched_at": "2026-12-03T11:04:11.588Z",
+        "url": "https://www.youtube.com/watch?v=tbGXYvkIXIo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47319668964-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T10:50:47.174Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ToeXgFHoQOU",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.19 スーパーストリートファイターIIX 野試合【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-11-19T13:22:04Z",
+        "ends_at": "2026-11-19T14:58:41Z",
+        "fetched_at": "2026-12-04T15:22:46.778Z",
+        "url": "https://www.youtube.com/watch?v=ToeXgFHoQOU",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47534208653-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T15:06:11.318Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "TOv4Gv9pi5s",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【野試合】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day 1 個人戦　2026/11/21",
+        "starts_at": "2026-11-21T13:27:15Z",
+        "ends_at": "2026-11-21T14:36:38Z",
+        "fetched_at": "2026-12-07T08:06:03.427Z",
+        "url": "https://www.youtube.com/watch?v=TOv4Gv9pi5s",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48016374135-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T08:06:03.158Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "TtcDGiK8BbI",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "金曜TINK　＃VAMPIRE SAVIOR＃ヴァンパイアセイヴァー対戦会　2026/12/04",
+        "starts_at": "2026-12-04T10:20:45Z",
+        "ends_at": "2026-12-04T14:29:07Z",
+        "fetched_at": "2026-12-15T10:55:23.487Z",
+        "url": "https://www.youtube.com/watch?v=TtcDGiK8BbI",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49778226155-1.json",
+      "first_seen": "2026-12-04T10:35:40.935Z",
+      "last_seen": "2026-12-16T10:45:21.770Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "tya2149T-vg",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.28 AC北斗の拳 野試合【ポート24八事2号館】",
+        "starts_at": "2026-11-28T01:24:31Z",
+        "ends_at": "2026-11-28T06:38:03Z",
+        "fetched_at": "2026-12-06T04:06:14.840Z",
+        "url": "https://www.youtube.com/watch?v=tya2149T-vg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47746816327-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T04:06:04.190Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "U0nxk5Wl8As",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ティンクルスタースプライツ 2026/12/05",
+        "starts_at": "2026-12-05T11:03:38Z",
+        "ends_at": "2026-12-05T12:12:30Z",
+        "fetched_at": "2026-12-09T09:20:40.650Z",
+        "url": "https://www.youtube.com/watch?v=U0nxk5Wl8As",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48512593866-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:15:25.224Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "U0uKgcdqFxc",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】ソルダム大会  2026/12/05",
+        "starts_at": "2026-12-05T09:37:25Z",
+        "ends_at": "2026-12-05T10:50:00Z",
+        "fetched_at": "2026-12-09T09:05:50.617Z",
+        "url": "https://www.youtube.com/watch?v=U0uKgcdqFxc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48510884660-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:05:17.851Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "uD8gMdKIAnk",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月5日(土)  パカパカパッション 専用配信",
+        "starts_at": "2026-12-05T09:16:43Z",
+        "ends_at": "2026-12-05T14:58:38Z",
+        "fetched_at": "2026-12-12T05:35:59.948Z",
+        "url": "https://www.youtube.com/watch?v=uD8gMdKIAnk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49069894421-1.json",
+      "first_seen": "2026-12-05T09:20:47.010Z",
+      "last_seen": "2026-12-13T05:06:00.430Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "UpGfd2MUnls",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "【対戦配信OKで半額にします】餓狼伝説スペシャル 土曜のピクシー Vol.6 2026/11/28",
+        "starts_at": "2026-11-28T10:00:33Z",
+        "ends_at": "2026-11-28T13:32:33Z",
+        "fetched_at": "2026-12-09T08:06:04.310Z",
+        "url": "https://www.youtube.com/watch?v=UpGfd2MUnls",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48492740315-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T07:06:04.006Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "uqmHXQll5pw",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月2日(水) 総合配信",
+        "starts_at": "2026-12-02T09:13:18Z",
+        "ends_at": "2026-12-02T14:46:10Z",
+        "fetched_at": "2026-12-11T12:55:13.193Z",
+        "url": "https://www.youtube.com/watch?v=uqmHXQll5pw",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48975786645-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T12:45:24.732Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "uVNljrSnN_4",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】GGXXAC対戦会 2026/12/03",
+        "starts_at": "2026-12-03T10:33:57Z",
+        "ends_at": "2026-12-03T10:49:32Z",
+        "fetched_at": "2026-12-06T09:20:41.838Z",
+        "url": "https://www.youtube.com/watch?v=uVNljrSnN_4",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47788952170-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T09:20:37.935Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Uwu8ckvxkkg",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "title": "20261122　アルカナハート20周年大会　はーとふるとらいあすろん2nd day2",
+        "starts_at": "2026-11-22T04:08:18Z",
+        "ends_at": "2026-11-22T10:40:24Z",
+        "fetched_at": "2026-12-07T08:06:03.427Z",
+        "url": "https://www.youtube.com/watch?v=Uwu8ckvxkkg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48016374135-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-08T08:06:03.158Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "UXLrL4IiN2I",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-25T01:00:57Z",
+        "ends_at": "2026-11-25T14:33:51Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=UXLrL4IiN2I",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "UyF5l8SP6qg",
+        "channel_id": "CH-11-000003",
+        "source_channel_id": "UCSoV5EXozrL6lC5f2_nrBzA",
+        "status": "archive",
+        "title": "エヌアイン完全世界Anastasisフリープレイ対戦会　2026/11/26",
+        "starts_at": "2026-11-26T10:09:12Z",
+        "ends_at": "2026-11-26T14:18:51Z",
+        "url": "https://www.youtube.com/watch?v=UyF5l8SP6qg",
+        "thumbnail_url": "https://i.ytimg.com/vi/UyF5l8SP6qg/mqdefault.jpg",
+        "fetched_at": "2026-12-16T14:05:14.682Z",
+        "kind": "broadcast"
+      },
+      "source": "17123042919.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T13:55:14.688Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "uYISoD0Wnpg",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261130開店までの社長見守りLIVE（岡山ファンタジスタ）",
+        "starts_at": "2026-11-29T15:09:29Z",
+        "ends_at": "2026-11-30T02:35:41Z",
+        "fetched_at": "2026-12-10T12:05:26.614Z",
+        "url": "https://www.youtube.com/watch?v=uYISoD0Wnpg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48779029705-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T12:05:22.338Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "UYjPbn0bngk",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026/11/30 KOFXI Casuals OZMA's day  (KOF11 野試合配信 オズマデイ)【ポート24八事2号館】",
+        "starts_at": "2026-11-30T10:32:37Z",
+        "ends_at": "2026-11-30T14:01:55Z",
+        "fetched_at": "2026-12-11T18:06:07.382Z",
+        "url": "https://www.youtube.com/watch?v=UYjPbn0bngk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49001590209-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T17:06:03.122Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "vcR1Xm5Ya1w",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド VF5REVO 月曜5先 20261207",
+        "starts_at": "2026-12-07T12:30:05Z",
+        "ends_at": "2026-12-07T14:54:37Z",
+        "fetched_at": "2026-12-12T06:36:11.677Z",
+        "url": "https://www.youtube.com/watch?v=vcR1Xm5Ya1w",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49077451276-1.json",
+      "first_seen": "2026-12-07T10:20:40.888Z",
+      "last_seen": "2026-12-13T06:36:05.700Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "vpLS8rVHVFQ",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月9日(月) 店外配信 ロイヤルマッチ(15101~)",
+        "starts_at": "2026-12-07T11:28:51Z",
+        "ends_at": "2026-12-07T14:56:52Z",
+        "fetched_at": "2026-12-16T10:05:23.064Z",
+        "url": "https://www.youtube.com/watch?v=vpLS8rVHVFQ",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50027410759-1.json",
+      "first_seen": "2026-12-07T11:35:50.545Z",
+      "last_seen": "2026-12-17T10:05:13.166Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "w0Ds8DuOD5U",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "金曜TINK　＃VAMPIRE SAVIOR＃ヴァンパイアセイヴァー対戦会　2026/11/27",
+        "starts_at": "2026-11-27T10:36:50Z",
+        "ends_at": "2026-11-27T13:07:26Z",
+        "fetched_at": "2026-12-09T09:05:50.617Z",
+        "url": "https://www.youtube.com/watch?v=w0Ds8DuOD5U",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48510884660-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T09:05:17.851Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "wAB-1d_WQf4",
+        "channel_id": "CH-13-000006",
+        "source_channel_id": "UCzThrYKmLKNSBLJDL4datqg",
+        "status": "archive",
+        "title": "20261127 上海4　プレイ配信",
+        "starts_at": "2026-11-27T06:17:28Z",
+        "ends_at": "2026-11-27T07:50:38Z",
+        "url": "https://www.youtube.com/watch?v=wAB-1d_WQf4",
+        "thumbnail_url": "https://i.ytimg.com/vi/wAB-1d_WQf4/mqdefault.jpg",
+        "fetched_at": "2026-12-16T12:45:23.618Z",
+        "kind": "broadcast"
+      },
+      "source": "17117540252.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T12:35:16.119Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "wfLNq5YbRck",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "title": "【2026.11.20】新宿スポーツランド本館　カプエス2　野試合配信【CVS2】",
+        "starts_at": "2026-11-20T06:40:59Z",
+        "ends_at": "2026-11-20T10:37:51Z",
+        "fetched_at": "2026-12-12T09:05:14.564Z",
+        "url": "https://www.youtube.com/watch?v=wfLNq5YbRck",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49087920209-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T08:36:00.449Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Wn2p9R_yLnA",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "アクセルシティ2ザ・ファイナルストーム店内対戦　2026/11/19",
+        "starts_at": "2026-11-19T09:55:16Z",
+        "ends_at": "2026-11-19T15:03:29Z",
+        "fetched_at": "2026-12-03T09:24:17.499Z",
+        "url": "https://www.youtube.com/watch?v=Wn2p9R_yLnA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47306137835-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-04T09:24:10.349Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "wp5ZQ9EC-vk",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "SOUND VOLTEX ∇プレイ配信  in マジカル 2026/12/08",
+        "starts_at": "2026-12-08T02:34:50Z",
+        "ends_at": "2026-12-08T03:49:23Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=wp5ZQ9EC-vk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-08T03:06:04.420Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "wsErdaj8LJY",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月5日(土) ストリートファイターIII 3rd STRIKE 専用第二配信",
+        "starts_at": "2026-12-05T10:29:13Z",
+        "ends_at": "2026-12-05T14:58:49Z",
+        "fetched_at": "2026-12-13T03:36:04.524Z",
+        "url": "https://www.youtube.com/watch?v=wsErdaj8LJY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49202909828-1.json",
+      "first_seen": "2026-12-05T10:35:52.700Z",
+      "last_seen": "2026-12-14T03:06:01.894Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "wvqekLQkEl0",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "池袋ゲーセンミカド/25-26VFGP6/R2/20261205【フルフェンス】",
+        "starts_at": "2026-12-05T12:30:46Z",
+        "ends_at": "2026-12-05T15:33:28Z",
+        "fetched_at": "2026-12-09T11:05:52.037Z",
+        "url": "https://www.youtube.com/watch?v=wvqekLQkEl0",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48531714895-1.json",
+      "first_seen": "2026-12-05T08:06:01.759Z",
+      "last_seen": "2026-12-10T11:05:15.172Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "Xc5aEF7ABHE",
+        "channel_id": "CH-11-000002",
+        "source_channel_id": "UCMqtrNtrbfJTgRojUgn6FYg",
+        "title": "ブレイカーズリベンジ死華護定例対戦会2026/11/28",
+        "starts_at": "2026-11-28T10:49:17Z",
+        "ends_at": "2026-11-28T13:31:31Z",
+        "fetched_at": "2026-12-15T09:15:17.098Z",
+        "url": "https://www.youtube.com/watch?v=Xc5aEF7ABHE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49761732530-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-16T09:15:13.607Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "XcJSRVFEZO4",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月28日(土) ストリートファイターIII 3rd STRIKE 専用配信",
+        "starts_at": "2026-11-28T12:56:17Z",
+        "ends_at": "2026-11-28T15:01:02Z",
+        "fetched_at": "2026-12-09T12:20:43.051Z",
+        "url": "https://www.youtube.com/watch?v=XcJSRVFEZO4",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48543618523-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-10T12:15:15.972Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "XguLglIMSwY",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.20 スーパーストリートファイターIIX 野試合【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-11-20T13:08:49Z",
+        "ends_at": "2026-11-20T14:57:12Z",
+        "fetched_at": "2026-12-04T18:06:02.371Z",
+        "url": "https://www.youtube.com/watch?v=XguLglIMSwY",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47551655523-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T18:06:01.883Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "xhC8XtD5YXg",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】GGST対戦会 2026/12/7",
+        "starts_at": "2026-12-07T11:13:26Z",
+        "ends_at": "2026-12-07T13:40:08Z",
+        "fetched_at": "2026-12-11T08:06:14.973Z",
+        "url": "https://www.youtube.com/watch?v=xhC8XtD5YXg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48947777356-1.json",
+      "first_seen": "2026-12-07T11:20:52.265Z",
+      "last_seen": "2026-12-12T07:36:01.035Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "XKMNlKFJJjM",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：戦国BASARAX　2026/11/30",
+        "starts_at": "2026-11-30T10:48:35Z",
+        "ends_at": "2026-11-30T12:13:57Z",
+        "fetched_at": "2026-12-12T15:06:04.585Z",
+        "url": "https://www.youtube.com/watch?v=XKMNlKFJJjM",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49125504750-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T15:06:03.339Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Xn24Fo_Qymk",
+        "channel_id": "CH-13-000005",
+        "source_channel_id": "UCBGrkWmrY5DgHv7baPVZahQ",
+        "title": "秋葉原Hey 3F 対戦台より  「スーパーストリートファイターII X -Grand Master Challenge-」の配信になります。",
+        "starts_at": "2026-11-22T00:51:52Z",
+        "ends_at": "2026-11-22T14:53:16Z",
+        "fetched_at": "2026-12-08T23:06:04.783Z",
+        "url": "https://www.youtube.com/watch?v=Xn24Fo_Qymk",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48416462038-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T22:06:02.159Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Xo_YQ_-vu4M",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "【A筐体メイン】Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day2 団体戦　2026/11/22",
+        "starts_at": "2026-11-22T01:01:41Z",
+        "ends_at": "2026-11-22T11:01:50Z",
+        "fetched_at": "2026-12-08T09:05:46.913Z",
+        "url": "https://www.youtube.com/watch?v=Xo_YQ_-vu4M",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48257683657-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-09T08:06:04.310Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "xRbTxIaahvc",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026/11/30 KOFXI Casuals OZMA's day  (KOF11 野試合配信 オズマデイ)【ポート24八事2号館】",
+        "starts_at": "2026-11-30T05:44:35Z",
+        "ends_at": "2026-11-30T09:32:36Z",
+        "fetched_at": "2026-12-11T13:25:20.666Z",
+        "url": "https://www.youtube.com/watch?v=xRbTxIaahvc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48978589614-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-12T13:15:14.088Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Y9RNBjUfoK8",
+        "channel_id": "CH-33-000001",
+        "source_channel_id": "UCZUq_ss8uanwZBjuB7UHrRQ",
+        "title": "20261123ゲーセンを救うボンバーガールレインボー配信（岡山ファンタジスタ）",
+        "starts_at": "2026-11-23T08:19:18Z",
+        "ends_at": "2026-11-23T10:11:31Z",
+        "fetched_at": "2026-12-04T12:50:42.213Z",
+        "url": "https://www.youtube.com/watch?v=Y9RNBjUfoK8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47520471968-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-05T12:35:49.251Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "yQp4Y2ZlH7I",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 12月3日(木) 総合配信",
+        "starts_at": "2026-12-03T10:00:06Z",
+        "ends_at": "2026-12-03T11:39:22Z",
+        "fetched_at": "2026-12-12T03:36:14.426Z",
+        "url": "https://www.youtube.com/watch?v=yQp4Y2ZlH7I",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49062324302-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T03:36:04.524Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "yUHYndz5QPo",
+        "channel_id": "CH-34-000001",
+        "source_channel_id": "UCPrifqgoJmq7UgmRkZUKTJQ",
+        "title": "【馬場】真サムライスピリッツ大会 2026/12/04",
+        "starts_at": "2026-12-04T10:04:11Z",
+        "ends_at": "2026-12-04T14:16:33Z",
+        "fetched_at": "2026-12-06T11:50:40.280Z",
+        "url": "https://www.youtube.com/watch?v=yUHYndz5QPo",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47811619403-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T11:35:50.545Z",
+      "states": [
+        "archive",
+        "live",
+        "upcoming"
+      ]
+    },
+    {
+      "row": {
+        "id": "Z-oqzQeU9qA",
+        "channel_id": "CH-13-000019",
+        "source_channel_id": "UCbkry822wDjrcAYlBqBr97A",
+        "title": "土浦ビデオゲームE201 | Tsuchiura VideoGame E201 11月27日(土) ストリートファイターIII 3rd STRIKE 専用第二配信",
+        "starts_at": "2026-11-27T12:16:49Z",
+        "ends_at": "2026-11-27T15:01:11Z",
+        "fetched_at": "2026-12-06T05:06:13.078Z",
+        "url": "https://www.youtube.com/watch?v=Z-oqzQeU9qA",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47753773689-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T05:06:02.081Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "z2v6orclc4E",
+        "channel_id": "CH-13-000001",
+        "source_channel_id": "UCeaMczZyb4sYITzWnevlt9w",
+        "status": "archive",
+        "title": "Super Street Fighter 2X 261128 ランバト東西戦 @西日暮里バーサス",
+        "starts_at": "2026-11-28T11:18:53Z",
+        "ends_at": "2026-11-28T13:01:54Z",
+        "url": "https://www.youtube.com/watch?v=z2v6orclc4E",
+        "thumbnail_url": "https://i.ytimg.com/vi/z2v6orclc4E/mqdefault.jpg",
+        "fetched_at": "2026-12-16T07:06:02.866Z",
+        "kind": "broadcast"
+      },
+      "source": "17086197977.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T06:06:02.215Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "z4p8M0JJm30",
+        "channel_id": "CH-28-000002",
+        "source_channel_id": "UCOiDRc0hxNqPVsACLaiU_oA",
+        "title": "ワンダーランドウォーズ野試合配信 inマジカル 2026/12/05",
+        "starts_at": "2026-12-05T05:40:49Z",
+        "ends_at": "2026-12-05T09:14:25Z",
+        "fetched_at": "2026-12-12T07:06:09.646Z",
+        "url": "https://www.youtube.com/watch?v=z4p8M0JJm30",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-05T06:06:05.726Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "Z8Ctu9VrHK8",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK! 月曜ぷよぷよ通 ヨコハマぷよ通会　2026/11/23",
+        "starts_at": "2026-11-23T10:15:19Z",
+        "ends_at": "2026-11-23T14:37:58Z",
+        "fetched_at": "2026-12-05T09:35:50.041Z",
+        "url": "https://www.youtube.com/watch?v=Z8Ctu9VrHK8",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47633928691-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T09:35:39.028Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "Zbn30feXrUE",
+        "channel_id": "CH-11-000001",
+        "source_channel_id": "UCGSCPrKg-pp2SqgJaEQI1jA",
+        "title": "Capcom vs SNK2 世界規模大会 \"Rollin'Pic Tokyo 2026\" Day3 SPECIAL FT10　2026/11/22",
+        "starts_at": "2026-11-23T02:00:48Z",
+        "ends_at": "2026-11-23T08:34:18Z",
+        "fetched_at": "2026-12-10T09:15:25.224Z",
+        "url": "https://www.youtube.com/watch?v=Zbn30feXrUE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-48752298878-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-11T09:15:23.514Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ZcWNu34E2tg",
+        "channel_id": "CH-11-000006",
+        "source_channel_id": "UC6NS53Np9PXqzQVZ5GcZ3_g",
+        "title": "テスト配信【ボンバーガール レインボー】VGMロボット深谷店",
+        "starts_at": "2026-11-29T04:26:50Z",
+        "ends_at": "2026-11-29T15:00:04Z",
+        "fetched_at": "2026-12-16T10:55:23.900Z",
+        "url": "https://www.youtube.com/watch?v=ZcWNu34E2tg",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50036370126-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T10:55:19.683Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ZDSg69Q0zR8",
+        "channel_id": "CH-13-000016",
+        "source_channel_id": "UCoc6lPALKBi9yxyGLhgLPgA",
+        "status": "archive",
+        "title": "【2026.11.21】新宿スポーツランド本館　カプエス2　野試合配信【CVS2】",
+        "starts_at": "2026-11-20T12:29:03Z",
+        "ends_at": "2026-11-20T16:34:26Z",
+        "url": "https://www.youtube.com/watch?v=ZDSg69Q0zR8",
+        "thumbnail_url": "https://i.ytimg.com/vi/ZDSg69Q0zR8/mqdefault.jpg",
+        "fetched_at": "2026-12-16T07:06:02.866Z",
+        "kind": "broadcast"
+      },
+      "source": "17086197977.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T06:06:02.215Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ZeVu8z0ATYc",
+        "channel_id": "CH-14-000001",
+        "source_channel_id": "UCD2uUINjGUo_E2Ym25tBE6A",
+        "title": "TINK-ARCADE：戦国BASARAX　2026/11/23",
+        "starts_at": "2026-11-23T10:19:43Z",
+        "ends_at": "2026-11-23T12:15:57Z",
+        "fetched_at": "2026-12-05T09:50:47.502Z",
+        "url": "https://www.youtube.com/watch?v=ZeVu8z0ATYc",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47635242329-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-06T09:50:41.462Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "zhtg5xCd2VE",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.11.23 スーパーストリートファイターIIX 野試合【スパⅡX】【PORT24八事2号館】",
+        "starts_at": "2026-11-23T13:17:13Z",
+        "ends_at": "2026-11-23T14:59:23Z",
+        "fetched_at": "2026-12-06T00:06:13.027Z",
+        "url": "https://www.youtube.com/watch?v=zhtg5xCd2VE",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-47720117745-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-07T00:06:08.634Z",
+      "states": [
+        "archive"
+      ]
+    },
+    {
+      "row": {
+        "id": "ZlLeLeR4F90",
+        "channel_id": "CH-23-000001",
+        "source_channel_id": "UCrfVQaZP6fQN5zP921GhO7A",
+        "title": "2026.12.03 AC北斗の拳 野試合【ポート24八事2号館】",
+        "starts_at": "2026-12-03T11:29:02Z",
+        "ends_at": "2026-12-03T14:36:21Z",
+        "fetched_at": "2026-12-12T07:36:01.035Z",
+        "url": "https://www.youtube.com/watch?v=ZlLeLeR4F90",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-49080023228-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-13T07:06:04.030Z",
+      "states": [
+        "archive",
+        "live"
+      ]
+    },
+    {
+      "row": {
+        "id": "ZwL3MYX3f3s",
+        "channel_id": "CH-13-000004",
+        "source_channel_id": "UC-6ek7nike4bf46Ah2fT2qg",
+        "title": "2026/11/18　富士見台ワイワイ カプエス2 対戦会配信",
+        "starts_at": "2026-11-18T11:27:26Z",
+        "ends_at": "2026-11-18T14:27:16Z",
+        "fetched_at": "2026-12-16T14:45:28.105Z",
+        "url": "https://www.youtube.com/watch?v=ZwL3MYX3f3s",
+        "status": "archive"
+      },
+      "source": "stream-v6-main-50079434517-1.json",
+      "first_seen": "2026-12-03T12:54:04.422Z",
+      "last_seen": "2026-12-17T14:45:23.527Z",
+      "states": [
+        "archive"
+      ]
+    }
+  ]
+}
