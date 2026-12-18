@@ -36,8 +36,12 @@ function audit(snapshot,registry,{now=Date.now(),requireOwnership=false}={}){
  for(const check of snapshot.checks||[]){if(!byId.has(check.channel_id))continue;const key=check.channel_id+':'+check.kind;if(checked.has(key))errors.push({code:'DUPLICATE_CHECK',channel_id:check.channel_id});checked.add(key);byChannel[check.channel_id].checks[check.kind]=check.status;}
  for(const c of channels)for(const kind of ['live','upcoming','archive'])if(!checked.has(c.record_id+':'+kind))errors.push({code:'MISSING_CHECK',channel_id:c.record_id,kind});
  if(ownershipConfirmed<(snapshot.streams||[]).length)warnings.push('Historical snapshot omits response channel IDs; ownership is supported by the ingestion guard, not independently rechecked.');
- const visible=M.streams(snapshot,channels,now);
- return {schema_version:1,generated_at:snapshot.generated_at,audited_at:new Date(now).toISOString(),input_channels:channels.length,checks:checked.size,records:(snapshot.streams||[]).length,counts,distinct_channels_with_broadcast:owners.size,channels_by_state:Object.fromEntries(['live','upcoming','archive'].map(k=>[k,Object.values(byChannel).filter(c=>c[k]>0).length])),ownership_confirmed_records:ownershipConfirmed,visible_now:{total:visible.length,...Object.fromEntries(['live','upcoming','archive'].map(k=>[k,visible.filter(s=>s.status===k).length]))},duplicate_video_ids:(snapshot.streams||[]).length-seen.size,by_channel:byChannel,telemetry:snapshot.telemetry?.YouTube||{},errors,warnings,passed:errors.length===0};
+ const {rows:visible,issues}=M.publicStreams(snapshot,channels,now);
+ const summary=M.archiveSummary(visible.filter(row=>row.status==='archive'),M.archiveCatalog(channels));
+ const archive_groups={total:summary.items.length,sum:summary.sum,counts:Object.fromEntries(summary.counts),
+   unclassified:summary.counts.get('unclassified')||0,issues:[...issues,...summary.issues]};
+ if(!summary.consistent)errors.push({code:'ARCHIVE_GROUP_MISMATCH',issues:summary.issues});
+ return {schema_version:1,archive_groups,generated_at:snapshot.generated_at,audited_at:new Date(now).toISOString(),input_channels:channels.length,checks:checked.size,records:(snapshot.streams||[]).length,counts,distinct_channels_with_broadcast:owners.size,channels_by_state:Object.fromEntries(['live','upcoming','archive'].map(k=>[k,Object.values(byChannel).filter(c=>c[k]>0).length])),ownership_confirmed_records:ownershipConfirmed,visible_now:{total:visible.length,...Object.fromEntries(['live','upcoming','archive'].map(k=>[k,visible.filter(s=>s.status===k).length]))},duplicate_video_ids:(snapshot.streams||[]).length-seen.size,by_channel:byChannel,telemetry:snapshot.telemetry?.YouTube||{},errors,warnings,passed:errors.length===0};
 }
 if(require.main===module){
  const input=process.argv[2]||'data/streams.json',output=process.argv[3]||'artifacts/youtube-audit.json';

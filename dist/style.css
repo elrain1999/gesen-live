@@ -31,7 +31,8 @@ button[aria-pressed=true]::before { content:'✓ '; }
 #archive-groups button span:first-child { flex:1; min-width:0; overflow-wrap:anywhere }
 #archive-groups button span:last-child { flex:none; white-space:nowrap; font-variant-numeric:tabular-nums }
 @media (max-width:540px) {
-  #archive-groups { grid-template-columns:minmax(0,1fr) }
+  #archive-groups button { min-width:0; gap:4px; padding:6px; font-size:.8rem }
+  #archive-groups button[aria-pressed=true]::before { content:none }
 }
 #archive-cards { margin-top:10px }
 .archive-search { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-bottom:10px; color:var(--muted); font-size:.82rem }

@@ -203,13 +203,12 @@ const {root,production}=require('./tests/helpers.cjs');
       assert.equal(await page.locator('#live input, #upcoming input, .filters input').count(),0);
       await page.click('[data-game=kof]');
       await page.click('#groups-toggle');
-      const groupCounts=()=>page.locator('#archive-groups button').evaluateAll(buttons=>
+      const groupCounts=()=>page.locator('#archive-groups button:not([hidden])').evaluateAll(buttons=>
         buttons.map(b=>[b.dataset.group,b.lastElementChild.textContent]));
       const kofCounts=await groupCounts();
       assert.deepEqual(kofCounts.slice(0,2),[['','1件'],['sporan','1件']]);
-      await page.click('[data-group=athena] span:last-child');
-      assert.deepEqual(await groupCounts(),kofCounts);
-      assert.equal(await page.locator('#archive-count').textContent(),'0件');
+      assert.equal(kofCounts.length,2);
+      assert.ok(await page.locator('[data-group=athena]').isHidden());
       await page.click('[data-group=sporan]');
       assert.equal(await page.locator('#archive-count').textContent(),'1件');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -228,20 +227,24 @@ const {root,production}=require('./tests/helpers.cjs');
       await page.click('[data-state=archive]');
       assert.equal(await archiveSearch.inputValue(),'  ｋｏｆ９８　店舗  ');
       await archiveSearch.fill('');
+      assert.equal(await page.locator('[data-group=""]').getAttribute('aria-pressed'),'true');
+      await page.click('[data-group=sporan]');
       assert.equal(await page.locator('#archive-count').textContent(),'2件');
       const totals=await groupCounts();
       assert.deepEqual(totals.slice(0,3),[['','7件'],['CH-01-000001','5件'],['sporan','2件']]);
-      assert.ok(totals.slice(3).every(([,count])=>count==='0件'));
+      assert.equal(totals.length,3);
       const labels=await page.locator('#archive-groups button span:first-child').allTextContents();
       assert.deepEqual(labels.slice(3),labels.slice(3).sort(new Intl.Collator('ja').compare));
       assert.ok(labels.includes('いな@餓狼青森') && labels.includes('riz0ne（superloreboys）'));
       assert.doesNotMatch(labels.join(' '),/資料表記|主催者告知の表記/);
       await page.setViewportSize({width:320,height:844});
-      assert.ok(await page.locator('#archive-groups button').evaluateAll(buttons=>buttons.every(b=>
+      assert.equal(await page.locator('#archive-groups').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+      assert.ok(await page.locator('#archive-groups button:not([hidden])').evaluateAll(buttons=>buttons.every(b=>
         b.scrollWidth<=b.clientWidth && b.firstElementChild.getBoundingClientRect().right<=b.lastElementChild.getBoundingClientRect().left)));
       await page.setViewportSize({width:390,height:844});
       await archiveSearch.fill('水曜日配信');
-      assert.ok((await groupCounts()).every(([,count])=>count==='0件'));
+      assert.deepEqual(await groupCounts(),[['','0件']]);
+      assert.equal(await page.locator('[data-group=""]').getAttribute('aria-pressed'),'true');
       await archiveSearch.fill('');
       assert.ok(await page.locator('#archive-cards').getByText('よこ卯',{exact:false}).isVisible());
       await page.click('[data-group=""]');
