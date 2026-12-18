@@ -36,7 +36,7 @@ YouTube収集後の独立ステップだけが Repository Secrets の `TWITCH_CL
 
 台帳で数値IDを確認した8件を [Get Streams](https://dev.twitch.tv/docs/api/reference/streams#get-streams) の user_id で一括指定する。収集枠あたり通常1回、トークン発行時だけOAuthが1回増える。再利用・スキップ枠では呼び出さない。配信0件は正常。429または残枠0で Ratelimit-Reset・Retry-After を尊重し、同一枠内では再試行しない。認証失敗時にも待機する。障害時はTwitchの状態を未確認とし、YouTubeの取得結果・検索予約・再利用判定を維持する。
 
-コーハツ1・2・3・5・6はやまぞーと同一グループ。大山ニュートンはゲーム ニュートンGAME-NEWTON、ファンタジスタ岡山はジスタチャンネルと統合。sab1nuk1は単独。Multi Live、予定、アーカイブ復元はYouTube専用。
+コーハツ1・2・3・5・6はやまぞーと同一グループ。大山ニュートンはゲーム ニュートンGAME-NEWTON、ファンタジスタ岡山はジスタチャンネルと統合。sab1nuk1はゲームセンター富士見台ワイワイと同じ「富士見台ワイワイ」に分類。Multi Live、予定、アーカイブ復元はYouTube専用。
 
 ### 今回は取得しない項目
 

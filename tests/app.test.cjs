@@ -126,7 +126,7 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.deepEqual(names('kohatsu'),['やまぞー','コーハツ 第1配信','コーハツ 第2配信','コーハツ 第3配信','コーハツ 第5配信','コーハツ 第6配信']);
   assert.deepEqual(names('newton'),['ゲーム ニュートンGAME-NEWTON','大山ニュートン']);
   assert.deepEqual(names('fantasista'),['ジスタチャンネル','ファンタジスタ岡山']);
-  assert.equal(M.archiveCatalog(active).groups.get('CH-13-000013'),'CH-13-000013');
+  assert.deepEqual(names('waiwai'),['ゲームセンター富士見台ワイワイ','sab1nuk1']);
   assert.deepEqual(names('ace'),['玄']);
   assert.deepEqual(names('ikebukuro-gigo'),['立花〈RICCA〉']);
   assert.ok(!members.includes('CH-27-000020') && !members.includes('OVR-0014'));
