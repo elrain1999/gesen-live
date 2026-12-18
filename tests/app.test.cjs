@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,68);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,57);
+  assert.equal(registered.length,69);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,58);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,11);
-  assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,9);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,68);
+  assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,10);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,69);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -108,4 +108,21 @@ test('published period wording matches the existing archive/expiry logic; future
 test('approved channels retain all game titles without a blanket exclusion filter',()=>{
   const rows=['麻雀','シューティング','パズル','ガンダムEXVS','英傑大戦'].map((title,i)=>stream(channel,{id:'allowed-'+i,title}));
   assert.equal(M.streams({streams:rows},registered,Date.parse(now)).length,rows.length);
+});
+test('archive groups cover distinct active channels and preserve the new handle',()=>{
+  const active=M.activeChannels(registered);
+  const members=M.archiveGroups.flatMap(([, ,ids])=>ids);
+  assert.equal(new Set(members).size,members.length);
+  assert.ok(members.every(id=>active.some(c=>c.record_id===id)));
+  const names=key=>M.archiveGroups.find(([id])=>id===key)[2].map(id=>active.find(c=>c.record_id===id).display_name);
+  assert.deepEqual(names('sporan'),['Honkan Ssl','よこ卯']);
+  assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN']);
+  assert.deepEqual(names('big-one').map(name=>name.slice(-1)),['1','2','3','4','5']);
+  for (const tag of ['SFIII3rd','SFⅢ3rd']) {
+    assert.deepEqual(M.classify('【'+tag+'】新宿スポラン 水曜日配信【20261216】'),['third']);
+  }
+  const matches=source.channels.filter(c=>c.youtube_handle==='@よこう-m8g');
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].channel_url,'https://www.youtube.com/@よこう-m8g');
+  assert.ok(M.classify('新宿スポラン ストリートファイターIII 3rd STRIKE').includes('third'));
 });

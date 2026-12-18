@@ -13,7 +13,7 @@
   const games = [
     ['garousp','餓狼伝説SPECIAL', /餓狼伝説\s*(?:special|スペシャル|sp\b)|ガロスペ|fatal\s+fury\s+special/i, 'fatalfury'],
     ['shinsam','真サムライスピリッツ', /真サム|真[・\s]*侍魂|\bsamurai\s+shodown\s*(?:ii|2)\b/i, 'samuraispirits'],
-    ['third','ストリートファイターIII 3rd STRIKE', /3rd\s*strike|スト(?:リートファイター)?(?:III|3)(?:\s*3rd|サード)|ストIII|サード|\b3rd\b/i],
+    ['third','ストリートファイターIII 3rd STRIKE', /\bsfiii\s*3rd\b|3rd\s*strike|スト(?:リートファイター)?(?:III|3)(?:\s*3rd|サード)|ストIII|サード|\b3rd\b/i],
     ['cvs2','CAPCOM VS. SNK 2', /capcom\s*vs\.?\s*snk\s*2|カプエス\s*2|\bcvs\s*2\b/i],
     ['savior','ヴァンパイアシリーズ', vampireTitles],
     ['sf2','ストリートファイターIIシリーズ', /ストリートファイター(?:ii(?!i)|2(?!\d))|(?<![ァ-ヺー])(?:スパ|スト)(?:2(?!\d)|ii(?!i))|street fighter\s*ii(?!i)|super turbo|\bssf2x\b/i],
@@ -74,6 +74,15 @@
         return game==='other' ? tags.length===0 : tags.includes(game);
       }));
   }
+  // Group by stable registry IDs. Unlisted channels retain their own identity.
+  const archiveGroups = [
+    ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
+    ['big-one','BIG-ONE 2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
+    ['will','ゲームセンターWILL',['CH-13-000006','CH-13-000007','CH-13-000008']],
+    ['sporan','新宿スポラン',['CH-13-000016','CH-13-000020']],
+    ['tecnopolis','テクノポリス',['CH-15-000001','CH-15-000002']],
+    ['athena','アテナ',['CH-27-000001','CH-27-000003','CH-27-000006','CH-27-000007','CH-27-000009']]
+  ];
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube');
-  return {games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
+  return {archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
 });

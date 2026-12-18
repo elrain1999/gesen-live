@@ -759,6 +759,17 @@
       "youtube_handle": null,
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "CH-13-000020",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "よこ卯",
+      "channel_url": "https://www.youtube.com/@よこう-m8g",
+      "youtube_channel_id": null,
+      "youtube_handle": "@よこう-m8g",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }

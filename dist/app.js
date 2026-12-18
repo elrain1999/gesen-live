@@ -34,6 +34,35 @@
 
   const gamePanel = byId('games');
   const archiveSearch = byId('archive-search');
+  const groupPanel = byId('archive-groups');
+  const groupToggle = byId('groups-toggle');
+  const groupByChannel = new Map();
+  const choices = new Map([['','すべてのチャンネル']]);
+  for (const [id,label,members] of M.archiveGroups) {
+    for (const member of members) groupByChannel.set(member,{id,label});
+  }
+  for (const channel of registered) {
+    const group = groupByChannel.get(channel.record_id);
+    choices.set(group?.id ?? channel.record_id,group?.label ?? channel.display_name);
+  }
+  const selectedGroups = new Set();
+  for (const [id,label] of choices) {
+    const button = document.createElement('button');
+    button.dataset.group = id;
+    button.textContent = label;
+    groupPanel.append(button);
+  }
+  groupToggle.onclick = () => {
+    groupPanel.hidden = !groupPanel.hidden;
+    groupToggle.setAttribute('aria-expanded',String(!groupPanel.hidden));
+  };
+  groupPanel.addEventListener('click',event=>{
+    const id = event.target.dataset.group;
+    if (id === undefined) return;
+    if (id) toggle(selectedGroups,id);
+    else selectedGroups.clear();
+    render();
+  });
   const searchText = text => text.normalize('NFKC').toLowerCase();
   for (const [id,label] of [['','すべて'],...M.games]) {
     const button = document.createElement('button');
@@ -89,6 +118,9 @@
     for (const b of byId('states').children) b.setAttribute('aria-pressed',String(states.has(b.dataset.state)));
     for (const b of gamePanel.children) b.setAttribute('aria-pressed',String(b.dataset.game ? games.has(b.dataset.game) : !games.size));
     byId('games-toggle').textContent=games.size?'ゲーム選択（'+games.size+'）':'ゲーム選択';
+    for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
+    const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
+    groupToggle.textContent = '配信店舗・グループ（'+selection+'）';
     byId('archive').hidden = !states.has('archive');
     const keywords = searchText(archiveSearch.value).trim().split(/\s+/).filter(Boolean);
     const now = Date.now();
@@ -125,7 +157,9 @@
     function itemsFor(state) {
       return rows.filter(row=>{
         if (row.status !== state) return false;
-        if (state !== 'archive' || !keywords.length) return true;
+        if (state !== 'archive') return true;
+        if (selectedGroups.size && !selectedGroups.has(groupByChannel.get(row.channel_id)?.id ?? row.channel_id)) return false;
+        if (!keywords.length) return true;
         const title = searchText(row.title);
         return keywords.every(keyword=>title.includes(keyword));
       }).sort((a,b)=>{
@@ -142,7 +176,7 @@
       return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small></h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
     }).join('');
     const archives = itemsFor('archive');
-    const noArchiveMatches = states.has('archive') && snapshot.schema_version && keywords.length && !archives.length;
+    const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';
     updateResults(byId('current-results'), currentHtml);
     updateResults(byId('archive-cards'), noArchiveMatches
