@@ -115,8 +115,14 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.equal(new Set(members).size,members.length);
   assert.ok(members.every(id=>active.some(c=>c.record_id===id)));
   const names=key=>M.archiveGroups.find(([id])=>id===key)[2].map(id=>active.find(c=>c.record_id===id).display_name);
-  assert.deepEqual(names('sporan'),['Honkan Ssl','よこ卯']);
-  assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN']);
+  assert.deepEqual(names('sporan'),['Honkan Ssl','よこ卯',"Arcade King's Battle"]);
+  assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN','Matsu_YS','当て身投げに惚れた男','PJぴーじぇー']);
+  assert.deepEqual(names('port24'),['Port24 Yagoto','スパ2xポート24浜松']);
+  assert.deepEqual(names('robot'),['Video Games Robot ビデオゲームミュージアム ロボット 深谷店','good-san']);
+  assert.deepEqual(names('kohatsu'),['やまぞー']);
+  assert.deepEqual(names('ace'),['玄']);
+  assert.deepEqual(names('ikebukuro-gigo'),['立花〈RICCA〉']);
+  assert.ok(!members.includes('CH-27-000020') && !members.includes('OVR-0014'));
   assert.deepEqual(names('big-one').map(name=>name.slice(-1)),['1','2','3','4','5']);
   for (const tag of ['SFIII3rd','SFⅢ3rd']) {
     assert.deepEqual(M.classify('【'+tag+'】新宿スポラン 水曜日配信【20261216】'),['third']);

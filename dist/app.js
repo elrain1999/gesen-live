@@ -43,21 +43,46 @@
   }
   for (const channel of registered) {
     const group = groupByChannel.get(channel.record_id);
-    choices.set(group?.id ?? channel.record_id,group?.label ?? channel.display_name);
+    choices.set(group?.id ?? channel.record_id,group?.label ?? channel.display_name.replace(/（(?:資料表記|主催者告知の表記)）$/,''));
   }
+  const archiveGroupId = row => groupByChannel.get(row.channel_id)?.id ?? row.channel_id;
+  const byName = new Intl.Collator('ja');
+  const groupButtons = new Map();
   const selectedGroups = new Set();
   for (const [id,label] of choices) {
     const button = document.createElement('button');
     button.dataset.group = id;
-    button.textContent = label;
+    const name = document.createElement('span');
+    name.textContent = label;
+    const count = document.createElement('span');
+    button.append(name,count);
+    groupButtons.set(id,{button,count});
     groupPanel.append(button);
+  }
+  function updateGroupCounts(archives) {
+    const counts = new Map([['',archives.length]]);
+    for (const row of archives) {
+      const id = archiveGroupId(row);
+      counts.set(id,(counts.get(id) || 0)+1);
+    }
+    const total = id => counts.get(id) || 0;
+    const ids = [...choices.keys()].filter(Boolean).sort((a,b)=>
+      total(b)-total(a) || byName.compare(choices.get(a),choices.get(b)));
+    ids.unshift('');
+    ids.forEach((id,index)=>{
+      const {button,count} = groupButtons.get(id);
+      const text = total(id)+'件';
+      if (count.textContent !== text) count.textContent = text;
+      const current = groupPanel.children[index];
+      if (current !== button) groupPanel.insertBefore(button,current);
+    });
   }
   groupToggle.onclick = () => {
     groupPanel.hidden = !groupPanel.hidden;
     groupToggle.setAttribute('aria-expanded',String(!groupPanel.hidden));
   };
   groupPanel.addEventListener('click',event=>{
-    const id = event.target.dataset.group;
+    const id = event.target.closest('button[data-group]')?.dataset.group;
     if (id === undefined) return;
     if (id) toggle(selectedGroups,id);
     else selectedGroups.clear();
@@ -158,7 +183,6 @@
       return rows.filter(row=>{
         if (row.status !== state) return false;
         if (state !== 'archive') return true;
-        if (selectedGroups.size && !selectedGroups.has(groupByChannel.get(row.channel_id)?.id ?? row.channel_id)) return false;
         if (!keywords.length) return true;
         const title = searchText(row.title);
         return keywords.every(keyword=>title.includes(keyword));
@@ -175,7 +199,11 @@
       const items = itemsFor(state);
       return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small></h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
     }).join('');
-    const archives = itemsFor('archive');
+    const matchingArchives = itemsFor('archive');
+    updateGroupCounts(matchingArchives);
+    const archives = selectedGroups.size
+      ? matchingArchives.filter(row=>selectedGroups.has(archiveGroupId(row)))
+      : matchingArchives;
     const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';
     updateResults(byId('current-results'), currentHtml);
