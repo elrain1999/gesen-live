@@ -36,16 +36,8 @@
   const archiveSearch = byId('archive-search');
   const groupPanel = byId('archive-groups');
   const groupToggle = byId('groups-toggle');
-  const groupByChannel = new Map();
-  const choices = new Map([['','すべてのチャンネル']]);
-  for (const [id,label,members] of M.archiveGroups) {
-    for (const member of members) groupByChannel.set(member,{id,label});
-  }
-  for (const channel of registered) {
-    const group = groupByChannel.get(channel.record_id);
-    choices.set(group?.id ?? channel.record_id,group?.label ?? channel.display_name.replace(/（(?:資料表記|主催者告知の表記)）$/,''));
-  }
-  const archiveGroupId = row => groupByChannel.get(row.channel_id)?.id ?? row.channel_id;
+  const catalog = M.archiveCatalog(registered);
+  const choices = catalog.labels;
   const byName = new Intl.Collator('ja');
   const groupButtons = new Map();
   const selectedGroups = new Set();
@@ -59,18 +51,15 @@
     groupButtons.set(id,{button,count});
     groupPanel.append(button);
   }
-  function updateGroupCounts(archives) {
-    const counts = new Map([['',archives.length]]);
-    for (const row of archives) {
-      const id = archiveGroupId(row);
-      counts.set(id,(counts.get(id) || 0)+1);
-    }
-    const total = id => counts.get(id) || 0;
+  function updateGroupCounts({counts,items,consistent}) {
+    const total = id => id ? counts.get(id) || 0 : items.length;
     const ids = [...choices.keys()].filter(Boolean).sort((a,b)=>
-      total(b)-total(a) || byName.compare(choices.get(a),choices.get(b)));
+      total(b)-total(a) || byName.compare(choices.get(a),choices.get(b)) || a.localeCompare(b));
     ids.unshift('');
     ids.forEach((id,index)=>{
       const {button,count} = groupButtons.get(id);
+      button.hidden = consistent && !!id && !total(id);
+      if (button.hidden) selectedGroups.delete(id);
       const text = total(id)+'件';
       if (count.textContent !== text) count.textContent = text;
       const current = groupPanel.children[index];
@@ -143,15 +132,13 @@
     for (const b of byId('states').children) b.setAttribute('aria-pressed',String(states.has(b.dataset.state)));
     for (const b of gamePanel.children) b.setAttribute('aria-pressed',String(b.dataset.game ? games.has(b.dataset.game) : !games.size));
     byId('games-toggle').textContent=games.size?'ゲーム選択（'+games.size+'）':'ゲーム選択';
-    for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
-    const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
-    groupToggle.textContent = '配信店舗・グループ（'+selection+'）';
     byId('archive').hidden = !states.has('archive');
     const keywords = searchText(archiveSearch.value).trim().split(/\s+/).filter(Boolean);
     const now = Date.now();
     const provider = snapshot.providers?.YouTube?.status;
     const generated = Date.parse(snapshot.generated_at);
-    const rows=M.streams(snapshot,registered,now).filter(s=>states.has(s.status) && (!games.size || s.game.some(tag=>games.has(tag))));
+    const view = M.publicStreams(snapshot,registered,now);
+    const rows=view.rows.filter(s=>states.has(s.status) && (!games.size || s.game.some(tag=>games.has(tag))));
     const stalled = snapshot.schema_version && now - generated >= M.liveMaxAge;
     let notice = stalled ? '更新が止まっています。現在のライブ配信状況は確認できません。' : error;
     if (!notice) {
@@ -199,11 +186,15 @@
       const items = itemsFor(state);
       return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small></h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
     }).join('');
-    const matchingArchives = itemsFor('archive');
-    updateGroupCounts(matchingArchives);
+    const summary = M.archiveSummary(itemsFor('archive'),catalog);
+    if (view.issues.length || summary.issues.length) console.warn('archive audit',view.issues,summary.issues);
+    if (states.has('archive')) updateGroupCounts(summary);
+    for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
+    const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
+    groupToggle.textContent = '配信店舗・グループ（'+selection+'）';
     const archives = selectedGroups.size
-      ? matchingArchives.filter(row=>selectedGroups.has(archiveGroupId(row)))
-      : matchingArchives;
+      ? summary.items.filter(row=>selectedGroups.has(summary.assignments.get(row.id)))
+      : summary.items;
     const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';
     updateResults(byId('current-results'), currentHtml);

@@ -101,7 +101,11 @@ test('published period wording matches the existing archive/expiry logic; future
   assert.equal(M.streams({streams:[archive(at-30*day)]},registered,at).length,1);
   assert.equal(M.streams({streams:[archive(at-30*day-1)]},registered,at).length,0);
   assert.equal(M.streams({streams:[stream(channel,{status:'upcoming',starts_at:new Date(at+15*day).toISOString()})]},registered,at).length,1);
-  assert.equal(M.streams({streams:[archive(at-day)]},registered,at+day+1).length,0);
+  assert.equal(M.streams({streams:[archive(at-day)]},registered,at+day+1).length,1);
+  const future=stream(channel,{status:'upcoming',starts_at:new Date(at+7*day).toISOString()});
+  assert.equal(M.streams({streams:[future]},registered,at+day).length,1);
+  assert.equal(M.streams({streams:[future]},registered,at+day+1).length,0);
+  assert.equal(M.streams({streams:[archive(at-day)]},registered,at-300001).length,0);
   const about=fs.readFileSync('dist/about.html','utf8');
   assert.match(about,/00:00〜17:59：毎時05分（60分間隔）/);assert.match(about,/18:00〜23:59：毎時05分・15分・25分・35分・45分・55分（10分間隔）/);assert.match(about,/土曜日・日曜日の10:00〜17:59.*毎時05分・35分（30分間隔）/);assert.match(about,/配信開始から過去30日/);assert.doesNotMatch(about,/14日/);
 });
@@ -131,4 +135,39 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.equal(matches.length,1);
   assert.equal(matches[0].channel_url,'https://www.youtube.com/@よこう-m8g');
   assert.ok(M.classify('新宿スポラン ストリートファイターIII 3rd STRIKE').includes('third'));
+});
+
+test('published archives reconcile record and YouTube IDs, including verified handles',()=>{
+  const active=M.activeChannels(registered).map(c=>({...c,display_name:'renamed'}));
+  const catalog=M.archiveCatalog(active);
+  const owner=(id)=>active.find(c=>c.record_id===id);
+  const mikado=owner('CH-34-000001'),versus=owner('CH-13-000001');
+  assert.equal(mikado.youtube_channel_id,'UCPrifqgoJmq7UgmRkZUKTJQ');
+  assert.equal(versus.youtube_channel_id,'UCeaMczZyb4sYITzWnevlt9w');
+  const yoko=owner('CH-13-000020'),uc='UC'+'x'.repeat(22);
+  const resolutions=[{status:'verified',handle:yoko.youtube_handle,channel_id:yoko.record_id,youtube_channel_id:uc,verified_at:now}];
+  const archive=(id,c,source_channel_id)=>stream(c,{id,source_channel_id,status:'archive'});
+  const rows=[archive('a',mikado,mikado.youtube_channel_id),archive('b',{record_id:'old'},versus.youtube_channel_id),
+    archive('c',yoko,uc),archive('d',owner('CH-13-000016')),archive('e',mikado,versus.youtube_channel_id),
+    archive('f',{record_id:'unknown'})];
+  const view=M.publicStreams({streams:[...rows,rows[0]],resolutions},active,Date.parse(now));
+  assert.deepEqual(view.issues.map(i=>i.reason),['recovered_by_youtube_id','owner_mismatch','unknown_channel','duplicate_video_id']);
+  const result=M.archiveSummary(view.rows,catalog);
+  assert.deepEqual(Object.fromEntries(result.counts),{'CH-34-000001':1,'CH-13-000001':1,sporan:2,unclassified:2});
+  assert.equal(result.sum,6);
+  assert.equal(result.assignments.size,result.items.length);
+  assert.ok(result.consistent);
+  assert.deepEqual(result.issues.map(i=>i.id),['e','f']);
+});
+
+test('archive totals follow each snapshot, expiry, duplicate removal and empty data',()=>{
+  const active=M.activeChannels(registered),catalog=M.archiveCatalog(active),at=Date.parse(now);
+  const a=stream(active[0],{id:'a',status:'archive',starts_at:new Date(at-30*86400000).toISOString()});
+  const b=stream(active[1],{id:'b',status:'archive'});
+  for(const [streams,time,total] of [[[],at,0],[[a],at,1],[[a,b,a],at,2],[[a,b],at+1,1],[[a],at+1,0]]){
+    const result=M.archiveSummary(M.publicStreams({streams},active,time).rows,catalog);
+    assert.equal(result.items.length,total);
+    assert.equal(result.sum,total);
+    assert.ok(result.consistent);
+  }
 });

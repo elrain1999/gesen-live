@@ -60,7 +60,10 @@
       const c = byId.get(s?.channel_id);
       const key = `${c?.platform}:${s?.id}`;
       if (!c || typeof s.id !== 'string' || !s.id || seen.has(key) || !['live','upcoming','archive'].includes(s.status) || !safeUrl(s.url,c.platform) || typeof s.title !== 'string' || !Number.isFinite(Date.parse(s.starts_at)) || !Number.isFinite(Date.parse(s.fetched_at))) return false;
-      if (now-Date.parse(s.fetched_at)>86400000 || Date.parse(s.fetched_at)>now+300000) return false;
+      const fetched = Date.parse(s.fetched_at);
+      if (fetched>now+300000) return false;
+      // Recent uploads may rotate out long before the archive window closes.
+      if (s.status!=='archive' && now-fetched>86400000) return false;
       if (s.status==='archive' && now-Date.parse(s.starts_at)>30*86400000) return false;
       if (s.status==='live' && !keepUnconfirmedLive && now-Date.parse(s.fetched_at)>=liveMaxAge) return false;
       if (s.status==='upcoming' && Date.parse(s.ends_at || s.starts_at)<now) return false;
@@ -88,6 +91,81 @@
     ['ace','津田沼エース',['CH-12-000001']],
     ['ikebukuro-gigo','池袋GiGO',['CH-13-000017']]
   ];
+  // Only the published view uses this fallback. Collection and approval stay strict.
+  const unknown = {record_id:'unclassified',platform:'YouTube',display_name:'未分類'};
+  function archiveCatalog(registered) {
+    const labels = new Map([['','すべてのチャンネル'],[unknown.record_id,unknown.display_name]]);
+    const groups = new Map();
+    for (const [id,label,members] of archiveGroups) {
+      labels.set(id,label);
+      for (const member of members) groups.set(member,groups.has(member) ? unknown.record_id : id);
+    }
+    for (const c of registered) {
+      if (groups.has(c.record_id)) continue;
+      groups.set(c.record_id,c.record_id);
+      labels.set(c.record_id,c.display_name.replace(/（(?:資料表記|主催者告知の表記)）$/,''));
+    }
+    return {labels,groups};
+  }
+
+  function publicStreams(snapshot, registered, now=Date.now()) {
+    const issues = [];
+    const records = new Map(registered.map(c=>[c.record_id,c]));
+    const owners = new Map();
+    const verified = new Map();
+    for (const r of Array.isArray(snapshot.resolutions) ? snapshot.resolutions : []) {
+      if (r?.status==='verified' && r.handle && records.get(r.channel_id)?.youtube_handle===r.handle &&
+          Number.isFinite(Date.parse(r.verified_at)) && Date.parse(r.verified_at)<=now+300000)
+        verified.set(r.channel_id,r.youtube_channel_id);
+    }
+    for (const c of registered) {
+      const id = c.youtube_channel_id || verified.get(c.record_id);
+      if (/^UC[\w-]{22}$/.test(id)) owners.set(id,owners.has(id) ? null : c.record_id);
+    }
+    const seen = new Set();
+    const input = (Array.isArray(snapshot.streams) ? snapshot.streams : []).map(row=>{
+      if (row?.status!=='archive') return row;
+      const {id,channel_id,source_channel_id} = row;
+      const report = reason => issues.push({id,channel_id,source_channel_id,reason});
+      if (!id) report('missing_video_id');
+      else if (seen.has(id)) report('duplicate_video_id');
+      seen.add(id);
+      const record = records.get(channel_id);
+      if (!source_channel_id && record) return row;
+      const owner = owners.get(source_channel_id);
+      if (owner && owner===channel_id) return row;
+      if (owner && !record) {
+        report('recovered_by_youtube_id');
+        return {...row,channel_id:owner};
+      }
+      report(owner===null ? 'ambiguous_owner' : record ? 'owner_mismatch' : 'unknown_channel');
+      return {...row,channel_id:unknown.record_id};
+    });
+    const rows = streams({streams:input},[...registered,unknown],now);
+    return {rows,issues};
+  }
+
+  function archiveSummary(archives,catalog) {
+    const counts = new Map();
+    const assignments = new Map();
+    const issues = [];
+    const items = [];
+    for (const row of archives) {
+      if (assignments.has(row.id)) {
+        issues.push({id:row.id,reason:'duplicate_video_id'});
+        continue;
+      }
+      const group = catalog.groups.get(row.channel_id) || unknown.record_id;
+      if (group===unknown.record_id) issues.push({id:row.id,channel_id:row.channel_id,reason:'unclassified'});
+      assignments.set(row.id,group);
+      counts.set(group,(counts.get(group)||0)+1);
+      items.push(row);
+    }
+    const sum = [...counts.values()].reduce((a,b)=>a+b,0);
+    const consistent = sum===items.length && [...counts.keys()].every(id=>catalog.labels.has(id));
+    if (!consistent) issues.push({reason:'group_count_mismatch',videos:[...assignments]});
+    return {items,counts,assignments,issues,sum,consistent};
+  }
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube');
-  return {archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
+  return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
 });

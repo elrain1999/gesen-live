@@ -377,3 +377,37 @@ test('deleted Arcade_Replay record is absent from collection and its cached broa
  assert.deepEqual(result.streams.map(s=>s.id),['approved-video']);
  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'streams.json'))).streams.map(s=>s.id),['approved-video']);
 });
+
+test('saved archives survive repeated updates without refetch until 30 days from start',async t=>{
+ const M=require('../dist/model.js'),day=86400000,start=Date.parse(now);
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'archive-retention-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const file=path.join(dir,'streams.json');
+ const iso=offset=>new Date(start+offset).toISOString();
+ const archive=stream(yt,{status:'archive',starts_at:now,ends_at:iso(1800000),fetched_at:iso(3600000),source_channel_id:yt.youtube_channel_id});
+ const live=stream(yt,{id:'unconfirmed',starts_at:now});
+ fs.writeFileSync(file,JSON.stringify({schema_version:1,generated_at:archive.fetched_at,streams:[archive,live]}));
+ const checks=[{channel_id:yt.record_id,kind:'archive',status:'ok',coverage:'recent_uploads'}];
+ const collectors={YouTube:{collect:async()=>({streams:[],checks,provider:{status:'ok'}})}};
+ for(const offset of [day+3600000,day+3600001,7*day,29*day,30*day,30*day+1]){
+   const expected=offset<=30*day ? [archive] : [];
+   await main({dataDir:dir,now:iso(offset),collectors,env:{}});
+   const saved=JSON.parse(fs.readFileSync(file,'utf8'));
+   assert.deepEqual(saved.streams,expected);
+   assert.deepEqual(M.publicStreams(saved,[yt],start+offset).rows.map(s=>s.id),expected.map(s=>s.id));
+ }
+});
+
+test('old archives add no lookup requests and verified deletion still removes them',async()=>{
+ const archive=stream(yt,{status:'archive',starts_at:'2026-11-09T10:00:00Z',ends_at:'2026-11-10T10:00:00Z',fetched_at:'2026-11-10T10:00:00Z'});
+ async function requests(previous){
+   const calls=[];
+   await Y.collect([yt],{key:'fixture',previous,now,pause:async()=>{},fetcher:async url=>{
+     calls.push(String(url));
+     return reply(new URL(url).pathname.endsWith('/channels')?metadata:{items:[]});
+   }});
+   return calls;
+ }
+ assert.deepEqual(await requests([archive]),await requests([]));
+ assert.deepEqual(merge([archive],{checks:[],streams:[],verified_ids:[archive]},[yt],now),[]);
+});
