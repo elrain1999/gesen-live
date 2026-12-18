@@ -6,7 +6,7 @@ const day = 86400000;
 const read = file => JSON.parse(fs.readFileSync(file,'utf8'));
 
 function owners(registry,snapshot) {
-  const channels = M.activeChannels(M.channels(registry));
+  const channels = M.youtubeChannels(M.channels(registry));
   const verified = new Map((snapshot.resolutions || []).filter(r=>r.status==='verified' &&
     Date.parse(r.verified_at)<=Date.parse(snapshot.generated_at)+300000).map(r=>[r.channel_id,r]));
   return new Map(channels.map(c=>{
@@ -30,6 +30,7 @@ function invalid(row,ids,generated) {
 
 function reconcile(current,history,registry) {
   const now=Date.parse(current.generated_at),ids=owners(registry,current);
+  const twitch=new Set(registry.channels.filter(c=>c.platform==='Twitch').map(c=>c.record_id));
   const videos=new Map();
   let inputs=0,observations=0;
   for (const [source,snapshot] of history) {
@@ -37,6 +38,7 @@ function reconcile(current,history,registry) {
     if (!Number.isFinite(stamp) || stamp>now || stamp<now-30*day) throw Error('Outside history window: '+source);
     inputs++;
     for (const row of snapshot.streams) {
+      if (twitch.has(row.channel_id)) continue;
       observations++;
       const item=videos.get(row.id) || {states:new Set(),first:stamp,last:-Infinity};
       item.first=Math.min(item.first,stamp);
@@ -48,7 +50,7 @@ function reconcile(current,history,registry) {
       videos.set(row.id,item);
     }
   }
-  const present=new Map(current.streams.map(row=>[row.id,row]));
+  const present=new Map(current.streams.filter(row=>!twitch.has(row.channel_id)).map(row=>[row.id,row]));
   const groups={A:[],B:[],C:[],D:[],E:[]};
   for (const [id,item] of [...videos].sort(([a],[b])=>a.localeCompare(b,'en'))) {
     const existing=present.get(id);

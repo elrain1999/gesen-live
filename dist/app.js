@@ -111,13 +111,16 @@
   },true);
   function card(item) {
     const live = item.status === 'live';
-    const image = M.safeUrl(item.thumbnail_url,'YouTube',true);
+    const platform = item.channel.platform;
+    const name = platform==='Twitch' && item.broadcaster_name && item.broadcaster_name!==item.channel.display_name
+      ? item.channel.display_name+'（'+item.broadcaster_name+'）' : item.channel.display_name;
+    const image = M.safeUrl(item.thumbnail_url,platform,true);
     const viewers = Number.isSafeInteger(item.concurrent_viewers) ? item.concurrent_viewers.toLocaleString('ja-JP')+'人' : '不明';
     const uncertain = item.stale || error || item.fetched_at !== snapshot.generated_at;
     const badge = labels[item.status]+(live && uncertain ? '・要再確認' : '');
-    return '<a class="card '+item.status+'" data-video="'+escape(item.id)+'" href="'+escape(M.safeUrl(item.url,'YouTube'))+'" target="_blank" rel="noopener noreferrer"><div class="thumb"><small>画像なし</small>'+
+    return '<a class="card '+item.status+'" data-video="'+escape(item.id)+'" href="'+escape(M.safeUrl(item.url,platform))+'" target="_blank" rel="noopener noreferrer"><div class="thumb"><small>画像なし</small>'+
       (image ? '<img src="'+escape(image)+'" loading="lazy" alt="" referrerpolicy="no-referrer">' : '')+'<span class="badge">'+badge+'</span></div><div class="body"><h3>'+escape(item.title)+'</h3>'+
-      '<p class="meta">'+escape(item.channel.display_name)+' · YouTube</p><p class="meta">'+(item.status==='upcoming'?'配信予定：':'配信開始：')+formatTime(item.starts_at)+'</p>'+
+      '<p class="meta">'+escape(name)+' · '+escape(platform)+'</p><p class="meta">'+(item.status==='upcoming'?'配信予定：':'配信開始：')+formatTime(item.starts_at)+'</p>'+
       (live?'<p class="meta">同時視聴者数：'+viewers+'</p>':'')+'</div></a>';
   }
   const previousResults = new Map();
@@ -158,6 +161,8 @@
         notice = '一部の配信元は確認範囲が限られています。';
       }
     }
+    if (states.has('live') && snapshot.providers?.Twitch?.status==='error')
+      notice += (notice?' ':'')+'Twitchのライブ配信状況を確認できません。';
     byId('fetch-status').textContent = notice;
     byId('updated-time').textContent = (snapshotPreview?'固定プレビュー · ':'')+
       '最終取得試行 '+formatTime(snapshot.generated_at);

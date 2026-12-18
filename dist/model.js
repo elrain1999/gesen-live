@@ -60,6 +60,8 @@
       const c = byId.get(s?.channel_id);
       const key = `${c?.platform}:${s?.id}`;
       if (!c || typeof s.id !== 'string' || !s.id || seen.has(key) || !['live','upcoming','archive'].includes(s.status) || !safeUrl(s.url,c.platform) || typeof s.title !== 'string' || !Number.isFinite(Date.parse(s.starts_at)) || !Number.isFinite(Date.parse(s.fetched_at))) return false;
+      if (c.platform==='Twitch' && (s.status!=='live' || s.url!==c.channel_url ||
+          !c.twitch_user_id || s.source_channel_id!==c.twitch_user_id || !/^\d+$/.test(s.id))) return false;
       const fetched = Date.parse(s.fetched_at);
       if (fetched>now+300000) return false;
       // Recent uploads may rotate out long before the archive window closes.
@@ -87,7 +89,9 @@
     ['athena','アテナ',['CH-27-000001','CH-27-000003','CH-27-000006','CH-27-000007','CH-27-000009','CH-27-000010','CH-27-000011','P11-YT-UCILsvs07_VpwKgHeWXwA5FA']],
     ['port24','ポート24',['CH-23-000001','CH-22-000001']],
     ['robot','ロボット深谷',['CH-11-000006','P11-YT-UCIJmJ1fRurSYiLpOFySxk0Q']],
-    ['kohatsu','コーハツ',['CH-27-000029']],
+    ['kohatsu','コーハツ',['CH-27-000029','CH-27-000014','CH-27-000015','CH-27-000016','CH-27-000018','CH-27-000019']],
+    ['newton','大山ニュートン',['CH-13-000002','CH-13-000003']],
+    ['fantasista','ファンタジスタ岡山',['CH-33-000001','CH-33-000002']],
     ['ace','津田沼エース',['CH-12-000001']],
     ['ikebukuro-gigo','池袋GiGO',['CH-13-000017']]
   ];
@@ -166,6 +170,9 @@
     if (!consistent) issues.push({reason:'group_count_mismatch',videos:[...assignments]});
     return {items,counts,assignments,issues,sum,consistent};
   }
-  const activeChannels = registered => registered.filter(c=>c.platform==='YouTube');
-  return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,classify,safeUrl,channels,streams,matches,activeChannels,liveMaxAge};
+  const youtubeChannels = registered => registered.filter(c=>c.platform==='YouTube');
+  // Only Helix-verified accounts are enabled. Other historical Twitch entries stay inactive.
+  const activeChannels = registered => registered.filter(c=>c.platform==='YouTube' ||
+    (c.platform==='Twitch' && /^\d+$/.test(c.twitch_user_id) && c.channel_url==='https://www.twitch.tv/'+c.twitch_login));
+  return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,classify,safeUrl,channels,streams,matches,youtubeChannels,activeChannels,liveMaxAge};
 });

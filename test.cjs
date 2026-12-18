@@ -319,6 +319,24 @@ const {root,production}=require('./tests/helpers.cjs');
           checks:statuses.map(status=>({kind:'live',status}))},message);
       }
       await loadSnapshot({...empty,providers:{YouTube:{status:'error'}}},'配信情報の更新に失敗しました。');
+      const feeds=active.filter(c=>['kouhatsu','kouhatsu6'].includes(c.twitch_login));
+      const twitch=feeds.map((c,i)=>({id:String(100+i),channel_id:c.record_id,source_channel_id:c.twitch_user_id,
+        status:'live',url:c.channel_url,starts_at:iso(i?-5000:-25000),fetched_at:iso(0),title:'KOF98 対戦',concurrent_viewers:i?10:55}));
+      await loadSnapshot({...fixture,streams:[...fixture.streams,...twitch]},'',13);
+      assert.deepEqual(await ids(),['100','aaa00000003','101','aaa00000002','aaa00000001']);
+      assert.equal(await page.locator('#archive-count').textContent(),'7件');
+      assert.match(await page.locator('#live .card').first().innerText(),/コーハツ 第1配信 · Twitch/);
+      await page.selectOption('#sort','time');
+      assert.deepEqual(await ids(),['101','aaa00000001','aaa00000002','100','aaa00000003']);
+      await page.click('#games-toggle');await page.click('[data-game=kof]');
+      assert.deepEqual(await ids(),['101','aaa00000001','100']);
+      await page.context().route('https://www.twitch.tv/**',route=>route.fulfill({body:'Twitch test destination'}));
+      const opening=page.waitForEvent('popup');
+      await page.locator('#live .card').first().click();
+      const twitchPage=await opening;
+      await twitchPage.waitForURL('https://www.twitch.tv/kouhatsu6');
+      await twitchPage.close();
+      await loadSnapshot({...fixture,providers:{...fixture.providers,Twitch:{status:'error'}}},'Twitchのライブ配信状況を確認できません。',11);
       await loadSnapshot(empty,'');
       assert.match(await page.locator('#results').innerText(),/条件に該当する配信情報がありません/);
       assert.deepEqual(errors,[]);

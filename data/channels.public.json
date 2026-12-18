@@ -148,12 +148,12 @@
       "record_id": "CH-13-000003",
       "status": "approved_candidate",
       "platform": "Twitch",
-      "display_name": "GameNewton",
+      "display_name": "大山ニュートン",
       "channel_url": "https://www.twitch.tv/gamenewton",
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "gamenewton",
-      "twitch_user_id": null
+      "twitch_user_id": "72552651"
     },
     {
       "record_id": "CH-13-000004",
@@ -230,7 +230,7 @@
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "sab1nuk1",
-      "twitch_user_id": null
+      "twitch_user_id": "584108623"
     },
     {
       "record_id": "CH-13-000016",
@@ -516,7 +516,7 @@
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "kouhatsu",
-      "twitch_user_id": null
+      "twitch_user_id": "2124420"
     },
     {
       "record_id": "CH-27-000015",
@@ -527,7 +527,7 @@
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "kouhatsu2",
-      "twitch_user_id": null
+      "twitch_user_id": "32886429"
     },
     {
       "record_id": "CH-27-000016",
@@ -538,7 +538,7 @@
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "kouhatsu3",
-      "twitch_user_id": null
+      "twitch_user_id": "35959154"
     },
     {
       "record_id": "CH-27-000018",
@@ -549,7 +549,7 @@
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "kouhatsu5",
-      "twitch_user_id": null
+      "twitch_user_id": "903547831"
     },
     {
       "record_id": "CH-27-000020",
@@ -610,12 +610,12 @@
       "record_id": "CH-33-000002",
       "status": "approved_candidate",
       "platform": "Twitch",
-      "display_name": "FantasistaOKAYAMA",
+      "display_name": "ファンタジスタ岡山",
       "channel_url": "https://www.twitch.tv/fantasistaokayama",
       "youtube_channel_id": null,
       "youtube_handle": null,
       "twitch_login": "fantasistaokayama",
-      "twitch_user_id": null
+      "twitch_user_id": "94985106"
     },
     {
       "record_id": "CH-43-000001",
@@ -770,6 +770,17 @@
       "youtube_handle": "@よこう-m8g",
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "CH-27-000019",
+      "status": "approved_candidate",
+      "platform": "Twitch",
+      "display_name": "コーハツ 第6配信",
+      "channel_url": "https://www.twitch.tv/kouhatsu6",
+      "youtube_channel_id": null,
+      "youtube_handle": null,
+      "twitch_login": "kouhatsu6",
+      "twitch_user_id": "1434972404"
     }
   ]
 }

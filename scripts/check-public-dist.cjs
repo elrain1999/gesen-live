@@ -20,16 +20,12 @@ if (bannerPaths.length) {
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');
   }
 }
-const forbidden = [
-  /AIza[\w-]{35}|gh[pousr]_[\w]{25,}|github_pat_[\w]{24,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/,
-  /(?:drive|docs)\.google\.com\/|[\w.%+-]+@[\w.-]+\.[a-z]{2,}/i,
-  /(?:www\.googleapis\.com|api\.twitch\.tv|id\.twitch\.tv)\//i,
-];
+const forbidden = require('./public-content.cjs');
 for (const name of files) {
   const file = path.join('dist', name);
   assert(fs.lstatSync(file).isFile());
   const contents = fs.readFileSync(file, 'utf8');
-  if (forbidden.some(pattern => pattern.test(contents))) {
+  if (forbidden(contents)) {
     throw Error('Public asset scan failed in ' + name);
   }
 }

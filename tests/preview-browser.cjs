@@ -20,7 +20,7 @@ module.exports = async function testPreview(browser) {
     const owner = active.find(c=>c.youtube_channel_id);
     const now = new Date().toISOString();
     const snapshot = {schema_version:1,generated_at:now,providers:{YouTube:{status:'ok'}},
-      checks:active.flatMap(c=>['live','upcoming','archive'].map(kind=>({channel_id:c.record_id,kind,status:'ok'}))),
+      checks:M.youtubeChannels(active).flatMap(c=>['live','upcoming','archive'].map(kind=>({channel_id:c.record_id,kind,status:'ok'}))),
       streams:[{id:'aaa00000001',channel_id:owner.record_id,source_channel_id:owner.youtube_channel_id,
         status:'live',title:'CSP検証用の配信',starts_at:now,fetched_at:now,url:'https://www.youtube.com/watch?v=aaa00000001'}]};
     const at = hours => new Date(Date.parse(now)+hours*3600000).toISOString();
@@ -30,6 +30,10 @@ module.exports = async function testPreview(browser) {
       ['aaa00000003','archive',at(-2),at(-1)],
       ['aaa00000004','archive',at(-29*24),at(-29*24+1)]
     ]) snapshot.streams.push({...snapshot.streams[0],id,status,starts_at,ends_at,url:'https://www.youtube.com/watch?v='+id});
+    const twitch=active.find(c=>c.twitch_login==='kouhatsu');
+    snapshot.streams.push({id:'123456789012',channel_id:twitch.record_id,source_channel_id:twitch.twitch_user_id,
+      status:'live',title:'Twitch KOF98',starts_at:now,fetched_at:now,url:twitch.channel_url,
+      thumbnail_url:'https://static-cdn.jtvnw.net/previews-ttv/live_user_kouhatsu-480x270.jpg'});
     fs.writeFileSync(path.join(directory,'data/channels.public.json'),JSON.stringify(registry));
     // HTTPS preparation intentionally requires records. Exercise a valid empty
     // snapshot through the portable exporter without weakening that guard.

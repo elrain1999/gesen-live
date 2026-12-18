@@ -3,7 +3,7 @@
   const M = window.RetroRing, byId = id => document.getElementById(id);
   const status = byId('multi-status'), picker = byId('picker');
   let registered;
-  try { registered = M.activeChannels(M.channels(window.CHANNEL_DATA)); }
+  try { registered = M.youtubeChannels(M.channels(window.CHANNEL_DATA)); }
   catch { status.textContent = '配信元一覧を読み込めませんでした。'; return; }
   let snapshot = {}, error = '', pending = false, selected = null, apiPromise;
   const mobile = matchMedia('(max-width:540px)');
