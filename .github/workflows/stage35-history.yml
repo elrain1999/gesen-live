@@ -8,222 +8,981 @@ permissions:
 jobs:
   history:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 20
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        include:
+          - batch: 0
+            keys: '["stream-v6-main-47111836557-1", "stream-v6-main-47113525991-1", "stream-v6-main-47115266960-1", "stream-v6-main-47117035424-1", "stream-v6-main-47118779443-1", "stream-v6-main-47120584308-1", "stream-v6-main-47122432589-1", "stream-v6-main-47124300608-1", "stream-v6-main-47126193879-1", "stream-v6-main-47128109517-1", "stream-v6-main-47130040712-1", "stream-v6-main-47132019691-1", "stream-v6-main-47133912403-1", "stream-v6-main-47145984087-1", "stream-v6-main-47156260779-1", "stream-v6-main-47157924061-1", "stream-v6-main-47167779019-1", "stream-v6-main-47169415496-1", "stream-v6-main-47180728496-1", "stream-v6-main-47191752346-1", "stream-v6-main-47202510482-1", "stream-v6-main-47210099100-1", "stream-v6-main-47213274297-1", "stream-v6-main-47223681727-1", "stream-v6-main-47240274112-1", "stream-v6-main-47248585239-1", "stream-v6-main-47256255168-1", "stream-v6-main-47263678038-1", "stream-v6-main-47271005349-1", "stream-v6-main-47278360202-1", "stream-v6-main-47284406655-1", "stream-v6-main-47286124481-1", "stream-v6-main-47294291872-1", "stream-v6-main-47295721592-1", "stream-v6-main-47297176404-1", "stream-v6-main-47298637723-1", "stream-v6-main-47300088040-1", "stream-v6-main-47301546757-1", "stream-v6-main-47303031213-1", "stream-v6-main-47304579003-1", "stream-v6-main-47306137835-1", "stream-v6-main-47307696864-1", "stream-v6-main-47309247525-1", "stream-v6-main-47310785567-1", "stream-v6-main-47312619126-1", "stream-v6-main-47314985583-1", "stream-v6-main-47317361289-1", "stream-v6-main-47319668964-1", "stream-v6-main-47321984105-1", "stream-v6-main-47324331546-1", "stream-v6-main-47326587621-1", "stream-v6-main-47328800431-1", "stream-v6-main-47331028771-1", "stream-v6-main-47333332851-1", "stream-v6-main-47335659660-1", "stream-v6-main-47337995718-1", "stream-v6-main-47340366583-1", "stream-v6-main-47342795132-1", "stream-v6-main-47345271309-1", "stream-v6-main-47347735063-1", "stream-v6-main-47350271538-1", "stream-v6-main-47352895924-1", "stream-v6-main-47355570327-1", "stream-v6-main-47358222996-1", "stream-v6-main-47361011444-1", "stream-v6-main-47361858034-1", "stream-v6-main-47364137157-1", "stream-v6-main-47372118580-1", "stream-v6-main-47383257961-1", "stream-v6-main-47394059797-1", "stream-v6-main-47404689822-1", "stream-v6-main-47415068831-1", "stream-v6-main-47425190414-1", "stream-v6-main-47434911342-1", "stream-v6-main-47443885416-1", "stream-v6-main-47456692029-1", "stream-v6-main-47459052769-1", "stream-v6-main-47465455438-1", "stream-v6-main-47468694535-1", "stream-v6-main-47471313539-1", "stream-v6-main-47476789799-1", "stream-v6-main-47482048220-1", "stream-v6-main-47487146946-1", "stream-v6-main-47492287106-1", "stream-v6-main-47497338044-1", "stream-v6-main-47502425276-1", "stream-v6-main-47503746528-1", "stream-v6-main-47505034205-1", "stream-v6-main-47506301193-1", "stream-v6-main-47507568908-1", "stream-v6-main-47508864700-1", "stream-v6-main-47510160905-1", "stream-v6-main-47511412707-1", "stream-v6-main-47512667698-1"]'
+          - batch: 94
+            keys: '["stream-v6-main-47513963902-1", "stream-v6-main-47515250184-1", "stream-v6-main-47516511624-1", "stream-v6-main-47517790353-1", "stream-v6-main-47519121266-1", "stream-v6-main-47520471968-1", "stream-v6-main-47521782943-1", "stream-v6-main-47523099303-1", "stream-v6-main-47524469735-1", "stream-v6-main-47525832546-1", "stream-v6-main-47527177691-1", "stream-v6-main-47528545487-1", "stream-v6-main-47529972437-1", "stream-v6-main-47531394410-1", "stream-v6-main-47532778448-1", "stream-v6-main-47534208653-1", "stream-v6-main-47539994061-1", "stream-v6-main-47545815080-1", "stream-v6-main-47551655523-1", "stream-v6-main-47557579068-1", "stream-v6-main-47563374066-1", "stream-v6-main-47569196230-1", "stream-v6-main-47574907965-1", "stream-v6-main-47580537952-1", "stream-v6-main-47591283635-1", "stream-v6-main-47596431942-1", "stream-v6-main-47601499304-1", "stream-v6-main-47606503405-1", "stream-v6-main-47611379102-1", "stream-v6-main-47616206512-1", "stream-v6-main-47621143389-1", "stream-v6-main-47626104027-1", "stream-v6-main-47631253831-1", "stream-v6-main-47632588109-1", "stream-v6-main-47633928691-1", "stream-v6-main-47635242329-1", "stream-v6-main-47636560442-1", "stream-v6-main-47637917115-1", "stream-v6-main-47639262990-1", "stream-v6-main-47640586352-1", "stream-v6-main-47641920240-1", "stream-v6-main-47643287196-1", "stream-v6-main-47644628381-1", "stream-v6-main-47645947399-1", "stream-v6-main-47647300210-1", "stream-v6-main-47648702892-1", "stream-v6-main-47650132101-1", "stream-v6-main-47651520324-1", "stream-v6-main-47652925934-1", "stream-v6-main-47654402962-1", "stream-v6-main-47655868287-1", "stream-v6-main-47657315907-1", "stream-v6-main-47658761002-1", "stream-v6-main-47660256470-1", "stream-v6-main-47661760028-1", "stream-v6-main-47663245625-1", "stream-v6-main-47664796048-1", "stream-v6-main-47670923532-1", "stream-v6-main-47677014814-1", "stream-v6-main-47683113799-1", "stream-v6-main-47689295375-1", "stream-v6-main-47695469288-1", "stream-v6-main-47700418640-1", "stream-v6-main-47701726933-1", "stream-v6-main-47707950532-1", "stream-v6-main-47714098191-1", "stream-v6-main-47726733204-1", "stream-v6-main-47733264674-1", "stream-v6-main-47739990249-1", "stream-v6-main-47746816327-1", "stream-v6-main-47753773689-1", "stream-v6-main-47761129986-1", "stream-v6-main-47769063100-1", "stream-v6-main-47777262325-1", "stream-v6-main-47786459864-1", "stream-v6-main-47788952170-1", "stream-v6-main-47791306052-1", "stream-v6-main-47791522397-1", "stream-v6-main-47794060025-1", "stream-v6-main-47796590229-1", "stream-v6-main-47799149627-1", "stream-v6-main-47801671453-1", "stream-v6-main-47804119331-1", "stream-v6-main-47806571987-1", "stream-v6-main-47809116368-1", "stream-v6-main-47811619403-1", "stream-v6-main-47814052824-1", "stream-v6-main-47816483604-1", "stream-v6-main-47819059666-1", "stream-v6-main-47821650603-1", "stream-v6-main-47824216397-1", "stream-v6-main-47826764225-1", "stream-v6-main-47829495406-1", "stream-v6-main-47832230489-1"]'
+          - batch: 188
+            keys: '["stream-v6-main-47834967301-1", "stream-v6-main-47837756296-1", "stream-v6-main-47840715726-1", "stream-v6-main-47843720480-1", "stream-v6-main-47846694350-1", "stream-v6-main-47849803057-1", "stream-v6-main-47862142999-1", "stream-v6-main-47874547865-1", "stream-v6-main-47886580247-1", "stream-v6-main-47898350124-1", "stream-v6-main-47907343556-1", "stream-v6-main-47918934504-1", "stream-v6-main-47930271979-1", "stream-v6-main-47940908356-1", "stream-v6-main-47959604820-1", "stream-v6-main-47968020283-1", "stream-v6-main-47976088174-1", "stream-v6-main-47983883877-1", "stream-v6-main-47991560623-1", "stream-v6-main-47999405569-1", "stream-v6-main-48007693465-1", "stream-v6-main-48016374135-1", "stream-v6-main-48025835043-1", "stream-v6-main-48028394411-1", "stream-v6-main-48030979838-1", "stream-v6-main-48033521208-1", "stream-v6-main-48036075044-1", "stream-v6-main-48038679757-1", "stream-v6-main-48041273965-1", "stream-v6-main-48043801006-1", "stream-v6-main-48046268616-1", "stream-v6-main-48048787045-1", "stream-v6-main-48051238571-1", "stream-v6-main-48053647150-1", "stream-v6-main-48056085877-1", "stream-v6-main-48058630103-1", "stream-v6-main-48061210866-1", "stream-v6-main-48063786427-1", "stream-v6-main-48066389385-1", "stream-v6-main-48069077824-1", "stream-v6-main-48071814806-1", "stream-v6-main-48074541811-1", "stream-v6-main-48077343250-1", "stream-v6-main-48080252993-1", "stream-v6-main-48083222038-1", "stream-v6-main-48086210315-1", "stream-v6-main-48089325794-1", "stream-v6-main-48101643341-1", "stream-v6-main-48114092551-1", "stream-v6-main-48126094845-1", "stream-v6-main-48138000633-1", "stream-v6-main-48149771389-1", "stream-v6-main-48161275986-1", "stream-v6-main-48172572123-1", "stream-v6-main-48183246098-1", "stream-v6-main-48201853135-1", "stream-v6-main-48210269942-1", "stream-v6-main-48218244306-1", "stream-v6-main-48225675995-1", "stream-v6-main-48225849043-1", "stream-v6-main-48233397917-1", "stream-v6-main-48241026728-1", "stream-v6-main-48249090400-1", "stream-v6-main-48257683657-1", "stream-v6-main-48267163120-1", "stream-v6-main-48269725803-1", "stream-v6-main-48272313171-1", "stream-v6-main-48274906843-1", "stream-v6-main-48277502104-1", "stream-v6-main-48280107256-1", "stream-v6-main-48282700444-1", "stream-v6-main-48285255472-1", "stream-v6-main-48287816403-1", "stream-v6-main-48290381206-1", "stream-v6-main-48292926872-1", "stream-v6-main-48295465803-1", "stream-v6-main-48298006328-1", "stream-v6-main-48300563904-1", "stream-v6-main-48303166886-1", "stream-v6-main-48305792568-1", "stream-v6-main-48308479887-1", "stream-v6-main-48311200975-1", "stream-v6-main-48313992284-1", "stream-v6-main-48316807544-1", "stream-v6-main-48319669353-1", "stream-v6-main-48322640848-1", "stream-v6-main-48325701948-1", "stream-v6-main-48328792513-1", "stream-v6-main-48331975162-1", "stream-v6-main-48344654385-1", "stream-v6-main-48357342796-1", "stream-v6-main-48369657520-1", "stream-v6-main-48381775718-1", "stream-v6-main-48393644435-1"]'
+          - batch: 282
+            keys: '["stream-v6-main-48405168347-1", "stream-v6-main-48416462038-1", "stream-v6-main-48427048360-1", "stream-v6-main-48435189693-1", "stream-v6-main-48443447988-1", "stream-v6-main-48445501398-1", "stream-v6-main-48453739941-1", "stream-v6-main-48461695454-1", "stream-v6-main-48469359226-1", "stream-v6-main-48476899736-1", "stream-v6-main-48484594716-1", "stream-v6-main-48492740315-1", "stream-v6-main-48501416737-1", "stream-v6-main-48510884660-1", "stream-v6-main-48512593866-1", "stream-v6-main-48514308584-1", "stream-v6-main-48516032424-1", "stream-v6-main-48517771711-1", "stream-v6-main-48519513093-1", "stream-v6-main-48521257440-1", "stream-v6-main-48523014083-1", "stream-v6-main-48524761566-1", "stream-v6-main-48526509921-1", "stream-v6-main-48528250437-1", "stream-v6-main-48529984865-1", "stream-v6-main-48531714895-1", "stream-v6-main-48533466047-1", "stream-v6-main-48535158199-1", "stream-v6-main-48536850993-1", "stream-v6-main-48538525537-1", "stream-v6-main-48540208391-1", "stream-v6-main-48541890647-1", "stream-v6-main-48543618523-1", "stream-v6-main-48545344017-1", "stream-v6-main-48547090678-1", "stream-v6-main-48548831997-1", "stream-v6-main-48550590690-1", "stream-v6-main-48552367900-1", "stream-v6-main-48554175437-1", "stream-v6-main-48556025620-1", "stream-v6-main-48557897204-1", "stream-v6-main-48559733779-1", "stream-v6-main-48561656476-1", "stream-v6-main-48563556472-1", "stream-v6-main-48565498182-1", "stream-v6-main-48567505036-1", "stream-v6-main-48569557128-1", "stream-v6-main-48571607140-1", "stream-v6-main-48573676068-1", "stream-v6-main-48575937175-1", "stream-v6-main-48588394879-1", "stream-v6-main-48600792362-1", "stream-v6-main-48612109557-1", "stream-v6-main-48624049804-1", "stream-v6-main-48635896851-1", "stream-v6-main-48647448207-1", "stream-v6-main-48658655329-1", "stream-v6-main-48669018836-1", "stream-v6-main-48687299629-1", "stream-v6-main-48695436962-1", "stream-v6-main-48703226714-1", "stream-v6-main-48710662874-1", "stream-v6-main-48718090243-1", "stream-v6-main-48725618153-1", "stream-v6-main-48733523366-1", "stream-v6-main-48741803195-1", "stream-v6-main-48750710225-1", "stream-v6-main-48752298878-1", "stream-v6-main-48753874793-1", "stream-v6-main-48755450264-1", "stream-v6-main-48757035927-1", "stream-v6-main-48758635820-1", "stream-v6-main-48760234777-1", "stream-v6-main-48761829367-1", "stream-v6-main-48763421602-1", "stream-v6-main-48765028974-1", "stream-v6-main-48766610993-1", "stream-v6-main-48768169079-1", "stream-v6-main-48769703298-1", "stream-v6-main-48771304009-1", "stream-v6-main-48772855655-1", "stream-v6-main-48774421648-1", "stream-v6-main-48775966548-1", "stream-v6-main-48777490901-1", "stream-v6-main-48779029705-1", "stream-v6-main-48780582930-1", "stream-v6-main-48782155620-1", "stream-v6-main-48783720843-1", "stream-v6-main-48785291809-1", "stream-v6-main-48786887767-1", "stream-v6-main-48788505777-1", "stream-v6-main-48790146479-1", "stream-v6-main-48791796591-1", "stream-v6-main-48793454443-1"]'
+          - batch: 376
+            keys: '["stream-v6-main-48795126228-1", "stream-v6-main-48796814096-1", "stream-v6-main-48798551251-1", "stream-v6-main-48800318131-1", "stream-v6-main-48802103242-1", "stream-v6-main-48803915680-1", "stream-v6-main-48805730816-1", "stream-v6-main-48807575732-1", "stream-v6-main-48809618033-1", "stream-v6-main-48821050186-1", "stream-v6-main-48832395507-1", "stream-v6-main-48843524550-1", "stream-v6-main-48854501626-1", "stream-v6-main-48865176073-1", "stream-v6-main-48875640375-1", "stream-v6-main-48885662634-1", "stream-v6-main-48894885407-1", "stream-v6-main-48910489770-1", "stream-v6-main-48913850333-1", "stream-v6-main-48917040924-1", "stream-v6-main-48920135258-1", "stream-v6-main-48923094306-1", "stream-v6-main-48925999489-1", "stream-v6-main-48928797583-1", "stream-v6-main-48931594562-1", "stream-v6-main-48934333580-1", "stream-v6-main-48937050603-1", "stream-v6-main-48939719808-1", "stream-v6-main-48942401532-1", "stream-v6-main-48945095522-1", "stream-v6-main-48947777356-1", "stream-v6-main-48950403720-1", "stream-v6-main-48953089896-1", "stream-v6-main-48955721739-1", "stream-v6-main-48956624680-1", "stream-v6-main-48957538120-1", "stream-v6-main-48958466902-1", "stream-v6-main-48959379483-1", "stream-v6-main-48960276171-1", "stream-v6-main-48961175927-1", "stream-v6-main-48962086873-1", "stream-v6-main-48963015271-1", "stream-v6-main-48963923666-1", "stream-v6-main-48964815792-1", "stream-v6-main-48965706882-1", "stream-v6-main-48966623547-1", "stream-v6-main-48967543267-1", "stream-v6-main-48968463798-1", "stream-v6-main-48969380189-1", "stream-v6-main-48970274559-1", "stream-v6-main-48971174290-1", "stream-v6-main-48972080978-1", "stream-v6-main-48972989879-1", "stream-v6-main-48973924482-1", "stream-v6-main-48974850423-1", "stream-v6-main-48975786645-1", "stream-v6-main-48976723986-1", "stream-v6-main-48977657439-1", "stream-v6-main-48978589614-1", "stream-v6-main-48979540250-1", "stream-v6-main-48980488595-1", "stream-v6-main-48981416780-1", "stream-v6-main-48982357130-1", "stream-v6-main-48983311222-1", "stream-v6-main-48984288489-1", "stream-v6-main-48985277499-1", "stream-v6-main-48986259114-1", "stream-v6-main-48987225965-1", "stream-v6-main-48988215900-1", "stream-v6-main-48989310221-1", "stream-v6-main-48995403572-1", "stream-v6-main-49001590209-1", "stream-v6-main-49007799706-1", "stream-v6-main-49013990204-1", "stream-v6-main-49020131575-1", "stream-v6-main-49026224979-1", "stream-v6-main-49032230133-1", "stream-v6-main-49038120171-1", "stream-v6-main-49049232112-1", "stream-v6-main-49051929124-1", "stream-v6-main-49054537685-1", "stream-v6-main-49057168320-1", "stream-v6-main-49059752022-1", "stream-v6-main-49062324302-1", "stream-v6-main-49064865745-1", "stream-v6-main-49067393668-1", "stream-v6-main-49069894421-1", "stream-v6-main-49072406465-1", "stream-v6-main-49074907027-1", "stream-v6-main-49077451276-1", "stream-v6-main-49080023228-1", "stream-v6-main-49082618038-1", "stream-v6-main-49085229152-1", "stream-v6-main-49087920209-1"]'
+          - batch: 470
+            keys: '["stream-v6-main-49090610101-1", "stream-v6-main-49091552332-1", "stream-v6-main-49092497692-1", "stream-v6-main-49093441330-1", "stream-v6-main-49094367059-1", "stream-v6-main-49095281569-1", "stream-v6-main-49096220205-1", "stream-v6-main-49097147939-1", "stream-v6-main-49098082987-1", "stream-v6-main-49099012866-1", "stream-v6-main-49099923098-1", "stream-v6-main-49100824986-1", "stream-v6-main-49101743676-1", "stream-v6-main-49102677834-1", "stream-v6-main-49103624507-1", "stream-v6-main-49104554071-1", "stream-v6-main-49105472512-1", "stream-v6-main-49106396087-1", "stream-v6-main-49107330717-1", "stream-v6-main-49108266297-1", "stream-v6-main-49109225029-1", "stream-v6-main-49110193451-1", "stream-v6-main-49111158628-1", "stream-v6-main-49112130823-1", "stream-v6-main-49113114285-1", "stream-v6-main-49114119828-1", "stream-v6-main-49115140210-1", "stream-v6-main-49116155004-1", "stream-v6-main-49117149065-1", "stream-v6-main-49118151662-1", "stream-v6-main-49119173435-1", "stream-v6-main-49120214090-1", "stream-v6-main-49121260241-1", "stream-v6-main-49122313794-1", "stream-v6-main-49123345892-1", "stream-v6-main-49124369509-1", "stream-v6-main-49125504750-1", "stream-v6-main-49131840686-1", "stream-v6-main-49138229553-1", "stream-v6-main-49144608491-1", "stream-v6-main-49150987335-1", "stream-v6-main-49157374419-1", "stream-v6-main-49163792514-1", "stream-v6-main-49176556327-1", "stream-v6-main-49189368480-1", "stream-v6-main-49196064659-1", "stream-v6-main-49202909828-1", "stream-v6-main-49209849278-1", "stream-v6-main-49216864310-1", "stream-v6-main-49224355287-1", "stream-v6-main-49232346557-1", "stream-v6-main-49240918114-1", "stream-v6-main-49250440851-1", "stream-v6-main-49252147799-1", "stream-v6-main-49253918856-1", "stream-v6-main-49255713287-1", "stream-v6-main-49257498503-1", "stream-v6-main-49259287594-1", "stream-v6-main-49261093687-1", "stream-v6-main-49262906990-1", "stream-v6-main-49264678271-1", "stream-v6-main-49266448063-1", "stream-v6-main-49268214117-1", "stream-v6-main-49269948139-1", "stream-v6-main-49271678603-1", "stream-v6-main-49273461244-1", "stream-v6-main-49275229966-1", "stream-v6-main-49276969178-1", "stream-v6-main-49278665103-1", "stream-v6-main-49280353868-1", "stream-v6-main-49282072535-1", "stream-v6-main-49283860111-1", "stream-v6-main-49285663514-1", "stream-v6-main-49287445725-1", "stream-v6-main-49289221093-1", "stream-v6-main-49291028018-1", "stream-v6-main-49292868263-1", "stream-v6-main-49294772872-1", "stream-v6-main-49296665204-1", "stream-v6-main-49298596343-1", "stream-v6-main-49300502537-1", "stream-v6-main-49302453924-1", "stream-v6-main-49304433215-1", "stream-v6-main-49306484361-1", "stream-v6-main-49308545695-1", "stream-v6-main-49310643897-1", "stream-v6-main-49312734485-1", "stream-v6-main-49314848453-1", "stream-v6-main-49317156811-1", "stream-v6-main-49330240494-1", "stream-v6-main-49343269727-1", "stream-v6-main-49355901527-1", "stream-v6-main-49368272135-1", "stream-v6-main-49380567207-1"]'
+          - batch: 564
+            keys: '["stream-v6-main-49392692169-1", "stream-v6-main-49404605810-1", "stream-v6-main-49415736650-1", "stream-v6-main-49435169237-1", "stream-v6-main-49443866102-1", "stream-v6-main-49452213813-1", "stream-v6-main-49460274401-1", "stream-v6-main-49468217929-1", "stream-v6-main-49476352172-1", "stream-v6-main-49484927193-1", "stream-v6-main-49494018918-1", "stream-v6-main-49503868289-1", "stream-v6-main-49505631019-1", "stream-v6-main-49507429890-1", "stream-v6-main-49509221240-1", "stream-v6-main-49511006169-1", "stream-v6-main-49512808043-1", "stream-v6-main-49514628023-1", "stream-v6-main-49516442834-1", "stream-v6-main-49518262721-1", "stream-v6-main-49520072048-1", "stream-v6-main-49521867686-1", "stream-v6-main-49523651501-1", "stream-v6-main-49525435507-1", "stream-v6-main-49527223219-1", "stream-v6-main-49528970685-1", "stream-v6-main-49530724349-1", "stream-v6-main-49532395898-1", "stream-v6-main-49534121892-1", "stream-v6-main-49535863452-1", "stream-v6-main-49537618914-1", "stream-v6-main-49539404668-1", "stream-v6-main-49541208795-1", "stream-v6-main-49543005271-1", "stream-v6-main-49544839262-1", "stream-v6-main-49546723321-1", "stream-v6-main-49548603157-1", "stream-v6-main-49550523759-1", "stream-v6-main-49552462954-1", "stream-v6-main-49554405254-1", "stream-v6-main-49556385207-1", "stream-v6-main-49558407342-1", "stream-v6-main-49560445787-1", "stream-v6-main-49562538506-1", "stream-v6-main-49564661324-1", "stream-v6-main-49566788749-1", "stream-v6-main-49568924233-1", "stream-v6-main-49571295610-1", "stream-v6-main-49584642394-1", "stream-v6-main-49597903246-1", "stream-v6-main-49610617607-1", "stream-v6-main-49622973460-1", "stream-v6-main-49635255441-1", "stream-v6-main-49647294647-1", "stream-v6-main-49659149566-1", "stream-v6-main-49670185023-1", "stream-v6-main-49689592002-1", "stream-v6-main-49698470718-1", "stream-v6-main-49707077741-1", "stream-v6-main-49715406541-1", "stream-v6-main-49723542083-1", "stream-v6-main-49731848330-1", "stream-v6-main-49740605841-1", "stream-v6-main-49749851874-1", "stream-v6-main-49759887079-1", "stream-v6-main-49761732530-1", "stream-v6-main-49763573050-1", "stream-v6-main-49765410439-1", "stream-v6-main-49767236628-1", "stream-v6-main-49769060489-1", "stream-v6-main-49770884151-1", "stream-v6-main-49772739254-1", "stream-v6-main-49774607025-1", "stream-v6-main-49776429990-1", "stream-v6-main-49778226155-1", "stream-v6-main-49780013178-1", "stream-v6-main-49781797074-1", "stream-v6-main-49783619054-1", "stream-v6-main-49785414023-1", "stream-v6-main-49787173967-1", "stream-v6-main-49788899576-1", "stream-v6-main-49790629615-1", "stream-v6-main-49792383524-1", "stream-v6-main-49794178607-1", "stream-v6-main-49796014613-1", "stream-v6-main-49797864190-1", "stream-v6-main-49799668156-1", "stream-v6-main-49801508385-1", "stream-v6-main-49803361627-1", "stream-v6-main-49805275776-1", "stream-v6-main-49807219784-1", "stream-v6-main-49809161851-1", "stream-v6-main-49811102629-1", "stream-v6-main-49813075462-1"]'
+          - batch: 658
+            keys: '["stream-v6-main-49815047912-1", "stream-v6-main-49817134186-1", "stream-v6-main-49819255387-1", "stream-v6-main-49821383280-1", "stream-v6-main-49823502600-1", "stream-v6-main-49825647940-1", "stream-v6-main-49828022925-1", "stream-v6-main-49841386590-1", "stream-v6-main-49854586615-1", "stream-v6-main-49867386886-1", "stream-v6-main-49880043949-1", "stream-v6-main-49892590873-1", "stream-v6-main-49904761232-1", "stream-v6-main-49916631066-1", "stream-v6-main-49927861005-1", "stream-v6-main-49937978560-1", "stream-v6-main-49947494003-1", "stream-v6-main-49956334436-1", "stream-v6-main-49964731034-1", "stream-v6-main-49972910032-1", "stream-v6-main-49980857390-1", "stream-v6-main-49989016116-1", "stream-v6-main-49997623244-1", "stream-v6-main-50006671618-1", "stream-v6-main-50016624280-1", "stream-v6-main-50018418400-1", "stream-v6-main-50020207865-1", "stream-v6-main-50021995666-1", "stream-v6-main-50023778129-1", "stream-v6-main-50025600372-1", "stream-v6-main-50027410759-1", "stream-v6-main-50029262996-1", "stream-v6-main-50031072493-1", "stream-v6-main-50032865367-1", "stream-v6-main-50034625592-1", "stream-v6-main-50036370126-1", "stream-v6-main-50038155530-1", "stream-v6-main-50039968998-1", "stream-v6-main-50041737856-1", "stream-v6-main-50043454415-1", "stream-v6-main-50045173372-1", "stream-v6-main-50046892098-1", "stream-v6-main-50048645891-1", "stream-v6-main-50050464254-1", "stream-v6-main-50052277001-1", "stream-v6-main-50054085190-1", "stream-v6-main-50055898749-1", "stream-v6-main-50057710633-1", "stream-v6-main-50059563497-1", "stream-v6-main-50061458722-1", "stream-v6-main-50063330126-1", "stream-v6-main-50065266137-1", "stream-v6-main-50067196146-1", "stream-v6-main-50069139911-1", "stream-v6-main-50071127672-1", "stream-v6-main-50073173556-1", "stream-v6-main-50075250768-1", "stream-v6-main-50077344439-1", "stream-v6-main-50079434517-1", "stream-v6-main-50081509602-1", "stream-v6-main-50083832674-1", "stream-v6-main-50096097842-1", "stream-v6-main-50109306797-1", "stream-v6-main-50121774309-1", "stream-v6-main-50133916167-1", "stream-v6-main-50145883864-1", "stream-v6-main-50157550556-1", "stream-v6-main-50168968977-1", "stream-v6-main-50179628629-1", "stream-v6-main-50189148619-1", "stream-v6-main-50198203023-1", "stream-v6-main-50206582224-1", "stream-v6-main-50207284223-1", "stream-v6-main-50212517483-1", "stream-v6-main-50214489937-1", "stream-v6-main-50217973629-1", "stream-v6-main-50219148211-1", "stream-v6-main-50222063557-1", "stream-v6-main-50226335002-1", "stream-v6-main-50229561141-1"]'
     steps:
-      - run: mkdir -p history data
+      - run: |
+          mkdir -p data history
+          cat > extract.cjs <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/'+process.argv[2]+'.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
       - uses: actions/cache/restore@v4
-        id: day0
+        if: ${{ fromJSON(matrix.keys)[0] }}
+        id: row0
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47110145869-1
-      - if: steps.day0.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47110145869-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[0] }}
+      - if: steps.row0.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[0] }}"
       - uses: actions/cache/restore@v4
-        id: day1
+        if: ${{ fromJSON(matrix.keys)[1] }}
+        id: row1
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47232909176-1
-      - if: steps.day1.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47232909176-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[1] }}
+      - if: steps.row1.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[1] }}"
       - uses: actions/cache/restore@v4
-        id: day2
+        if: ${{ fromJSON(matrix.keys)[2] }}
+        id: row2
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47451841899-1
-      - if: steps.day2.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47451841899-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[2] }}
+      - if: steps.row2.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[2] }}"
       - uses: actions/cache/restore@v4
-        id: day3
+        if: ${{ fromJSON(matrix.keys)[3] }}
+        id: row3
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47585913542-1
-      - if: steps.day3.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47585913542-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[3] }}
+      - if: steps.row3.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[3] }}"
       - uses: actions/cache/restore@v4
-        id: day4
+        if: ${{ fromJSON(matrix.keys)[4] }}
+        id: row4
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47720117745-1
-      - if: steps.day4.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47720117745-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[4] }}
+      - if: steps.row4.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[4] }}"
       - uses: actions/cache/restore@v4
-        id: day5
+        if: ${{ fromJSON(matrix.keys)[5] }}
+        id: row5
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-47950582919-1
-      - if: steps.day5.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-47950582919-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[5] }}
+      - if: steps.row5.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[5] }}"
       - uses: actions/cache/restore@v4
-        id: day6
+        if: ${{ fromJSON(matrix.keys)[6] }}
+        id: row6
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-48192861898-1
-      - if: steps.day6.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-48192861898-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[6] }}
+      - if: steps.row6.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[6] }}"
       - uses: actions/cache/restore@v4
-        id: day7
+        if: ${{ fromJSON(matrix.keys)[7] }}
+        id: row7
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-48436588777-1
-      - if: steps.day7.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-48436588777-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[7] }}
+      - if: steps.row7.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[7] }}"
       - uses: actions/cache/restore@v4
-        id: day8
+        if: ${{ fromJSON(matrix.keys)[8] }}
+        id: row8
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-48678478152-1
-      - if: steps.day8.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-48678478152-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[8] }}
+      - if: steps.row8.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[8] }}"
       - uses: actions/cache/restore@v4
-        id: day9
+        if: ${{ fromJSON(matrix.keys)[9] }}
+        id: row9
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-48903153800-1
-      - if: steps.day9.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-48903153800-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[9] }}
+      - if: steps.row9.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[9] }}"
       - uses: actions/cache/restore@v4
-        id: day10
+        if: ${{ fromJSON(matrix.keys)[10] }}
+        id: row10
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-49043754147-1
-      - if: steps.day10.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-49043754147-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[10] }}
+      - if: steps.row10.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[10] }}"
       - uses: actions/cache/restore@v4
-        id: day11
+        if: ${{ fromJSON(matrix.keys)[11] }}
+        id: row11
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-49182717853-1
-      - if: steps.day11.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-49182717853-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[11] }}
+      - if: steps.row11.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[11] }}"
       - uses: actions/cache/restore@v4
-        id: day12
+        if: ${{ fromJSON(matrix.keys)[12] }}
+        id: row12
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-49425799784-1
-      - if: steps.day12.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-49425799784-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[12] }}
+      - if: steps.row12.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[12] }}"
       - uses: actions/cache/restore@v4
-        id: day13
+        if: ${{ fromJSON(matrix.keys)[13] }}
+        id: row13
         with:
           path: |
             data/streams.json
             data/fetch-state.json
-          key: stream-v6-main-49680126120-1
-      - if: steps.day13.outputs.cache-hit == 'true'
-        run: |
-          node <<'NODE'
-          const s=require('./data/streams.json');
-          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
-          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
-          require('node:fs').writeFileSync('history/stream-v6-main-49680126120-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
-          NODE
+          key: ${{ fromJSON(matrix.keys)[13] }}
+      - if: steps.row13.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[13] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[14] }}
+        id: row14
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[14] }}
+      - if: steps.row14.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[14] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[15] }}
+        id: row15
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[15] }}
+      - if: steps.row15.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[15] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[16] }}
+        id: row16
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[16] }}
+      - if: steps.row16.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[16] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[17] }}
+        id: row17
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[17] }}
+      - if: steps.row17.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[17] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[18] }}
+        id: row18
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[18] }}
+      - if: steps.row18.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[18] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[19] }}
+        id: row19
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[19] }}
+      - if: steps.row19.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[19] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[20] }}
+        id: row20
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[20] }}
+      - if: steps.row20.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[20] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[21] }}
+        id: row21
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[21] }}
+      - if: steps.row21.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[21] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[22] }}
+        id: row22
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[22] }}
+      - if: steps.row22.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[22] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[23] }}
+        id: row23
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[23] }}
+      - if: steps.row23.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[23] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[24] }}
+        id: row24
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[24] }}
+      - if: steps.row24.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[24] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[25] }}
+        id: row25
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[25] }}
+      - if: steps.row25.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[25] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[26] }}
+        id: row26
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[26] }}
+      - if: steps.row26.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[26] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[27] }}
+        id: row27
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[27] }}
+      - if: steps.row27.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[27] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[28] }}
+        id: row28
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[28] }}
+      - if: steps.row28.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[28] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[29] }}
+        id: row29
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[29] }}
+      - if: steps.row29.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[29] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[30] }}
+        id: row30
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[30] }}
+      - if: steps.row30.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[30] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[31] }}
+        id: row31
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[31] }}
+      - if: steps.row31.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[31] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[32] }}
+        id: row32
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[32] }}
+      - if: steps.row32.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[32] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[33] }}
+        id: row33
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[33] }}
+      - if: steps.row33.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[33] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[34] }}
+        id: row34
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[34] }}
+      - if: steps.row34.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[34] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[35] }}
+        id: row35
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[35] }}
+      - if: steps.row35.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[35] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[36] }}
+        id: row36
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[36] }}
+      - if: steps.row36.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[36] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[37] }}
+        id: row37
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[37] }}
+      - if: steps.row37.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[37] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[38] }}
+        id: row38
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[38] }}
+      - if: steps.row38.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[38] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[39] }}
+        id: row39
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[39] }}
+      - if: steps.row39.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[39] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[40] }}
+        id: row40
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[40] }}
+      - if: steps.row40.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[40] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[41] }}
+        id: row41
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[41] }}
+      - if: steps.row41.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[41] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[42] }}
+        id: row42
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[42] }}
+      - if: steps.row42.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[42] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[43] }}
+        id: row43
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[43] }}
+      - if: steps.row43.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[43] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[44] }}
+        id: row44
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[44] }}
+      - if: steps.row44.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[44] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[45] }}
+        id: row45
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[45] }}
+      - if: steps.row45.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[45] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[46] }}
+        id: row46
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[46] }}
+      - if: steps.row46.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[46] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[47] }}
+        id: row47
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[47] }}
+      - if: steps.row47.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[47] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[48] }}
+        id: row48
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[48] }}
+      - if: steps.row48.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[48] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[49] }}
+        id: row49
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[49] }}
+      - if: steps.row49.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[49] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[50] }}
+        id: row50
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[50] }}
+      - if: steps.row50.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[50] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[51] }}
+        id: row51
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[51] }}
+      - if: steps.row51.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[51] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[52] }}
+        id: row52
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[52] }}
+      - if: steps.row52.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[52] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[53] }}
+        id: row53
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[53] }}
+      - if: steps.row53.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[53] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[54] }}
+        id: row54
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[54] }}
+      - if: steps.row54.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[54] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[55] }}
+        id: row55
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[55] }}
+      - if: steps.row55.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[55] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[56] }}
+        id: row56
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[56] }}
+      - if: steps.row56.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[56] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[57] }}
+        id: row57
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[57] }}
+      - if: steps.row57.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[57] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[58] }}
+        id: row58
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[58] }}
+      - if: steps.row58.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[58] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[59] }}
+        id: row59
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[59] }}
+      - if: steps.row59.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[59] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[60] }}
+        id: row60
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[60] }}
+      - if: steps.row60.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[60] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[61] }}
+        id: row61
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[61] }}
+      - if: steps.row61.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[61] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[62] }}
+        id: row62
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[62] }}
+      - if: steps.row62.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[62] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[63] }}
+        id: row63
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[63] }}
+      - if: steps.row63.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[63] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[64] }}
+        id: row64
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[64] }}
+      - if: steps.row64.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[64] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[65] }}
+        id: row65
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[65] }}
+      - if: steps.row65.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[65] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[66] }}
+        id: row66
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[66] }}
+      - if: steps.row66.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[66] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[67] }}
+        id: row67
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[67] }}
+      - if: steps.row67.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[67] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[68] }}
+        id: row68
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[68] }}
+      - if: steps.row68.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[68] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[69] }}
+        id: row69
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[69] }}
+      - if: steps.row69.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[69] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[70] }}
+        id: row70
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[70] }}
+      - if: steps.row70.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[70] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[71] }}
+        id: row71
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[71] }}
+      - if: steps.row71.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[71] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[72] }}
+        id: row72
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[72] }}
+      - if: steps.row72.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[72] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[73] }}
+        id: row73
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[73] }}
+      - if: steps.row73.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[73] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[74] }}
+        id: row74
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[74] }}
+      - if: steps.row74.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[74] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[75] }}
+        id: row75
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[75] }}
+      - if: steps.row75.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[75] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[76] }}
+        id: row76
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[76] }}
+      - if: steps.row76.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[76] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[77] }}
+        id: row77
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[77] }}
+      - if: steps.row77.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[77] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[78] }}
+        id: row78
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[78] }}
+      - if: steps.row78.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[78] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[79] }}
+        id: row79
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[79] }}
+      - if: steps.row79.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[79] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[80] }}
+        id: row80
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[80] }}
+      - if: steps.row80.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[80] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[81] }}
+        id: row81
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[81] }}
+      - if: steps.row81.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[81] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[82] }}
+        id: row82
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[82] }}
+      - if: steps.row82.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[82] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[83] }}
+        id: row83
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[83] }}
+      - if: steps.row83.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[83] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[84] }}
+        id: row84
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[84] }}
+      - if: steps.row84.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[84] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[85] }}
+        id: row85
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[85] }}
+      - if: steps.row85.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[85] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[86] }}
+        id: row86
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[86] }}
+      - if: steps.row86.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[86] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[87] }}
+        id: row87
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[87] }}
+      - if: steps.row87.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[87] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[88] }}
+        id: row88
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[88] }}
+      - if: steps.row88.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[88] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[89] }}
+        id: row89
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[89] }}
+      - if: steps.row89.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[89] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[90] }}
+        id: row90
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[90] }}
+      - if: steps.row90.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[90] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[91] }}
+        id: row91
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[91] }}
+      - if: steps.row91.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[91] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[92] }}
+        id: row92
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[92] }}
+      - if: steps.row92.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[92] }}"
+      - uses: actions/cache/restore@v4
+        if: ${{ fromJSON(matrix.keys)[93] }}
+        id: row93
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: ${{ fromJSON(matrix.keys)[93] }}
+      - if: steps.row93.outputs.cache-hit == 'true'
+        run: node extract.cjs "${{ fromJSON(matrix.keys)[93] }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: stage35-history
+          name: stage35-history-${{ matrix.batch }}
           path: history/*.json
           retention-days: 1
           if-no-files-found: error
