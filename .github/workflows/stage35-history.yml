@@ -1,0 +1,229 @@
+name: Stage 35 snapshot history
+on:
+  push:
+    branches: [codex/stage35-recovery]
+    paths: ['.github/workflows/stage35-history.yml']
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - run: mkdir -p history data
+      - uses: actions/cache/restore@v4
+        id: day0
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47110145869-1
+      - if: steps.day0.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47110145869-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day1
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47232909176-1
+      - if: steps.day1.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47232909176-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day2
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47451841899-1
+      - if: steps.day2.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47451841899-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day3
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47585913542-1
+      - if: steps.day3.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47585913542-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day4
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47720117745-1
+      - if: steps.day4.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47720117745-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day5
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-47950582919-1
+      - if: steps.day5.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-47950582919-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day6
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-48192861898-1
+      - if: steps.day6.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-48192861898-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day7
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-48436588777-1
+      - if: steps.day7.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-48436588777-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day8
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-48678478152-1
+      - if: steps.day8.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-48678478152-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day9
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-48903153800-1
+      - if: steps.day9.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-48903153800-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day10
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-49043754147-1
+      - if: steps.day10.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-49043754147-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day11
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-49182717853-1
+      - if: steps.day11.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-49182717853-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day12
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-49425799784-1
+      - if: steps.day12.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-49425799784-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/cache/restore@v4
+        id: day13
+        with:
+          path: |
+            data/streams.json
+            data/fetch-state.json
+          key: stream-v6-main-49680126120-1
+      - if: steps.day13.outputs.cache-hit == 'true'
+        run: |
+          node <<'NODE'
+          const s=require('./data/streams.json');
+          const fields=['id','channel_id','source_channel_id','title','starts_at','ends_at','fetched_at','url','status'];
+          const streams=s.streams.map(row=>Object.fromEntries(fields.map(k=>[k,row[k]])));
+          require('node:fs').writeFileSync('history/stream-v6-main-49680126120-1.json',JSON.stringify({generated_at:s.generated_at,streams}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage35-history
+          path: history/*.json
+          retention-days: 1
+          if-no-files-found: error
