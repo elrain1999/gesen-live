@@ -60,7 +60,10 @@
       const c = byId.get(s?.channel_id);
       const key = `${c?.platform}:${s?.id}`;
       if (!c || typeof s.id !== 'string' || !s.id || seen.has(key) || !['live','upcoming','archive'].includes(s.status) || !safeUrl(s.url,c.platform) || typeof s.title !== 'string' || !Number.isFinite(Date.parse(s.starts_at)) || !Number.isFinite(Date.parse(s.fetched_at))) return false;
-      if (now-Date.parse(s.fetched_at)>86400000 || Date.parse(s.fetched_at)>now+300000) return false;
+      const fetched = Date.parse(s.fetched_at);
+      if (fetched>now+300000) return false;
+      // Recent uploads may rotate out long before the archive window closes.
+      if (s.status!=='archive' && now-fetched>86400000) return false;
       if (s.status==='archive' && now-Date.parse(s.starts_at)>30*86400000) return false;
       if (s.status==='live' && !keepUnconfirmedLive && now-Date.parse(s.fetched_at)>=liveMaxAge) return false;
       if (s.status==='upcoming' && Date.parse(s.ends_at || s.starts_at)<now) return false;

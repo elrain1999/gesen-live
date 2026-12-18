@@ -101,7 +101,11 @@ test('published period wording matches the existing archive/expiry logic; future
   assert.equal(M.streams({streams:[archive(at-30*day)]},registered,at).length,1);
   assert.equal(M.streams({streams:[archive(at-30*day-1)]},registered,at).length,0);
   assert.equal(M.streams({streams:[stream(channel,{status:'upcoming',starts_at:new Date(at+15*day).toISOString()})]},registered,at).length,1);
-  assert.equal(M.streams({streams:[archive(at-day)]},registered,at+day+1).length,0);
+  assert.equal(M.streams({streams:[archive(at-day)]},registered,at+day+1).length,1);
+  const future=stream(channel,{status:'upcoming',starts_at:new Date(at+7*day).toISOString()});
+  assert.equal(M.streams({streams:[future]},registered,at+day).length,1);
+  assert.equal(M.streams({streams:[future]},registered,at+day+1).length,0);
+  assert.equal(M.streams({streams:[archive(at-day)]},registered,at-300001).length,0);
   const about=fs.readFileSync('dist/about.html','utf8');
   assert.match(about,/00:00〜17:59：毎時05分（60分間隔）/);assert.match(about,/18:00〜23:59：毎時05分・15分・25分・35分・45分・55分（10分間隔）/);assert.match(about,/土曜日・日曜日の10:00〜17:59.*毎時05分・35分（30分間隔）/);assert.match(about,/配信開始から過去30日/);assert.doesNotMatch(about,/14日/);
 });
