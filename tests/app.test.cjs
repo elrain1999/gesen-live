@@ -118,6 +118,9 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.deepEqual(names('sporan'),['Honkan Ssl','よこ卯']);
   assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN']);
   assert.deepEqual(names('big-one').map(name=>name.slice(-1)),['1','2','3','4','5']);
+  for (const tag of ['SFIII3rd','SFⅢ3rd']) {
+    assert.deepEqual(M.classify('【'+tag+'】新宿スポラン 水曜日配信【20261216】'),['third']);
+  }
   const matches=source.channels.filter(c=>c.youtube_handle==='@よこう-m8g');
   assert.equal(matches.length,1);
   assert.equal(matches[0].channel_url,'https://www.youtube.com/@よこう-m8g');
