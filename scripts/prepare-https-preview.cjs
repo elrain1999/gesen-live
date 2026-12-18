@@ -16,7 +16,7 @@ execFileSync(process.execPath,['scripts/export-preview.cjs'],{stdio:'inherit'});
 let html=fs.readFileSync('artifacts/youtube-preview.html','utf8');
 // Inline scripts are authorized by content hash; data never becomes executable markup.
 const hashes=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");
-const csp="default-src 'none'; script-src "+hashes.join(' ')+"; style-src 'unsafe-inline'; img-src https://i.ytimg.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const csp="default-src 'none'; script-src "+hashes.join(' ')+"; style-src 'unsafe-inline'; img-src https://i.ytimg.com https://static-cdn.jtvnw.net; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 html=html.replace('<head>','<head><meta http-equiv="Content-Security-Policy" content="'+csp+'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">');
 // Fail closed on credential patterns or any configured credential value. Never print matches.
 const patterns=[/AIza[\w-]{20,}/,/\b(?:gh[pousr]_[\w]{20,}|github_pat_[\w]{20,})\b/,/-----BEGIN [\w ]*PRIVATE KEY-----/,/Bearer\s+[\w.-]{20,}/i];

@@ -4,6 +4,9 @@
   "providers": {
     "YouTube": {
       "status": "not_configured"
+    },
+    "Twitch": {
+      "status": "frozen"
     }
   },
   "checks": [],

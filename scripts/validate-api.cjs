@@ -3,7 +3,7 @@ const path=require('node:path');
 const {main,atomicWrite}=require('./update.cjs');
 const M=require('../dist/model.js');
 function report(snapshot,registered){
-  const channels=M.activeChannels(registered).map(c=>{
+  const channels=M.youtubeChannels(registered).map(c=>{
     const resolution=snapshot.resolutions?.find(r=>r.channel_id===c.record_id);
     const results=['live','upcoming','archive'].map(kind=>{
       const check=snapshot.checks.find(x=>x.channel_id===c.record_id&&x.kind===kind)||{status:'not_checked'};

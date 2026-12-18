@@ -29,3 +29,17 @@
 関連変更のmainマージで **Deploy scheduler Worker** が自動実行されます。既存Secretを保持し、配備後にCron3本を検証します。PR作成だけでは本番設定は変わりません。配備失敗時は同ワークフローをmainから手動再実行し、必要なら **Collect broadcast snapshot** の手動実行（cloudflare入力はオフ）で復旧します。
 
 GitHub cronの代替自動起動はありません。Worker・PATの障害時は自動更新が止まるため、配備成功と自然起動を確認してください。
+
+## Twitchライブ
+
+YouTube収集後の独立ステップだけが Repository Secrets の `TWITCH_CLIENT_ID` と `TWITCH_CLIENT_SECRET` を参照する。OAuth Client Credentials でアプリトークンを取得し、クライアント固有の鍵でAES-256-GCM暗号化した状態だけを非公開の収集用 fetch-state.json に保存する。キャッシュ消失、認証情報の変更、期限まで5分未満、401・403の場合は再利用しない。ログは件数と処理結果のみ。公開ファイルに認証値を出力しない。
+
+台帳で数値IDを確認した8件を [Get Streams](https://dev.twitch.tv/docs/api/reference/streams#get-streams) の user_id で一括指定する。収集枠あたり通常1回、トークン発行時だけOAuthが1回増える。再利用・スキップ枠では呼び出さない。配信0件は正常。429または残枠0で Ratelimit-Reset・Retry-After を尊重し、同一枠内では再試行しない。認証失敗時にも待機する。障害時はTwitchの状態を未確認とし、YouTubeの取得結果・検索予約・再利用判定を維持する。
+
+コーハツ1・2・3・5・6はやまぞーと同一グループ。大山ニュートンはゲーム ニュートンGAME-NEWTON、ファンタジスタ岡山はジスタチャンネルと統合。sab1nuk1はゲームセンター富士見台ワイワイと同じ「富士見台ワイワイ」に分類。Multi Live、予定、アーカイブ復元はYouTube専用。
+
+### 今回は取得しない項目
+
+- [Get Channel Stream Schedule](https://dev.twitch.tv/docs/api/reference/schedule#get-channel-stream-schedule) は broadcaster_id ごとに1回、8件で最低8回。未登録、休暇、キャンセル、繰り返し予定を考慮する。各枠に配信動画IDが確定しているとは限らない。
+- [Get Videos](https://dev.twitch.tv/docs/api/reference/videos#get-videos) は user_id と type=archive で8件につき最低8回。ページ送りは別途必要。[保存期間・公開条件](https://help.twitch.tv/s/article/video-on-demand) はアカウントや設定に依存し、30日間を保証できない。
+- 将来VODを扱う場合は公開中の動画IDと stream_id を紐付ける。掲載前に公開状態を確認し、公開一覧から消えた候補は再確認まで隠す。ページ外と削除を区別し、既知の動画IDは最大100件ずつの一括照会で再検証する。再確認失敗時に古いリンクを出し続けない。これらの追加照会は未実装。

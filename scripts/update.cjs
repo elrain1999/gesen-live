@@ -3,7 +3,7 @@ const path=require('node:path');
 const M=require('../dist/model.js');
 const {restore}=require('./recover-archives.cjs');
 const {failure}=require('./providers/http.cjs');
-// Twitch is frozen: do not import, authenticate, collect, or probe its adapter.
+// Twitch runs in a separate step with its own credentials.
 const providers={YouTube:require('./providers/youtube.cjs')};
 function merge(previous,result,registered,now){
   const successful=new Set(result.checks.filter(c=>['ok','not_available','channel_unavailable'].includes(c.status)&&c.coverage!=='recent_uploads').map(c=>c.channel_id+':'+c.kind));
@@ -25,7 +25,7 @@ async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Dat
   const registered=M.channels(registry);
   let previous={streams:[]};try{previous=JSON.parse(fs.readFileSync(path.join(dataDir,'streams.json')));if(!Array.isArray(previous.streams))throw Error();}catch{console.error('SNAPSHOT_MISSING_OR_INVALID: starting without cache');previous={streams:[]};}
   if(Date.parse(previous.generated_at)>Date.parse(now)||Date.parse(previous.last_success_at)>Date.parse(now))throw Error('SNAPSHOT_ROLLBACK_REFUSED');
-  previous.streams=M.streams(previous,registered,Date.parse(now),{keepUnconfirmedLive:true}).map(({game,stale,channel,...s})=>s);
+  previous.streams=M.streams(previous,M.youtubeChannels(registered),Date.parse(now),{keepUnconfirmedLive:true}).map(({game,stale,channel,...s})=>s);
   let state={};try{const cached=JSON.parse(fs.readFileSync(path.join(dataDir,'fetch-state.json')));if(cached&&typeof cached==='object'&&!Array.isArray(cached))state=cached;}catch{}
   const result={schema_version:1,generated_at:now,streams:[],checks:[],providers:{},resolutions:[],telemetry:{}};
   for(const [name,provider] of Object.entries(collectors)){
@@ -60,7 +60,7 @@ async function main({dataDir=process.env.RETRO_RING_DATA_DIR||'data',now=new Dat
   const previousSuccess=previous.last_success_at||
     (previous.streams.some(s=>s.fetched_at===previous.generated_at)?previous.generated_at:null);
   result.last_success_at=result.checks.some(c=>['ok','partial'].includes(c.status)||(c.observed||0)>0)?now:previousSuccess;
-  result.providers.Twitch={status:'frozen',message:'Twitchは開発・取得・表示を凍結中です'};
+  result.providers.Twitch={status:'not_configured'};
   // Each file is replaced atomically; never overwrite a good snapshot with a partial write.
   atomicWrite(path.join(dataDir,'fetch-state.json'),state);
   atomicWrite(path.join(dataDir,'streams.json'),result);

@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');const os=require('node:os');const path=require('node:path');
-const Y=require('../scripts/providers/youtube.cjs'),T=require('../scripts/providers/twitch.cjs');
+const Y=require('../scripts/providers/youtube.cjs');
 const {merge,main}=require('../scripts/update.cjs');
 const {request}=require('../scripts/providers/http.cjs');
 const {report}=require('../scripts/validate-api.cjs');
@@ -86,21 +86,6 @@ test('YouTube fixed ID is resolved only by exact official handle match and sourc
 test('YouTube authentication failure blocks additional calls and remains distinct from channel absence',async()=>{
  let calls=0;const r=await Y.collect([yt,{...yt,record_id:'second'}],{key:'private',now,fetcher:async()=>{calls++;return reply({error:{errors:[{reason:'keyInvalid'}]}},400);}});
  assert.equal(calls,1);assert.ok(r.checks.every(c=>c.category==='auth'));assert.doesNotMatch(JSON.stringify(r),/private/);
-});
-test('Twitch rate limit stops further calls, persists reset, and preserves old streams',{skip:'Twitch全面凍結'},async()=>{
- let calls=0;
- const fetcher=async url=>{calls++;const route=new URL(url).pathname.split('/').pop();if(route==='token')return reply({access_token:'hidden'});if(route==='users')return reply({data:[{id:'1',login:tw.twitch_login}]});return reply({},429,{'retry-after':'3600'});};
- const r=await T.collect([tw],{clientId:'client',clientSecret:'secret',now,fetcher});assert.equal(calls,3);assert.ok(r.checks.every(x=>x.category==='rate_limit'));assert.ok(r.state.retry_after);
- let retried=0;await T.collect([tw],{clientId:'client',clientSecret:'secret',state:r.state,now,fetcher:()=>{retried++;throw Error();}});assert.equal(retried,0);
- const old={...stream(tw),url:tw.channel_url};assert.equal(merge([old],r,[tw],now).length,1);assert.doesNotMatch(JSON.stringify(r),/hidden|secret/);
-});
-test('Twitch OAuth rejection is an auth failure and not a channel problem',{skip:'Twitch全面凍結'},async()=>{
- await assert.rejects(T.collect([tw],{clientId:'x',clientSecret:'secret',fetcher:async()=>reply({message:'secret'},400)}),e=>e.category==='auth'&&!e.message.includes('secret'));
-});
-test('Twitch user missing is channel unavailable; missing schedule differs from API failure',{skip:'Twitch全面凍結'},async()=>{
- const r=await T.collect([tw],{clientId:'x',clientSecret:'y',now,fetcher:async url=>new URL(url).pathname.endsWith('/token')?reply({access_token:'t'}):reply({data:[]})});
- assert.ok(r.checks.every(c=>c.status==='channel_unavailable'));
- assert.equal(merge([{...stream(tw),url:tw.channel_url}],r,[tw],now).length,0);
 });
 test('update uses isolated data directory, handles corrupt cache and records every approval without auth',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'retro-ring-'));

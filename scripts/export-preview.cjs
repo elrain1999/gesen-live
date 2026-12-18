@@ -14,4 +14,4 @@ const about=fs.readFileSync('dist/about.html','utf8').match(/<main class="about"
 html=html.replace('href="about.html"','href="#about"').replace('</main>',()=>'</main><main class="about" id="offline-about" tabindex="-1" hidden>'+about.replace('href="index.html"','href="#"')+'</main>');
 html=html.replace('</body>',()=>`<script>${inline(fs.readFileSync('dist/model.js','utf8'))}</script><script>${inline(fs.readFileSync('dist/data.js','utf8'))}</script><script>window.RETRO_RING_OFFLINE_SNAPSHOT=${safeJson};</script><script>${inline(fs.readFileSync('dist/app.js','utf8'))}</script></body>`);
 fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync(path.join('artifacts','youtube-preview.html'),html);
-console.log(`Exported private file preview: ${result.visible_now.total} real records, ${result.input_channels} YouTube channels`);
+console.log(`Exported private file preview: ${result.visible_now.total} real records, ${result.input_channels} YouTube channels and approved Twitch live sources`);

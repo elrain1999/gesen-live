@@ -7,7 +7,7 @@ const {audit:makeAudit}=require('../scripts/audit-snapshot.cjs');
 const {production}=require('./helpers.cjs');
 const {merge}=require('../scripts/update.cjs');
 const M=require('../dist/model.js');
-const registry=production(),channels=M.activeChannels(M.channels(registry));
+const registry=production(),channels=M.youtubeChannels(M.channels(registry));
 const now='2026-11-26T09:04:00.000Z';
 const jobs={collect:'success',deploy:'success'},reservation={reason:'reserved'};
 function evidence({failedChannels=0,records=true}={}){

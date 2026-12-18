@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,69);
+  assert.equal(registered.length,70);
   assert.equal(registered.filter(c=>c.platform==='YouTube').length,58);
-  assert.equal(registered.filter(c=>c.platform==='Twitch').length,11);
+  assert.equal(registered.filter(c=>c.platform==='Twitch').length,12);
   assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,10);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,69);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,70);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -20,7 +20,7 @@ test('generated data contains only production display and identity fields',()=>{
   const context={window:{}};vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),context);
   const generated=JSON.parse(JSON.stringify(context.window.CHANNEL_DATA));
   assert.deepEqual(generated.channels.map(c=>c.record_id),M.activeChannels(registered).map(c=>c.record_id));
-  const publicKeys=['record_id','status','platform','display_name','channel_url','youtube_handle','youtube_channel_id'];
+  const publicKeys=['record_id','status','platform','display_name','channel_url','youtube_handle','youtube_channel_id','twitch_user_id','twitch_login'];
   assert.deepEqual(generated.channels,M.activeChannels(registered).map(c=>Object.fromEntries(publicKeys.map(k=>[k,c[k]]))));
   assert.doesNotMatch(fs.readFileSync('dist/index.html','utf8'),/SAMPLE_DATA|サンプルデータ/);
 });
@@ -123,7 +123,10 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN','Matsu_YS','当て身投げに惚れた男','PJぴーじぇー']);
   assert.deepEqual(names('port24'),['Port24 Yagoto','スパ2xポート24浜松']);
   assert.deepEqual(names('robot'),['Video Games Robot ビデオゲームミュージアム ロボット 深谷店','good-san']);
-  assert.deepEqual(names('kohatsu'),['やまぞー']);
+  assert.deepEqual(names('kohatsu'),['やまぞー','コーハツ 第1配信','コーハツ 第2配信','コーハツ 第3配信','コーハツ 第5配信','コーハツ 第6配信']);
+  assert.deepEqual(names('newton'),['ゲーム ニュートンGAME-NEWTON','大山ニュートン']);
+  assert.deepEqual(names('fantasista'),['ジスタチャンネル','ファンタジスタ岡山']);
+  assert.deepEqual(names('waiwai'),['ゲームセンター富士見台ワイワイ','sab1nuk1']);
   assert.deepEqual(names('ace'),['玄']);
   assert.deepEqual(names('ikebukuro-gigo'),['立花〈RICCA〉']);
   assert.ok(!members.includes('CH-27-000020') && !members.includes('OVR-0014'));

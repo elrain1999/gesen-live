@@ -1,5 +1,5 @@
 # ゲーセン対戦台LIVE
-レトロ格闘ゲームの承認済みYouTube 57チャンネルについて、ライブ・配信予定・アーカイブを表示します。ゲームと配信状態を複数選択できます。Twitch 11件は登録情報とアダプターを保持し、取得・表示・認証を停止しています。
+YouTube 58チャンネルのライブ・配信予定・アーカイブと、Twitch 8チャンネルのライブを一覧表示します。ゲームと配信状態を複数選択できます。
 
 ## ローカルで確認
 Node.js 22で `npm run build`、`npm test` を実行し、`python3 -m http.server 8000 --directory dist` で開きます。PlaywrightとChromiumがある環境では `npm run test:browser` でスマートフォン幅を検証できます。
