@@ -8,20 +8,45 @@
   const scope=document.querySelector('.scope');
   if(scope){
     const buttons=[...scope.querySelectorAll('button')];
-    function show(value) {
+    const maps=[...document.querySelectorAll('[data-map]')];
+    const places=document.getElementById('places');
+    function show() {
+      const query=new URLSearchParams(location.search);
+      const value=buttons.find(b=>b.dataset.scope===query.get('region'))?.dataset.scope||'全国';
+      const current=maps.find(m=>m.dataset.map===value)||maps[0];
+      for(const map of maps)map.hidden=map!==current;
       for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.scope===value));
-      for(const section of document.querySelectorAll('#places section')){
+      const near=location.hash.slice(1);
+      const selected=[...current.querySelectorAll('.pin')].find(a=>a.hash==='#'+near);
+      for(const cluster of document.querySelectorAll('.near')){
+        cluster.classList.toggle('selected',Boolean(selected)&&cluster.id===near);
+      }
+      places.hidden=Boolean(selected);
+      for(const section of places.querySelectorAll('section')){
         const r=section.dataset.region;
         section.hidden=value==='全国'?['海外','コミュニティ'].includes(r):r!==value;
       }
     }
+    function choose(region,hash=''){
+      const url=new URL(location.href);
+      url.hash=hash;
+      url.searchParams.set('region',region);
+      history.pushState(null,'',url);
+      show();
+    }
     scope.hidden=false;
-    show(buttons.find(b=>b.dataset.scope===params.get('region'))?.dataset.scope||'全国');
-    for(const button of buttons)button.onclick=()=>{
-      params.set('region',button.dataset.scope);
-      save();
-      show(button.dataset.scope);
-    };
+    show();
+    window.addEventListener('popstate',show);
+    for(const button of buttons)button.onclick=()=>choose(button.dataset.scope);
+    for(const pin of document.querySelectorAll('.pin[href^="#"]')){
+      pin.onclick=event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        const zoom=pin.dataset.zoom;
+        choose(zoom||pin.closest('[data-map]').dataset.map,zoom?'':pin.hash);
+        if(zoom)scope.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+    }
     return;
   }
 

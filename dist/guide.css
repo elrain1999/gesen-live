@@ -35,15 +35,13 @@ output { display:block; margin:8px 0 }
 .columns { font-size:.8rem; padding-block:6px; border-bottom:1px solid var(--line) }
 .schedule li small { grid-column:1/-1; padding-top:3px }
 .schedule li span:last-of-type { font-variant-numeric:tabular-nums }
-.map { position:relative; max-width:520px; margin:14px auto; background:radial-gradient(ellipse at center,#253934,#142120); border-radius:16px; border:1px solid var(--line) }
+.map { position:relative; overflow:hidden; max-width:520px; margin:14px auto; background:radial-gradient(ellipse at center,#253934,#142120); border-radius:16px; border:1px solid var(--line) }
 .map svg { width:100%; display:block }
-.map-key { position:absolute; left:5%; top:6%; font-weight:700 }
-.map-key small { font-weight:400 }
 .pin { white-space:nowrap; position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; gap:3px; min-height:40px; font-size:.86rem; font-weight:700; text-decoration:none; color:#13201d; padding:0 6px; border-radius:12px; background:var(--accent); box-shadow:0 2px 8px #08100d80 }
 .pin b { background:#243920; color:var(--accent); padding:0 4px; border-radius:5px; font-size:.75rem }
 .pin:hover,.pin:focus { background:white }
 .near { display:none }
-.near:target { display:block; border:1px solid var(--accent); border-radius:12px; padding:12px }
+.scope[hidden] ~ .near:target, .near.selected { display:block; border:1px solid var(--accent); border-radius:12px; padding:12px }
 .near h2 { margin-top:0 }
 .place { display:flex; align-items:center; gap:8px; justify-content:space-between; border-bottom:1px solid var(--line) }
 .place a { padding:12px 0; flex:1 }

@@ -20,6 +20,32 @@ const pins = [
   ['熊本',48,326,130.72,32.8,'s34'],
   ['那覇',308,307,null,null,'s40']
 ];
+const outlines = require('../data/regions.json');
+// Same viewBox as the national map. Coordinates are area markers, not entrances.
+// Natural Earth clipped at (west, north), 200 px/degree longitude, 245 latitude.
+const regions = [
+  {label:'関東',scope:'関東',land:outlines.kanto,west:138.86,north:36.41,points:[
+    ['深谷',59,33,139.30,36.18,'s5'],
+    ['南浦和',172,56,139.67,35.85,'s4'],
+    ['土浦',302,40,140.20,36.08,'s15'],
+    ['立川',47,132,139.41,35.70,'s12'],
+    ['練馬・板橋',75,84,139.63,35.75,'s10 s8'],
+    ['池袋・新宿',81,230,139.70,35.71,'s14 s38 s13'],
+    ['高円寺',49,179,139.65,35.71,'P37-cube'],
+    ['西日暮里',248,114,139.77,35.73,'s7'],
+    ['秋葉原',225,219,139.77,35.70,'s11'],
+    ['津田沼',303,179,140.02,35.69,'s6'],
+    ['横浜',101,286,139.62,35.44,'s16']
+  ]},
+  {label:'近畿',scope:'関西',land:outlines.kinki,west:134.815,north:35.52,points:[
+    ['彦根',288,34,136.26,35.26,'s26'],
+    ['湖南',301,172,136.12,34.98,'s27'],
+    ['神戸',59,154,135.21,34.70,'s31 s32'],
+    ['南森町',148,152,135.51,34.70,'s29'],
+    ['難波',220,239,135.50,34.66,'s28 P37-axe'],
+    ['岸和田',104,300,135.38,34.46,'s30']
+  ]}
+];
 const prefectures='北海道 青森県 宮城県 山形県 茨城県 栃木県 埼玉県 千葉県 東京都 神奈川県 新潟県 石川県 静岡県 愛知県 滋賀県 大阪府 兵庫県 岡山県 徳島県 香川県 福岡県 熊本県 沖縄県'.split(' ');
 function region(area) {
   if (['東京都','埼玉県','神奈川県','千葉県','茨城県'].includes(area)) return '関東';
@@ -31,29 +57,36 @@ function directory(venues,venueLink,escape) {
   const domestic = venues.filter(v=>prefectures.includes(v.area) && !/個人|コミュニティ/.test(v.status));
   assert.deepEqual(pins.flatMap(p=>p[5].split(' ')).sort(), domestic.map(v=>v.id).sort());
   const tile = v => '<div class="place">'+venueLink(v)+(v.id==='s8'?'<small>'+escape(v.status)+'</small>':'')+'</div>';
-  const targets=[], clusters=[], leaders=[];
-  for (const [label,x,y,lon,lat,ids] of pins) {
-    const group=ids.split(' ').map(id=>byId.get(id));
-    const id='near-'+group[0].id;
-    const multiple=group.length>1;
-    const px=lon?Math.round((lon-128)*18):308, py=lat?Math.round((46-lat)*22):278;
-    leaders.push(`<path d="M${x} ${y}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="3"/>`);
-    targets.push(`<a class="pin" style="left:${x/3.6}%;top:${y/3.55}%" href="${multiple?'#'+id:group[0].id+'.html'}" aria-label="${label} ${multiple?group.length+'店舗':escape(group[0].name)}">${label}${multiple?' <b>'+group.length+'</b>':''}</a>`);
-    if(multiple)clusters.push(`<section tabindex="-1" class="near" id="${id}"><h2>${label}周辺</h2>${group.map(tile).join('')}<a href="#map">地図に戻る ↑</a></section>`);
+  const clusters=[];
+  function renderMap(detail) {
+    const targets=[],leaders=[];
+    for(const [label,x,y,lon,lat,ids] of detail?.points||pins){
+      const group=ids.split(' ').map(id=>byId.get(id));
+      const id='near-'+group[0].id;
+      const multiple=group.length>1;
+      const zoom=regions.find(r=>r.label===label);
+      if(zoom)assert.deepEqual(zoom.points.flatMap(p=>p[5].split(' ')).sort(),ids.split(' ').sort());
+      const px=detail?Math.round((lon-detail.west)*200):lon?Math.round((lon-128)*18):308;
+      const py=detail?Math.round((detail.north-lat)*245):lat?Math.round((46-lat)*22):278;
+      leaders.push(`<path d="M${x} ${y}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="3"/>`);
+      const action=zoom?' data-zoom="'+zoom.scope+'"':'';
+      targets.push(`<a class="pin"${action} style="left:${x/3.6}%;top:${y/3.55}%" href="${multiple?'#'+id:group[0].id+'.html'}" aria-label="${label} ${multiple?group.length+'店舗':escape(group[0].name)}">${label}${multiple?' <b>'+group.length+'</b>':''}</a>`);
+      if(multiple)clusters.push(`<section class="near" id="${id}"><h2>${label}周辺</h2>${group.map(tile).join('')}<a href="#map">地図に戻る ↑</a></section>`);
+    }
+    const land=detail?
+      `<g stroke="#91b49e" stroke-width=".8" fill-rule="evenodd"><path fill="#304940" d="${detail.land[0]}"/><path fill="#537764" d="${detail.land[1]}"/></g><path fill="#192e2a" d="${detail.land[2]}"/>`:
+      `<path fill="#537764" d="${japan.path}"/><path stroke="#54736b" fill="none" stroke-dasharray="3 3" d="M264 337V265H348"/>`;
+    return `<div class="map" role="group" aria-label="${detail?.label||'全国'}の店舗地図" data-map="${detail?.scope||'全国'}" ${detail?'hidden':''}>
+      <svg viewBox="0 0 360 355" aria-hidden="true">${land}<g stroke="#b8d795" fill="#e2ff86">${leaders.join('')}</g></svg>${targets.join('')}</div>`;
   }
-  const map=`<div class="map" id="map"><svg viewBox="0 0 360 355" aria-hidden="true">
-    <path fill="#537764" d="${japan.path}"/>
-    <path stroke="#54736b" fill="none" stroke-dasharray="3 3" d="M264 337V265H348"/>
-    <g stroke="#b8d795" fill="#e2ff86">${leaders.join('')}</g></svg>
-    <div class="map-key">日本の配信店舗<br><small>数字は店舗数</small></div>${targets.join('')}</div>`;
+  const map='<div id="map">'+renderMap()+regions.map(renderMap).join('')+'</div>';
   const areas=[...prefectures,'米国','コミュニティ'];
   const sections=areas.map(area=>{
     const group=venues.filter(v=>/個人|コミュニティ/.test(v.status)?area==='コミュニティ':v.area===area);
     if(!group.length)return '';
-    return `<section data-region="${area==='米国'?'海外':region(area)}"><h2>${area}</h2>${group.map(tile).join('')}</section>`;
+    return `<section data-region="${area==='米国'?'海外':area==='滋賀県'?'関西':region(area)}"><h2>${area}</h2>${group.map(tile).join('')}</section>`;
   }).join('');
   const controls=['全国','関東','関西','海外','コミュニティ'].map(r=>'<button data-scope="'+r+'">'+r+'</button>').join('');
-  return map+clusters.join('')+'<p class="detail">所在地は概略です。旧店舗を含みます。<a href="https://www.naturalearthdata.com/">地図資料 Natural Earth（パブリックドメイン）</a></p>'+
-    '<div class="scope" hidden>'+controls+'</div><div id="places">'+sections+'</div>';
+  return map+'<div class="scope" hidden>'+controls+'</div>'+clusters.join('')+'<div id="places">'+sections+'</div>';
 }
 module.exports={directory,region};
