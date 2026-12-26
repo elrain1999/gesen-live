@@ -8,7 +8,7 @@ header.banner-ready { padding-top:8px }
 header.banner-ready h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .header-meta { display:flex; align-items:center; justify-content:space-between; gap:8px }
 .banner-ready .header-meta { width:min(100%,680px); margin:auto }
-#about-link { margin-left:auto; white-space:nowrap }
+#about-link, #guide-link { white-space:nowrap }
 h1 { font-size:clamp(1.28rem,4vw,2rem); margin:0; letter-spacing:-.04em }
 h1 span { color:var(--accent); margin-left:.12em }
 a { color:var(--accent); text-underline-offset:4px }
@@ -70,4 +70,11 @@ h3 { margin:0 0 4px; font-size:1rem; overflow-wrap:anywhere; line-height:1.45 }
   .controls label { gap:3px }
   .controls button, .controls select { font-size:.75rem; padding-inline:4px }
 }
-.guide-links { display:flex; justify-content:center; gap:clamp(12px,5vw,36px); font-size:.9rem } .guide-links a { padding:10px 0 }
+.header-meta { gap:4px }
+.header-meta a { white-space:nowrap }
+@media(max-width:540px){
+  .header-meta a,.stamp { font-size:clamp(10px,3.17vw,13px) }
+}
+@media(max-width:355px){
+  .stamp-zone-short { display:none }
+}

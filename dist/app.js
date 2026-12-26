@@ -176,7 +176,7 @@
       notice += (notice?' ':'')+'Twitchのライブ配信状況を確認できません。';
     byId('fetch-status').textContent = notice;
     byId('updated-time').textContent = (snapshotPreview?'固定プレビュー · ':'')+
-      '最終取得試行 '+formatTime(snapshot.generated_at);
+      '最終確認 '+formatTime(snapshot.generated_at);
     byId('updated').hidden = false;
     const previousSuccess = byId('updated-success');
     previousSuccess.hidden = provider === 'ok' || !snapshot.last_success_at;

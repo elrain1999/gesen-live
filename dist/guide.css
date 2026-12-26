@@ -1,12 +1,59 @@
 body { overflow-wrap:anywhere }
 main, header { max-width:860px }
-nav, .directory, form { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 }
+nav, .directory { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 }
 nav a, .directory a { display:flex; align-items:center; min-height:44px; padding:8px 12px; background:var(--panel); border-radius:8px; text-decoration:none }
 nav a:hover, .directory a:hover { text-decoration:underline }
 .directory a { border:1px solid var(--line) }
-form select { min-width:0; max-width:100%; flex:1 1 180px }
 .detail, output { color:var(--muted) }
 ul { list-style:none; padding:0 }
 li, article { border-bottom:1px solid var(--line); padding:14px 0 }
 article strong { font-size:1.1rem }
 @media(max-width:480px) { nav { gap:4px } nav a { padding:6px; font-size:.86rem } }
+nav { display:grid; grid-template-columns: repeat(5,auto); justify-content:start }
+nav a { justify-content:center; white-space:nowrap }
+footer { padding:24px 0; font-size:.85rem }
+.detail, small, .columns { color:var(--muted); font-size:.84rem }
+.scope, .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 }
+.scope button,.tabs button { padding-inline:8px; flex:auto }
+.tabs button::after { content:" ▾" }
+.tabs button[aria-expanded=true]::after { content:" ▴" }
+.tabs button[aria-expanded=true] { border-color:var(--accent) }
+.choices,.tree { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.choices { max-height:min(50vh,420px); overflow:auto; margin-bottom:12px; padding:4px; overscroll-behavior:contain }
+.choices button { display:flex; align-items:center; text-align:left; justify-content:space-between; gap:5px; padding:8px; min-width:0 }
+.choices button span { flex:1 }
+.choices small { white-space:nowrap; color:inherit; font-variant-numeric:tabular-nums }
+.choices [aria-pressed=mixed] { border-color:var(--accent); color:var(--accent) }
+.branch { grid-column:1/-1; display:grid; grid-template-columns:1fr 44px; gap:4px }
+.branch button[aria-expanded] { justify-content:center; font-size:1.2rem }
+.branch button[aria-expanded=true] { transform:rotate(180deg) }
+.tree { grid-column:1/-1; border-left:2px solid var(--line); padding:3px 0 6px 12px; margin-left:10px }
+output { display:block; margin:8px 0 }
+.schedule h3 { color:var(--accent); margin:20px 0 8px; font-size:1.12rem }
+.schedule ul { margin:0 }
+.schedule li, .columns { display:grid; grid-template-columns:minmax(0,1fr) 20% 20% 16%; gap:4px; align-items:center; font-size:.94rem }
+.columns { font-size:.8rem; padding-block:6px; border-bottom:1px solid var(--line) }
+.schedule li small { grid-column:1/-1; padding-top:3px }
+.schedule li span:last-of-type { font-variant-numeric:tabular-nums }
+.map { position:relative; max-width:520px; margin:14px auto; background:radial-gradient(ellipse at center,#253934,#142120); border-radius:16px; border:1px solid var(--line) }
+.map svg { width:100%; display:block }
+.map-key { position:absolute; left:5%; top:6%; font-weight:700 }
+.map-key small { font-weight:400 }
+.pin { white-space:nowrap; position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; gap:3px; min-height:40px; font-size:.86rem; font-weight:700; text-decoration:none; color:#13201d; padding:0 6px; border-radius:12px; background:var(--accent); box-shadow:0 2px 8px #08100d80 }
+.pin b { background:#243920; color:var(--accent); padding:0 4px; border-radius:5px; font-size:.75rem }
+.pin:hover,.pin:focus { background:white }
+.near { display:none }
+.near:target { display:block; border:1px solid var(--accent); border-radius:12px; padding:12px }
+.near h2 { margin-top:0 }
+.place { display:flex; align-items:center; gap:8px; justify-content:space-between; border-bottom:1px solid var(--line) }
+.place a { padding:12px 0; flex:1 }
+.place small { max-width:35% }
+@media(max-width:480px){
+  nav { justify-content:stretch; gap:3px }
+  nav a { padding:3px; font-size:clamp(11px,3.25vw,14px) }
+  .pin { font-size:12px; min-height:35px; padding:0 5px }
+  .tabs,.scope { gap:4px }
+  .tabs button,.scope button { padding:4px; font-size:.78rem }
+  .schedule li,.columns { grid-template-columns:minmax(0,1fr) 22% 21% 16%; font-size:clamp(12px,3.5vw,15px) }
+  .schedule small { font-size:.78rem }
+}

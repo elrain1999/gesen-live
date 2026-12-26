@@ -18,3 +18,5 @@ data/search-reservation.json
 # Built from approved guide data
 dist/guide/
 dist/sitemap.xml
+dist/guide.json
+dist/llms.txt
