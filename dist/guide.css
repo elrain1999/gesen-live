@@ -11,7 +11,7 @@ article strong { font-size:1.1rem }
 @media(max-width:480px) { nav { gap:4px } nav a { padding:6px; font-size:.86rem } }
 nav { display:grid; grid-template-columns: repeat(5,auto); justify-content:start }
 nav a { justify-content:center; white-space:nowrap }
-footer { padding:24px 0; font-size:.85rem }
+.meetup-notice { line-height:1.65 }
 .detail, small, .columns { color:var(--muted); font-size:.84rem }
 .scope, .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 }
 .scope button,.tabs button { padding-inline:8px; flex:auto }

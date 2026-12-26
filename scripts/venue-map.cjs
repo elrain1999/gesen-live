@@ -30,7 +30,7 @@ function directory(venues,venueLink,escape) {
   const byId = new Map(venues.map(v=>[v.id,v]));
   const domestic = venues.filter(v=>prefectures.includes(v.area) && !/個人|コミュニティ/.test(v.status));
   assert.deepEqual(pins.flatMap(p=>p[5].split(' ')).sort(), domestic.map(v=>v.id).sort());
-  const tile = v => '<div class="place">'+venueLink(v)+'<small>'+escape(v.status)+'</small></div>';
+  const tile = v => '<div class="place">'+venueLink(v)+(v.id==='s8'?'<small>'+escape(v.status)+'</small>':'')+'</div>';
   const targets=[], clusters=[], leaders=[];
   for (const [label,x,y,lon,lat,ids] of pins) {
     const group=ids.split(' ').map(id=>byId.get(id));

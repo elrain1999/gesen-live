@@ -33,7 +33,7 @@ function page(id,title,description,body) {
 <script defer src="../analytics-config.js"></script><script defer src="../analytics.js"></script>
 ${['venues','meetups'].includes(id)?'<script defer src="../meetups.js"></script>':''}</head>
 <body><header><strong>ゲーセン対戦台LIVE</strong><nav>${nav}</nav></header>
-<main><h1>${escape(title)}</h1>${body}<footer><a href="../guide.json">公開データ（JSON）</a> · <a href="../sitemap.xml">サイトマップ</a></footer></main></body></html>\n`);
+<main><h1>${escape(title)}</h1>${body}</main></body></html>\n`);
 }
 function build(active) {
   fs.mkdirSync('dist/guide',{recursive:true});
@@ -54,8 +54,8 @@ function build(active) {
     const note = v.note || (titles.length ? titles.slice(0,3).join('、')+'などの開催記録があります。' :
       v.broadcasts?.length ? v.broadcasts.slice(0,3).map(id=>gameNames.get(id)).join('、')+'の配信記録があります。' :
       v.area+'の「'+channels[0].display_name+'」の配信記録を探せます。');
-    page(v.id,v.name,v.area+'・'+v.status+'。'+note,
-      '<p class="detail">'+escape(v.area+' ／ '+v.status)+'（2026年12月調査）</p><p>'+escape(note)+'</p>'+
+    page(v.id,v.name,v.area+'。'+note,
+      '<p class="detail">'+escape(v.area+(v.id==='s8'?' ／ '+v.status:''))+'</p><p>'+escape(note)+'</p>'+
       (v.address?'<p>'+escape(v.address)+'</p>':'')+list(links)+
       '<h2>配信チャンネル</h2>'+list(channels.map(c=>link(c.channel_url,c.platform+' · '+c.display_name)))+
       (channels.some(c=>c.platform==='YouTube')?list([link('../index.html?state=archive&'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'同じ配信グループのアーカイブ（30日）')]):'')+

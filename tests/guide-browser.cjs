@@ -6,6 +6,15 @@ module.exports = async (browser,root) => {
   for(const name of ['venues','games','tournaments','s29','eneins','meetups']){
     await page.goto(root+'guide/'+name+'.html');
     assert.ok(await page.locator('h1').isVisible());
+    assert.equal(await page.locator('a[href="../guide.json"],a[href="../sitemap.xml"]').count(),0);
+    if(name==='s29'||name==='meetups'){
+      const notice=await page.locator('.meetup-notice').innerText();
+      assert.match(notice,/配信記録から推定/);
+      assert.match(notice,/配信を行っていない店舗の対戦会情報は把握していません/);
+      assert.doesNotMatch(await page.locator('main').innerText(),/周期推定|継続未確認|調査時営業中/);
+      const rows=page.locator('li[data-day]');
+      assert.equal(await rows.locator('small a').count(),name==='meetups'?await rows.count():0);
+    }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
   }
   const total=await page.locator('li').count();
