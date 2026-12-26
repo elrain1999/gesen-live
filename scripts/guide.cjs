@@ -51,7 +51,7 @@ function pastList(id) {
 }
 const names = ['venues','games','meetups','tournaments',...byId.keys(),...gameNames.keys()];
 const pages = names.map(n=>n+'.html');
-const nav = ['配信一覧','店舗','ゲーム','対戦会検索','大会'].map((label,i)=>link(i?pages[i-1]:'../index.html',label)).join('');
+const nav = ['店舗','ゲーム','対戦会検索','大会'].map((label,i)=>link(pages[i],label)).join('');
 function page(id,title,description,body) {
   assert(names.includes(id) && /^[\w-]+$/.test(id));
   fs.writeFileSync('dist/guide/'+id+'.html',`<!doctype html>
@@ -62,7 +62,9 @@ function page(id,title,description,body) {
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css">
 <script defer src="../analytics-config.js"></script><script defer src="../analytics.js"></script>
 ${['venues','meetups'].includes(id)?'<script defer src="../meetups.js"></script>':''}</head>
-<body><header><strong>ゲーセン対戦台LIVE</strong><nav>${nav}</nav></header>
+<body><header>
+<div class="header-meta"><a href="../index.html">← 配信一覧へ</a><a href="../about.html">このサイトについて →</a></div>
+<strong>ゲーセン対戦台LIVE</strong><nav>${nav}</nav></header>
 <main><h1>${escape(title)}</h1>${body}</main></body></html>\n`);
 }
 function build(active) {

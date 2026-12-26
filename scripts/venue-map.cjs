@@ -6,6 +6,7 @@ const japan = require('../data/japan.json');
 const pins = [
   // Label, label x/y, approximate longitude/latitude, venue IDs
   ['札幌',219,34,141.35,43.06,'s1'],
+  ['青森',304,56,140.47,40.60,'s2'], // 弘前市・主催者個人配信
   ['寒河江',165,90,140.28,38.38,'s39'],
   ['仙台',295,111,140.94,38.25,'s3'],
   ['新潟',161,141,138.9,37.6,'s17 s18'],
@@ -53,7 +54,7 @@ function region(area) {
 }
 function directory(venues,venueLink,escape) {
   const byId = new Map(venues.map(v=>[v.id,v]));
-  const domestic = venues.filter(v=>!v.mapExcluded && prefectures.includes(v.area) && !/個人|コミュニティ/.test(v.status));
+  const domestic = venues.filter(v=>!v.mapExcluded && prefectures.includes(v.area) && (v.id==='s2'||!/個人|コミュニティ/.test(v.status)));
   assert.deepEqual(pins.flatMap(p=>p[5].split(' ')).sort(), domestic.map(v=>v.id).sort());
   const tile = v => '<div class="place">'+venueLink(v)+(v.id==='s8'?'<small>'+escape(v.status)+'</small>':'')+'</div>';
   const clusters=[];
