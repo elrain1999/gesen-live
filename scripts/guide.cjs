@@ -71,7 +71,7 @@ function build(active) {
       (v.address?'<p>'+escape(v.address)+'</p>':'')+list(links)+
       '<h2>配信チャンネル</h2>'+list([...channels,...related].map(c=>
         link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+c.display_name)))+
-      (channels.some(c=>c.platform==='YouTube')?list([link('../index.html?state=archive&'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'同じ配信グループのアーカイブ（30日）')]):'')+
+      list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'このチャンネルの配信')])+
       (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):'')+
       (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):''));
   }

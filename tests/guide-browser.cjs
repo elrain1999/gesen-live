@@ -85,10 +85,11 @@ module.exports = async (browser,root) => {
   assert.equal(await plain.locator('.schedule h3').first().innerText(),'月曜日');
   await plain.close();
   await page.goto(root+'guide/s29.html');
-  await page.locator('a[href*="state=archive"]').click();
+  await page.getByText('このチャンネルの配信').click();
   await page.waitForFunction(()=>!document.querySelector('#fetch-status').textContent.includes('読み込み中'));
   assert.equal(await page.locator('[data-group=kohatsu]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('[data-state=live]').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('[data-state=live]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('[data-state=upcoming]').getAttribute('aria-pressed'),'true');
   await page.goto(root+'guide/eneins.html');
   await page.locator('a[href*="state=live"]').click();
   assert.equal(await page.locator('[data-game=eneins]').getAttribute('aria-pressed'),'true');

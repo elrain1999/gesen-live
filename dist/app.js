@@ -41,7 +41,6 @@
   const byName = new Intl.Collator('ja');
   const groupButtons = new Map();
   const selectedGroups = new Set();
-  let linkedGroup = false;
   if (!snapshotPreview) {
     const params = new URLSearchParams(location.search);
     const state = params.get("state");
@@ -49,7 +48,6 @@
     const game = params.get("game");
     if (M.games.some(([id])=>id===game)) games.add(game);
     for (const id of params.getAll("group")) if (id && choices.has(id)) selectedGroups.add(id);
-    linkedGroup = selectedGroups.size > 0;
   }
   for (const [id,label] of choices) {
     const button = document.createElement('button');
@@ -68,8 +66,7 @@
     ids.unshift('');
     ids.forEach((id,index)=>{
       const {button,count} = groupButtons.get(id);
-      button.hidden = !(linkedGroup && selectedGroups.has(id)) && consistent && !!id && !total(id);
-      if (button.hidden) selectedGroups.delete(id);
+      button.hidden = !selectedGroups.has(id) && consistent && !!id && !total(id);
       const text = total(id)+'件';
       if (count.textContent !== text) count.textContent = text;
       const current = groupPanel.children[index];
@@ -83,7 +80,6 @@
   groupPanel.addEventListener('click',event=>{
     const id = event.target.closest('button[data-group]')?.dataset.group;
     if (id === undefined) return;
-    linkedGroup = false;
     if (id) toggle(selectedGroups,id);
     else selectedGroups.clear();
     render();
@@ -198,19 +194,19 @@
         return (state==='upcoming' && sort==='viewers' ? -difference : difference) || a.id.localeCompare(b.id);
       });
     }
+    const archiveRows=itemsFor('archive');
+    const summary=M.archiveSummary([...rows.filter(row=>row.status!=='archive'),...archiveRows],catalog);
+    const matchesGroup=row=>!selectedGroups.size||selectedGroups.has(summary.assignments.get(row.id));
     const currentHtml = ['live', 'upcoming'].map(state => {
-      const items = itemsFor(state);
+      const items = itemsFor(state).filter(matchesGroup);
       return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small></h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
     }).join('');
-    const summary = M.archiveSummary(itemsFor('archive'),catalog);
     if (view.issues.length || summary.issues.length) console.warn('archive audit',view.issues,summary.issues);
-    if (states.has('archive')) updateGroupCounts(summary);
+    updateGroupCounts(summary);
     for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
     const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
     groupToggle.textContent = '配信店舗・グループ（'+selection+'）';
-    const archives = selectedGroups.size
-      ? summary.items.filter(row=>selectedGroups.has(summary.assignments.get(row.id)))
-      : summary.items;
+    const archives = archiveRows.filter(matchesGroup);
     const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';
     updateResults(byId('current-results'), currentHtml);

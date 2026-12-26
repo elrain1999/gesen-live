@@ -12,7 +12,7 @@ html=html.replace(/<a id="guide-link"[^>]*>.*<\/a>/,"");
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+fs.readFileSync('dist/style.css','utf8')+'</style>');
 html=html.replace(/<script src="(?:model|data|app|analytics(?:-config)?)\.js" defer><\/script>/g,'');
 const about=fs.readFileSync('dist/about.html','utf8').match(/<main class="about">([\s\S]*?)<\/main>/)[1];
-html=html.replace('href="about.html"','href="#about"').replace('</main>',()=>'</main><main class="about" id="offline-about" tabindex="-1" hidden>'+about.replace('href="index.html"','href="#"')+'</main>');
+html=html.replace('href="about.html"','href="#about"').replace('</main>',()=>'</main><main class="about" id="offline-about" tabindex="-1" hidden>'+about.replace('<a class="back" href="guide/venues.html">店舗・対戦会 →</a>','').replace('href="index.html"','href="#"')+'</main>');
 html=html.replace('</body>',()=>`<script>${inline(fs.readFileSync('dist/model.js','utf8'))}</script><script>${inline(fs.readFileSync('dist/data.js','utf8'))}</script><script>window.RETRO_RING_OFFLINE_SNAPSHOT=${safeJson};</script><script>${inline(fs.readFileSync('dist/app.js','utf8'))}</script></body>`);
 fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync(path.join('artifacts','youtube-preview.html'),html);
 console.log(`Exported private file preview: ${result.visible_now.total} real records, ${result.input_channels} YouTube channels and approved Twitch live sources`);
