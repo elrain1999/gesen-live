@@ -148,7 +148,7 @@
       "record_id": "CH-13-000003",
       "status": "approved_candidate",
       "platform": "Twitch",
-      "display_name": "大山ニュートン",
+      "display_name": "大山ニュートン（大型大会用）",
       "channel_url": "https://www.twitch.tv/gamenewton",
       "youtube_channel_id": null,
       "youtube_handle": null,
@@ -869,6 +869,17 @@
       "youtube_handle": "@arakisf3rdstrike",
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "CH-13-000010",
+      "status": "approved_candidate",
+      "platform": "Twitch",
+      "display_name": "大山ニュートン（店舗大会用）",
+      "channel_url": "https://www.twitch.tv/newton_ooyama",
+      "youtube_channel_id": null,
+      "youtube_handle": null,
+      "twitch_login": "newton_ooyama",
+      "twitch_user_id": "41255767"
     }
   ]
 }

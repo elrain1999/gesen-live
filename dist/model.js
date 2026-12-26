@@ -92,7 +92,7 @@
     ['port24','ポート24',['CH-23-000001','CH-22-000001']],
     ['robot','ロボット深谷',['CH-11-000006','P11-YT-UCIJmJ1fRurSYiLpOFySxk0Q']],
     ['kohatsu','コーハツ',['CH-27-000029','CH-27-000014','CH-27-000015','CH-27-000016','CH-27-000018','CH-27-000019']],
-    ['newton','大山ニュートン',['CH-13-000002','CH-13-000003']],
+    ['newton','大山ニュートン',['CH-13-000002','CH-13-000003','CH-13-000010']],
     ['fantasista','ファンタジスタ岡山',['CH-33-000001','CH-33-000002']],
     ['ace','津田沼エース',['CH-12-000001']],
     ['ikebukuro-gigo','池袋GiGO',['CH-13-000017']]
@@ -173,7 +173,7 @@
     return {items,counts,assignments,issues,sum,consistent};
   }
   const youtubeChannels = registered => registered.filter(c=>c.platform==='YouTube');
-  // Only Helix-verified accounts are enabled. Other historical Twitch entries stay inactive.
+  // Only approved accounts with numeric IDs are enabled. Other historical Twitch entries stay inactive.
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube' ||
     (c.platform==='Twitch' && /^\d+$/.test(c.twitch_user_id) && c.channel_url==='https://www.twitch.tv/'+c.twitch_login));
   return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,classify,safeUrl,channels,streams,matches,youtubeChannels,activeChannels,liveMaxAge};
