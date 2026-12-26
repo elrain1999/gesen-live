@@ -1,5 +1,5 @@
 # ゲーセン対戦台LIVE
-YouTube 58チャンネルのライブ・配信予定・アーカイブと、Twitch 8チャンネルのライブを一覧表示します。ゲームと配信状態を複数選択できます。
+YouTube 66チャンネルのライブ・配信予定・アーカイブと、Twitch 8チャンネルのライブを一覧表示します。ゲームと配信状態を複数選択できます。
 
 ## ローカルで確認
 Node.js 22で `npm run build`、`npm test` を実行し、`python3 -m http.server 8000 --directory dist` で開きます。PlaywrightとChromiumがある環境では `npm run test:browser` でスマートフォン幅を検証できます。

@@ -22,7 +22,8 @@
     ['kof','ザ・キング・オブ・ファイターズシリーズ', /(?:ザ[・\s]*)?キング[・\s]*オブ[・\s]*ファイターズ|\b(?:the\s+)?king\s+of\s+fighters|\bkof(?:[\s'’.-]*(?:(?:19)?(?:9[4-9])|(?:20)?0[0-3]|1[1-5]|xi{1,3}|xiv|xv|neowave|maximum\s*impact)(?:um|fe|unlimited\s*match)?)?(?![a-z0-9])/i],
     ['guiltygear','ギルティギアシリーズ', /ギルティ[・\s]*ギア|\bguilty\s*gear|\bgg(?:xrd(?:\s*rev\s*[12])?|xx(?:\s*ac(?:pr)?)?|x|st|acpr)(?![a-z0-9])/i],
     ['fatalfury','餓狼伝説シリーズ', /餓狼伝説|餓狼\s*(?:mow|[-–\s]*garou)|\bfatal\s+fury\b|\bgarou\s*[:–-]?\s*mark\s+of\s+the\s+wolves|\breal[\s-]*bout(?:\s+special|\s*2)\b|リアル[\s・-]*バウト|\brb(?:sp|2|[\s・-]*special)\b/i],
-    ['samuraispirits','サムライスピリッツシリーズ', /サムライ[・\s]*スピリッツ|\bsamurai\s+(?:shodown|spirits)\b|(?:零|三)サム/i]
+    ['samuraispirits','サムライスピリッツシリーズ', /サムライ[・\s]*スピリッツ|\bsamurai\s+(?:shodown|spirits)\b|(?:零|三)サム/i],
+    ['eneins','エヌアイン', /アカツキ|エヌ[・\s-]*アイン|アナスタシス|\bakatsuki\s*blitzkampf\b|\ben[\s‐‑–-]*eins\b|\banastasis\b/i]
   ];
   // The longer Real Bout title can contain the entire Fatal Fury Special alias.
   const realBoutTitle = /(?:(?:リアル[\s・-]*バウト|\breal[\s-]*bout\b)(?:[\s・-]*special)?|\brb(?:sp|[\s・-]*special)?\b)[\s・:()\[\]【】-]*(?:餓狼伝説\s*(?:special|スペシャル|sp\b)|fatal\s+fury\s+special|ガロスペ)/gi;

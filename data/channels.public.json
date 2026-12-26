@@ -781,6 +781,94 @@
       "youtube_handle": null,
       "twitch_login": "kouhatsu6",
       "twitch_user_id": "1434972404"
+    },
+    {
+      "record_id": "P37-maxplaza",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "マックスプラザ",
+      "channel_url": "https://www.youtube.com/@maxplaza_event",
+      "youtube_channel_id": null,
+      "youtube_handle": "@maxplaza_event",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-nanakuma",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "G-stage七隈",
+      "channel_url": "https://www.youtube.com/@g-stage9965",
+      "youtube_channel_id": null,
+      "youtube_handle": "@g-stage9965",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-axe",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "難波AXE",
+      "channel_url": "https://www.youtube.com/@関西カプエス2",
+      "youtube_channel_id": null,
+      "youtube_handle": "@関西カプエス2",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-hikari",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "宇都宮アミューズメントヒカリ",
+      "channel_url": "https://www.youtube.com/@Utsunomiya_AM_Hikari",
+      "youtube_channel_id": null,
+      "youtube_handle": "@Utsunomiya_AM_Hikari",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-apple",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "アップルグランリバー大井川店",
+      "channel_url": "https://www.youtube.com/@kowakowa7635",
+      "youtube_channel_id": null,
+      "youtube_handle": "@kowakowa7635",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-reversal",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "徳島ゲーセンリバース",
+      "channel_url": "https://www.youtube.com/@Reversal55",
+      "youtube_channel_id": null,
+      "youtube_handle": "@Reversal55",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-kyushu",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "九州サード（イノカルチュア）",
+      "channel_url": "https://www.youtube.com/@inoueoro",
+      "youtube_channel_id": null,
+      "youtube_handle": "@inoueoro",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "P37-cube",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "高円寺CUBE",
+      "channel_url": "https://www.youtube.com/@arakisf3rdstrike",
+      "youtube_channel_id": null,
+      "youtube_handle": "@arakisf3rdstrike",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }
