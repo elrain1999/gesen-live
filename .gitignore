@@ -14,3 +14,7 @@ data/api-validation.json
 *.bundle
 
 data/search-reservation.json
+
+# Built from approved guide data
+dist/guide/
+dist/sitemap.xml

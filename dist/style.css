@@ -70,3 +70,4 @@ h3 { margin:0 0 4px; font-size:1rem; overflow-wrap:anywhere; line-height:1.45 }
   .controls label { gap:3px }
   .controls button, .controls select { font-size:.75rem; padding-inline:4px }
 }
+.guide-links { display:flex; justify-content:center; gap:clamp(12px,5vw,36px); font-size:.9rem } .guide-links a { padding:10px 0 }

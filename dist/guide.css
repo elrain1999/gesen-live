@@ -1,0 +1,12 @@
+body { overflow-wrap:anywhere }
+main, header { max-width:860px }
+nav, .directory, form { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 }
+nav a, .directory a { display:flex; align-items:center; min-height:44px; padding:8px 12px; background:var(--panel); border-radius:8px; text-decoration:none }
+nav a:hover, .directory a:hover { text-decoration:underline }
+.directory a { border:1px solid var(--line) }
+form select { min-width:0; max-width:100%; flex:1 1 180px }
+.detail, output { color:var(--muted) }
+ul { list-style:none; padding:0 }
+li, article { border-bottom:1px solid var(--line); padding:14px 0 }
+article strong { font-size:1.1rem }
+@media(max-width:480px) { nav { gap:4px } nav a { padding:6px; font-size:.86rem } }

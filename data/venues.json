@@ -1,0 +1,765 @@
+[
+  {
+    "id": "s1",
+    "name": "GiGO札幌駅西口",
+    "area": "北海道",
+    "status": "調査時営業中",
+    "address": "北海道札幌市北区北六条西6丁目1-1 WEST6",
+    "web": "https://www.gigo.co.jp/shops/sapporo-nishiguchi",
+    "x": "https://x.com/GiGO_Maximhero",
+    "channels": [
+      "CH-01-000001"
+    ],
+    "broadcasts": [
+      "eneins",
+      "guiltygear",
+      "hokuto"
+    ]
+  },
+  {
+    "id": "s2",
+    "name": "いな@餓狼青森",
+    "area": "青森県",
+    "status": "主催者個人配信",
+    "address": "青森県弘前市",
+    "web": "",
+    "x": "",
+    "channels": [
+      "CH-02-000001"
+    ],
+    "note": "餓狼伝説SPECIALの対戦会。ゲームフェスタミタマは閉店。弘前市のカラアゲ酒場みくにけでも開催記録があります。",
+    "broadcasts": [
+      "fatalfury",
+      "garousp"
+    ]
+  },
+  {
+    "id": "s3",
+    "name": "ゲームコーナー東部",
+    "area": "宮城県",
+    "status": "調査時営業中",
+    "address": "仙台市若林区六丁の目中町26-60",
+    "web": "https://indigo052137.studio.site/",
+    "x": "https://x.com/GC_TOBU",
+    "channels": [
+      "CH-04-000002",
+      "CH-04-000003"
+    ],
+    "broadcasts": [
+      "hokuto",
+      "savior",
+      "sf2",
+      "sfzero"
+    ]
+  },
+  {
+    "id": "s4",
+    "name": "プレイスポットビッグワン2nd",
+    "area": "埼玉県",
+    "status": "調査時営業中",
+    "address": "さいたま市南区南浦和2-27-12",
+    "web": "",
+    "x": "https://x.com/public_bigone",
+    "channels": [
+      "CH-11-000001",
+      "CH-11-000002",
+      "CH-11-000003",
+      "CH-11-000004",
+      "P11-YT-UCgu23ULKlHOtiQEfzZm4STA"
+    ],
+    "broadcasts": [
+      "cvs2",
+      "eneins",
+      "fatalfury",
+      "hokuto",
+      "kof",
+      "samuraispirits",
+      "savior",
+      "sf2",
+      "sfzero",
+      "third"
+    ]
+  },
+  {
+    "id": "s5",
+    "name": "ビデオゲームミュージアム ロボット 深谷店",
+    "area": "埼玉県",
+    "status": "営業状況未確認",
+    "address": "深谷市上柴町西4-12-1",
+    "web": "",
+    "x": "https://x.com/VGM_Robot",
+    "channels": [
+      "CH-11-000006",
+      "P11-YT-UCIJmJ1fRurSYiLpOFySxk0Q"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "savior",
+      "sf2",
+      "third"
+    ]
+  },
+  {
+    "id": "s6",
+    "name": "アミューズメントエース津田沼",
+    "area": "千葉県",
+    "status": "調査時営業中",
+    "address": "船橋市前原西2-15-1",
+    "web": "https://www.leisurelan.co.jp/store/ace-tu/",
+    "x": "https://x.com/ace_tu",
+    "channels": [
+      "CH-12-000001"
+    ],
+    "broadcasts": [
+      "savior"
+    ]
+  },
+  {
+    "id": "s7",
+    "name": "西日暮里ゲームスポットバーサス",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都荒川区西日暮里5-15-10 今井ビル3階",
+    "web": "https://www.game-versus.net/",
+    "x": "https://x.com/game_versus",
+    "channels": [
+      "CH-13-000001"
+    ],
+    "broadcasts": [
+      "cvs2",
+      "hokuto",
+      "kof",
+      "savior",
+      "third"
+    ]
+  },
+  {
+    "id": "s8",
+    "name": "ゲームニュートン大山店",
+    "area": "東京都",
+    "status": "旧店舗営業終了・移転準備中",
+    "address": "東京都板橋区大山町25-8 野口ビルB1",
+    "web": "https://game-newton.co.jp/",
+    "x": "https://x.com/newton_ooyama",
+    "channels": [
+      "CH-13-000002",
+      "CH-13-000003"
+    ],
+    "note": "旧店舗は2026年9月27日で営業終了。西台eスポフィールドでも大会の記録があります。"
+  },
+  {
+    "id": "s10",
+    "name": "ゲームセンター富士見台ワイワイ",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都練馬区貫井3-5-6 ドンズビル2F",
+    "web": "https://www.f-waiwai.com/",
+    "x": "https://x.com/f_waiwai",
+    "channels": [
+      "CH-13-000004",
+      "CH-13-000013"
+    ],
+    "broadcasts": [
+      "cvs2",
+      "savior",
+      "sf2"
+    ]
+  },
+  {
+    "id": "s11",
+    "name": "Ｈｅｙ",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都千代田区外神田１－１０－５廣瀬本社ビル１階～４階",
+    "web": "https://taito.co.jp/store/00001703",
+    "x": "https://x.com/Taito_Hey",
+    "channels": [
+      "CH-13-000005"
+    ],
+    "broadcasts": [
+      "sf2"
+    ]
+  },
+  {
+    "id": "s12",
+    "name": "ゲームセンターWILL",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都立川市曙町2-23-1 フタバソシアルビル7F",
+    "web": "",
+    "x": "https://x.com/gamecenter_will",
+    "channels": [
+      "CH-13-000006",
+      "CH-13-000007",
+      "CH-13-000008"
+    ],
+    "broadcasts": [
+      "eneins",
+      "fatalfury",
+      "guiltygear",
+      "hokuto",
+      "kof",
+      "samuraispirits",
+      "savior",
+      "sf2",
+      "sfzero",
+      "third"
+    ]
+  },
+  {
+    "id": "s13",
+    "name": "新宿スポーツランド本館",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都新宿区新宿3-22-12 サンパーク本館1F",
+    "web": "https://www.spolan.com/ssl-9/",
+    "x": "https://x.com/spolan_honkan",
+    "channels": [
+      "CH-13-000016",
+      "CH-13-000018",
+      "CH-13-000020"
+    ],
+    "broadcasts": [
+      "cvs2",
+      "eneins",
+      "guiltygear",
+      "third"
+    ]
+  },
+  {
+    "id": "s14",
+    "name": "GiGO総本店",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都豊島区東池袋1-13-6 ロクマルゲートIKEBUKURO",
+    "web": "https://www.gigo.co.jp/shops/sohonten",
+    "x": "https://x.com/GiGO_Sohonten",
+    "channels": [
+      "CH-13-000017"
+    ]
+  },
+  {
+    "id": "s15",
+    "name": "土浦ビデオゲームE201（旧中野TRF）",
+    "area": "茨城県",
+    "status": "旧中野本館は閉店",
+    "address": "茨城県土浦市",
+    "web": "https://sites.google.com/view/tsuchiuratrf",
+    "x": "",
+    "channels": [
+      "CH-13-000019"
+    ],
+    "note": "土浦で予約制対戦台の配信が行われています。",
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "guiltygear",
+      "hokuto",
+      "samuraispirits",
+      "savior",
+      "sf2",
+      "third"
+    ]
+  },
+  {
+    "id": "s16",
+    "name": "TINK ARCADE 横浜＠GAMERS-ROOM",
+    "area": "神奈川県",
+    "status": "営業状況未確認",
+    "address": "横浜市南区日枝町2-62",
+    "web": "",
+    "x": "https://x.com/hongo_yoshinori",
+    "channels": [
+      "CH-14-000001"
+    ],
+    "broadcasts": [
+      "eneins",
+      "fatalfury",
+      "guiltygear",
+      "kof",
+      "samuraispirits",
+      "savior",
+      "sf2",
+      "sfzero",
+      "third"
+    ]
+  },
+  {
+    "id": "s17",
+    "name": "ゲームセンターテクノポリス",
+    "area": "新潟県",
+    "status": "調査時営業中",
+    "address": "長岡市要町1-8-50",
+    "web": "https://am-factory.jp/tecnopolis/",
+    "x": "https://x.com/gc_tecnopolis",
+    "channels": [
+      "CH-15-000001",
+      "CH-15-000002"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "guiltygear",
+      "samuraispirits",
+      "shinsam"
+    ]
+  },
+  {
+    "id": "s18",
+    "name": "プレイハウスエリナ",
+    "area": "新潟県",
+    "status": "調査時営業中",
+    "address": "新潟市西蒲区津雲田640",
+    "web": "https://www.playhouse-erina.com/access/",
+    "x": "https://x.com/playhouse_erina",
+    "channels": [
+      "CH-15-000004"
+    ]
+  },
+  {
+    "id": "s19",
+    "name": "バイパスレジャーランド藤江本館",
+    "area": "石川県",
+    "status": "調査時営業中",
+    "address": "石川県金沢市藤江南2-41",
+    "web": "https://yamazakiya.co.jp/shop/hokuriku/",
+    "x": "https://x.com/ll_hujie",
+    "channels": [
+      "CH-17-000001"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "hokuto"
+    ]
+  },
+  {
+    "id": "s20",
+    "name": "バイパスレジャーランド加賀店",
+    "area": "石川県",
+    "status": "調査時営業中",
+    "address": "石川県加賀市箱宮町ヲ1-1",
+    "web": "",
+    "x": "",
+    "channels": [
+      "CH-17-000003"
+    ]
+  },
+  {
+    "id": "s21",
+    "name": "ポート24浜松店",
+    "area": "静岡県",
+    "status": "調査時営業中",
+    "address": "静岡県浜松市中央区坪井町4183-1",
+    "web": "",
+    "x": "https://x.com/port24hamamatsu",
+    "channels": [
+      "CH-22-000001"
+    ],
+    "broadcasts": [
+      "sf2"
+    ]
+  },
+  {
+    "id": "s22",
+    "name": "ポート24八事店（本館・2号館）",
+    "area": "愛知県",
+    "status": "調査時営業中",
+    "address": "名古屋市昭和区広路町北石坂102-4",
+    "web": "",
+    "x": "https://x.com/port24yagoto",
+    "channels": [
+      "CH-23-000001"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "hokuto",
+      "kof",
+      "samuraispirits",
+      "savior",
+      "sf2"
+    ]
+  },
+  {
+    "id": "s23",
+    "name": "ゲームセンターBOX.Q3",
+    "area": "愛知県",
+    "status": "調査時営業中",
+    "address": "名古屋市中村区則武1-16-8 第1Uコーポ1階",
+    "web": "",
+    "x": "https://x.com/9m5W0woxsuN995W",
+    "channels": [
+      "CH-23-000002"
+    ]
+  },
+  {
+    "id": "s24",
+    "name": "大須ビデオゲーム専門店 名古屋ガロスペスタジアム",
+    "area": "愛知県",
+    "status": "調査時営業中",
+    "address": "名古屋市中区大須3丁目43-1 2F",
+    "web": "",
+    "x": "https://x.com/syuragayuku",
+    "channels": [
+      "CH-23-000003"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp"
+    ]
+  },
+  {
+    "id": "s25",
+    "name": "名古屋餓狼会",
+    "area": "愛知県",
+    "status": "コミュニティ",
+    "address": "愛知県",
+    "web": "",
+    "x": "",
+    "channels": [
+      "CH-23-000004"
+    ],
+    "note": "LOOPみなと店は閉店。旧会場の記録を含みます。"
+  },
+  {
+    "id": "s26",
+    "name": "ゲームディーノ彦根店",
+    "area": "滋賀県",
+    "status": "調査時営業中",
+    "address": "滋賀県彦根市西沼波町166",
+    "web": "https://dinohikone.amebaownd.com/",
+    "x": "https://x.com/dinohikone",
+    "channels": [
+      "CH-25-000001"
+    ]
+  },
+  {
+    "id": "s27",
+    "name": "アミューズメントスペースコミック広場甲西三雲店",
+    "area": "滋賀県",
+    "status": "閉店",
+    "address": "滋賀県湖南市三雲234",
+    "web": "https://ncorporation.co.jp/komimarucomichiroba/",
+    "x": "",
+    "channels": [
+      "CH-25-000002"
+    ]
+  },
+  {
+    "id": "s28",
+    "name": "アテナ日本橋",
+    "area": "大阪府",
+    "status": "調査時営業中",
+    "address": "大阪市浪速区難波中2-1-22",
+    "web": "https://athena-nipponbashi.com/",
+    "x": "https://x.com/ATHENA_NPB",
+    "channels": [
+      "CH-27-000001",
+      "CH-27-000003",
+      "CH-27-000006",
+      "CH-27-000007",
+      "CH-27-000009",
+      "CH-27-000010",
+      "CH-27-000011",
+      "P11-YT-UCILsvs07_VpwKgHeWXwA5FA",
+      "P13-YT-UCOW6sOWq0iMvP7SJvAH8g_g"
+    ],
+    "broadcasts": [
+      "kof",
+      "savior",
+      "sf2"
+    ]
+  },
+  {
+    "id": "s29",
+    "name": "KO-HATSU（コーハツ）",
+    "area": "大阪府",
+    "status": "調査時営業中",
+    "address": "大阪市北区天神橋2-2-21 コーハツビル1F",
+    "web": "https://www.ko-hatsu.com/",
+    "x": "https://x.com/ko_hatsu",
+    "channels": [
+      "CH-27-000014",
+      "CH-27-000015",
+      "CH-27-000016",
+      "CH-27-000018",
+      "CH-27-000029",
+      "CH-27-000019"
+    ],
+    "broadcasts": [
+      "kof"
+    ]
+  },
+  {
+    "id": "s30",
+    "name": "GAME星狩物語 岸和田店",
+    "area": "大阪府",
+    "status": "営業状況未確認",
+    "address": "岸和田市作才町1丁目3-2",
+    "web": "",
+    "x": "https://x.com/hoshikari_kishi",
+    "channels": [
+      "CH-27-000020"
+    ],
+    "broadcasts": [
+      "kof",
+      "third"
+    ]
+  },
+  {
+    "id": "s31",
+    "name": "ゲームセンターえくる",
+    "area": "兵庫県",
+    "status": "営業状況未確認",
+    "address": "神戸市灘区水道筋6-1-12",
+    "web": "",
+    "x": "https://x.com/eku_izayoi",
+    "channels": [
+      "CH-28-000001"
+    ],
+    "broadcasts": [
+      "guiltygear",
+      "kof",
+      "samuraispirits",
+      "savior",
+      "shinsam"
+    ]
+  },
+  {
+    "id": "s32",
+    "name": "遊スペース マジカル",
+    "area": "兵庫県",
+    "status": "営業状況未確認",
+    "address": "神戸市中央区琴ノ緒町5-2-3",
+    "web": "https://alps.ne.jp/pages/163/",
+    "x": "https://x.com/yu_magical",
+    "channels": [
+      "CH-28-000002"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "hokuto",
+      "kof"
+    ]
+  },
+  {
+    "id": "s33",
+    "name": "ファンタジスタ",
+    "area": "岡山県",
+    "status": "調査時営業中",
+    "address": "倉敷市新倉敷駅前5-194",
+    "web": "https://www.amfantasista.com/",
+    "x": "https://x.com/fanta_sistan",
+    "channels": [
+      "CH-33-000001",
+      "CH-33-000002"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp"
+    ]
+  },
+  {
+    "id": "s34",
+    "name": "大江ゲームセンター",
+    "area": "熊本県",
+    "status": "調査時営業中",
+    "address": "熊本県熊本市中央区大江1-6-6",
+    "web": "https://ci-en.net/creator/6097",
+    "x": "https://x.com/info_oegc",
+    "channels": [
+      "CH-43-000001"
+    ]
+  },
+  {
+    "id": "s36",
+    "name": "Artcade DFW・3rd Strike Open 2026",
+    "area": "米国",
+    "status": "営業状況未確認",
+    "address": "",
+    "web": "",
+    "x": "",
+    "channels": [
+      "OVR-0010"
+    ]
+  },
+  {
+    "id": "s38",
+    "name": "高田馬場ゲーセンミカド",
+    "area": "東京都",
+    "status": "調査時営業中",
+    "address": "東京都新宿区高田馬場4-5-10 オアシスプラザビル",
+    "web": "https://mi-ka-do.net/baba/",
+    "x": "https://x.com/babamikado",
+    "channels": [
+      "CH-34-000001"
+    ],
+    "broadcasts": [
+      "fatalfury",
+      "garousp",
+      "guiltygear",
+      "samuraispirits",
+      "savior",
+      "shinsam",
+      "third"
+    ]
+  },
+  {
+    "id": "s39",
+    "name": "フローラ・SAGAE ゲームコーナー",
+    "area": "山形県",
+    "status": "営業状況未確認",
+    "address": "",
+    "web": "https://www.flora-sagae.jp/",
+    "x": "",
+    "channels": [
+      "P11-YT-UC16KVdqr-iRaYzHrt3XvGHg"
+    ]
+  },
+  {
+    "id": "s40",
+    "name": "アミューズ ジョイBOX",
+    "area": "沖縄県",
+    "status": "調査時営業中",
+    "address": "沖縄県那覇市首里儀保町3-16",
+    "web": "",
+    "x": "https://x.com/parch_okinawa",
+    "channels": [
+      "CH-47-000001"
+    ]
+  },
+  {
+    "id": "s41",
+    "name": "2ND LOOP ARCADE",
+    "area": "米国",
+    "status": "営業状況未確認",
+    "address": "",
+    "web": "",
+    "x": "",
+    "channels": [
+      "P13-YT-UC0TbfXCMEL9V_c_gA7TnqBA"
+    ],
+    "broadcasts": [
+      "savior"
+    ]
+  },
+  {
+    "id": "OVR-0014",
+    "name": "riz0ne（superloreboys）",
+    "area": "米国",
+    "address": "",
+    "status": "イベント配信",
+    "channels": [
+      "OVR-0014"
+    ],
+    "web": "",
+    "x": "",
+    "note": "California Extreme 2026（Santa Clara）の配信記録。"
+  },
+  {
+    "id": "P37-maxplaza",
+    "name": "マックスプラザ",
+    "area": "香川県",
+    "address": "香川県善通寺市",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-maxplaza"
+    ],
+    "web": "",
+    "x": "https://x.com/maxplazazen2G",
+    "note": "あすか120%の店内対戦会やexA配信交流会の記録があります。"
+  },
+  {
+    "id": "P37-nanakuma",
+    "name": "G-stage七隈",
+    "area": "福岡県",
+    "address": "福岡市城南区七隈8-4-8",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-nanakuma"
+    ],
+    "web": "",
+    "x": "https://x.com/Gstage_Nanakuma",
+    "note": "カプエス2や3rdの対戦拠点。第十次電光大戦の予選会場。"
+  },
+  {
+    "id": "P37-axe",
+    "name": "難波AXE",
+    "area": "大阪府",
+    "address": "大阪市難波",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-axe"
+    ],
+    "web": "",
+    "x": "https://x.com/axe_game",
+    "note": "関西カプエス2による月例ランキングバトルの配信。"
+  },
+  {
+    "id": "P37-hikari",
+    "name": "宇都宮アミューズメントヒカリ",
+    "area": "栃木県",
+    "address": "宇都宮市江野町7-13 プラザヒカリ1F",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-hikari"
+    ],
+    "web": "",
+    "x": "",
+    "note": "スパ2Xの店内対戦や日曜対戦会の記録があります。"
+  },
+  {
+    "id": "P37-apple",
+    "name": "アップルグランリバー大井川店",
+    "area": "静岡県",
+    "address": "焼津市下江留1327",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-apple"
+    ],
+    "web": "https://www.mamatop.com/apple/groigawa.html",
+    "x": "",
+    "note": "3rdの月例対戦会と静岡大会の会場。店舗関連の個人配信です。"
+  },
+  {
+    "id": "P37-reversal",
+    "name": "徳島ゲーセンリバース",
+    "area": "徳島県",
+    "address": "阿南市那賀川町",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-reversal"
+    ],
+    "web": "",
+    "x": "https://x.com/Reversal55",
+    "note": "3rdの初心者・中級者対戦会やGGXXの野試合を配信。店主の個人配信も含みます。"
+  },
+  {
+    "id": "P37-kyushu",
+    "name": "九州サード（イノカルチュア）",
+    "area": "九州",
+    "address": "",
+    "status": "コミュニティ",
+    "channels": [
+      "P37-kyushu"
+    ],
+    "web": "",
+    "x": "",
+    "note": "3rd九州大会の配信を担うコミュニティ。G-stage七隈での大会記録があります。"
+  },
+  {
+    "id": "P37-cube",
+    "name": "高円寺CUBE",
+    "area": "東京都",
+    "address": "杉並区高円寺南4-26-12 福丸ビルB1F",
+    "status": "営業状況未確認",
+    "channels": [
+      "P37-cube"
+    ],
+    "web": "",
+    "x": "",
+    "note": "高円寺のゲームスタジオキューブに関連する個人配信です。"
+  }
+]

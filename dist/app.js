@@ -41,6 +41,14 @@
   const byName = new Intl.Collator('ja');
   const groupButtons = new Map();
   const selectedGroups = new Set();
+  if (!snapshotPreview) {
+    const params = new URLSearchParams(location.search);
+    const state = params.get("state");
+    if (Object.hasOwn(labels,state)) { states.clear(); states.add(state); }
+    const game = params.get("game");
+    if (M.games.some(([id])=>id===game)) games.add(game);
+    for (const id of params.getAll("group")) if (id && choices.has(id)) selectedGroups.add(id);
+  }
   for (const [id,label] of choices) {
     const button = document.createElement('button');
     button.dataset.group = id;
@@ -58,7 +66,7 @@
     ids.unshift('');
     ids.forEach((id,index)=>{
       const {button,count} = groupButtons.get(id);
-      button.hidden = consistent && !!id && !total(id);
+      button.hidden = !selectedGroups.has(id) && consistent && !!id && !total(id);
       if (button.hidden) selectedGroups.delete(id);
       const text = total(id)+'件';
       if (count.textContent !== text) count.textContent = text;

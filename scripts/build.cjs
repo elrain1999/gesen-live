@@ -35,3 +35,4 @@ const snapshot = {
 };
 fs.writeFileSync('dist/streams.json',JSON.stringify(snapshot,null,2)+'\n');
 console.log(`Built: ${active.length} active channels (${source.channels.length} registry records preserved); Twitch live only; ${snapshot.streams.length} real stream records`);
+require('./guide.cjs').build(active);
