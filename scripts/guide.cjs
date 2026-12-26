@@ -17,8 +17,8 @@ const gameLink = id => link(id+'.html',gameNames.get(id));
 const list = items => '<div class="directory">'+items.join('')+'</div>';
 const days = [...'月火水木金土日'];
 const byId = new Map(venues.map(v=>[v.id,v]));
-const meetingText = ([d,g,p,t])=>escape(d+'曜 · '+p+' · '+(t==='未確認'?'時間未確認':t)+'　'+g);
-const warning = '2026年12月24日確認の開催記録です。次回の開催や時間は店舗の告知をご確認ください。';
+const meetingText = ([d,g,p,t,,source,url])=>escape(d+'曜 · '+p+' · '+(t==='未確認'?'時間未確認':t)+'　'+g)+(url?' · '+link(url,source):'');
+const warning = '資料確認日 2026年12月24日。過去の記録から整理した目安で、周期には推定を含みます。次回の開催や時間は店舗の告知をご確認ください。';
 const names = ['venues','games','meetups','tournaments',...byId.keys(),...gameNames.keys()];
 const pages = names.map(n=>n+'.html');
 const nav = ['配信一覧','店舗','ゲーム','対戦会','大会'].map((label,i)=>link(i?pages[i-1]:'../index.html',label)).join('');
@@ -53,6 +53,7 @@ function build(active) {
     if(v.address && v.address!==v.area && !/閉店|移転|個人/.test(v.status))
       links.push(link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.address+' '+v.name),'Google Maps'));
     const note = v.note || (titles.length ? titles.slice(0,3).join('、')+'などの定例イベントの記録があります。' :
+      v.broadcasts?.length ? v.broadcasts.slice(0,3).map(id=>gameNames.get(id)).join('、')+'の配信記録があります。' :
       v.area+'の「'+channels[0].display_name+'」の配信記録を探せます。');
     page(v.id,v.name,v.area+'・'+v.status+'。'+note,
       '<p class="detail">'+escape(v.area+' ／ '+v.status)+'（2026年12月調査）</p><p>'+escape(note)+'</p>'+
@@ -71,6 +72,7 @@ function build(active) {
       list(['live','archive'].map((state,i)=>link('../index.html?game='+id+'&state='+state,i?'アーカイブ（30日）':'ライブを探す')))+
       '<h2>配信実績のある店舗・グループ</h2><p>2026年12月26日時点の直近30日間。検索分類単位の記録です。</p>'+list(stores.map(venueLink)));
   }
+  assert.equal(new Set(meetings.map(e=>JSON.stringify(e.slice(0,5)))).size,meetings.length);
   const rows = meetings.map(e=>{
     const v=byId.get(e[4]);
     assert(days.includes(e[0]) && !/移転|^閉店/.test(v.status));

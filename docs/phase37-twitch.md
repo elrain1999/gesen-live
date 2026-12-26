@@ -34,14 +34,14 @@
 [hfsplay](https://www.twitch.tv/hfsplay) | — | HFSPlay | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [ladosetv](https://www.twitch.tv/ladosetv) | — | LaDOSE.net | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [canada3rdstrike](https://www.twitch.tv/canada3rdstrike) | — | Toronto 3rd Strikeコミュニティ | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
-[riz0ne](https://www.twitch.tv/riz0ne) | — | riz0ne | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
+[riz0ne](https://www.twitch.tv/riz0ne) | — | riz0ne | OVR-0014 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [ec3_arcade](https://www.twitch.tv/ec3_arcade) | — | EC3 Arcade | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [leftcoastbattleground](https://www.twitch.tv/leftcoastbattleground) | — | 南カリフォルニアの格闘ゲームコミュニティ | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [arcadeufo](https://www.twitch.tv/arcadeufo) | — | Arcade UFO | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [southeastthrowdownfgc](https://www.twitch.tv/southeastthrowdownfgc) | — | Southeast Throwdown | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [evo](https://www.twitch.tv/evo) | — | Evo | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [frostyfightclub](https://www.twitch.tv/frostyfightclub) | — | Frosty Fight Club | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
-[artcadedfw](https://www.twitch.tv/artcadedfw) | — | Artcade DFW | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
+[artcadedfw](https://www.twitch.tv/artcadedfw) | — | Artcade DFW | OVR-0010 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [stealtheshank](https://www.twitch.tv/stealtheshank) | — | StealTheShank | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [araki_sf3rdstrike](https://www.twitch.tv/araki_sf3rdstrike) | — | 高円寺CUBE | P37-cube | 配信実績 | なし | 除外 | YouTubeと重複 | 2026-12-26
 [tectectechno](https://www.twitch.tv/tectectechno) | — | 岩手県・台帳仮登録 | 未確認 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
