@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="model.js" defer></script><script src="data.js" defer></script><script src="app.js" defer></script>
 <script src="analytics-config.js" defer></script><script src="analytics.js" defer></script>
-<meta name="description" content="レトロ格闘ゲームを中心に、全国のゲームセンター対戦台のYouTube・Twitchのライブ配信とYouTubeの配信予定・アーカイブを集約。秋葉原Hey、ミカドなど75チャンネルの対戦台配信を、ゲーム・配信状態で絞り込んで探せます。">
+<meta name="description" content="レトロ格闘ゲームを中心に、全国のゲームセンター対戦台のYouTube・Twitchのライブ配信とYouTubeの配信予定・アーカイブを集約。秋葉原Hey、ミカドなど75チャンネルの対戦台配信を、店舗・ゲーム・配信状態で絞り込んで探せます。">
 <link rel="canonical" href="https://elrain1999.github.io/gesen-live/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ゲーセン対戦台LIVE｜全国のゲームセンター対戦台配信まとめ">
@@ -32,6 +32,8 @@
 <label>並び順 <select id="sort"><option value="viewers">同時視聴者数順</option><option value="time">開始が新しい順</option></select></label><button id="multi-live" type="button">Multi Live</button></div>
 <div id="games" role="group" aria-label="ゲームタイトル" hidden></div>
 </section>
+<button id="groups-toggle" aria-expanded="false" aria-controls="archive-groups">配信店舗・グループ</button>
+<div id="archive-groups" role="group" aria-label="配信店舗・グループ" hidden></div>
 <p id="fetch-status" role="status"></p>
 <div id="results">
 <div id="current-results"></div>
@@ -39,8 +41,6 @@
 <h2>アーカイブ<small id="archive-count"></small></h2>
 <label class="archive-search" for="archive-search">アーカイブのタイトル検索
 <input id="archive-search" type="search" placeholder="例：ガロスペ 対戦会"></label>
-<button id="groups-toggle" aria-expanded="false" aria-controls="archive-groups">配信店舗・グループ</button>
-<div id="archive-groups" role="group" aria-label="配信店舗・グループ" hidden></div>
 <div class="grid" id="archive-cards"></div>
 </section>
 <p id="empty-results" hidden></p>

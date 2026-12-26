@@ -53,3 +53,16 @@ for (const venue of guide.venues) {
   assert.equal(rowCount(readPage(venue.id+'.html')),guide.meetups.filter(e=>e.venueId===venue.id).length);
   assert(readPage('venues.html').includes('href="'+venue.id+'.html"'));
 }
+
+const llms=fs.readFileSync('dist/llms.txt','utf8');
+assert(llms.includes('/streams.json') && llms.includes('任意') && llms.includes('optional'));
+assert.equal((sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)||[]).length,pages.length+2);
+const {integrated,duplicate,outOfScope,pending,additional}=guide.coverage;
+assert.equal(integrated-duplicate-outOfScope-pending+additional,guide.meetups.length);
+assert(guide.meetups.every(e=>!e.date && e.cycle!=='単発'));
+assert(guide.pastEvents.every(e=>e.date && e.cycle==='単発'));
+assert.equal(new Set(guide.gameWorks.map(w=>w.title)).size,guide.gameWorks.length);
+for(const work of guide.gameWorks){
+  const {pathname,hash}=new URL(work.url);
+  assert(readPage(path.basename(pathname)).includes('id="'+hash.slice(1)+'"'));
+}

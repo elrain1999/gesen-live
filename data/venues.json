@@ -84,7 +84,7 @@
     "id": "s5",
     "name": "ビデオゲームミュージアム ロボット 深谷店",
     "area": "埼玉県",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-26）",
     "address": "深谷市上柴町西4-12-1",
     "web": "",
     "x": "https://x.com/VGM_Robot",
@@ -98,7 +98,9 @@
       "savior",
       "sf2",
       "third"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=0xvufMyygYg"
   },
   {
     "id": "s6",
@@ -147,7 +149,8 @@
       "CH-13-000003",
       "CH-13-000010"
     ],
-    "note": "旧店舗は2026年9月27日で営業終了。西台eスポフィールドでも大会の記録があります。"
+    "note": "旧店舗は2026年9月27日で営業終了。西台eスポフィールドでも大会の記録があります。",
+    "mapExcluded": true
   },
   {
     "id": "s10",
@@ -246,14 +249,14 @@
     "id": "s15",
     "name": "土浦ビデオゲームE201（旧中野TRF）",
     "area": "茨城県",
-    "status": "旧中野本館は閉店",
-    "address": "茨城県土浦市",
+    "status": "土浦で営業中（予約制）",
+    "address": "茨城県土浦市川口1-3-134 ザ・モール505 E棟201号",
     "web": "https://sites.google.com/view/tsuchiuratrf",
     "x": "",
     "channels": [
       "CH-13-000019"
     ],
-    "note": "土浦で予約制対戦台の配信が行われています。",
+    "note": "土浦で予約制の対戦台を営業しています。来店前に公式サイトで予約状況をご確認ください。",
     "broadcasts": [
       "fatalfury",
       "garousp",
@@ -264,13 +267,15 @@
       "sf2",
       "third",
       "puzzle"
-    ]
+    ],
+    "statusSource": "https://sites.google.com/view/tsuchiuratrf",
+    "statusChecked": "2026-12-26"
   },
   {
     "id": "s16",
     "name": "TINK ARCADE 横浜＠GAMERS-ROOM",
     "area": "神奈川県",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-25）",
     "address": "横浜市南区日枝町2-62",
     "web": "",
     "x": "https://x.com/hongo_yoshinori",
@@ -288,7 +293,9 @@
       "sfzero",
       "third",
       "puzzle"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=XiFfO5FV87k"
   },
   {
     "id": "s17",
@@ -403,6 +410,9 @@
   },
   {
     "id": "s24",
+    "relatedCommunityIds": [
+      "s25"
+    ],
     "name": "大須ビデオゲーム専門店 名古屋ガロスペスタジアム",
     "area": "愛知県",
     "status": "調査時営業中",
@@ -480,7 +490,8 @@
       "kof",
       "savior",
       "sf2"
-    ]
+    ],
+    "note": "店舗公式のほか、個人・大会コミュニティの関連チャンネルを含みます。"
   },
   {
     "id": "s29",
@@ -506,7 +517,7 @@
     "id": "s30",
     "name": "GAME星狩物語 岸和田店",
     "area": "大阪府",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-12）",
     "address": "岸和田市作才町1丁目3-2",
     "web": "",
     "x": "https://x.com/hoshikari_kishi",
@@ -516,13 +527,15 @@
     "broadcasts": [
       "kof",
       "third"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=GttxH__EW0Q"
   },
   {
     "id": "s31",
     "name": "ゲームセンターえくる",
     "area": "兵庫県",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-25）",
     "address": "神戸市灘区水道筋6-1-12",
     "web": "",
     "x": "https://x.com/eku_izayoi",
@@ -535,13 +548,15 @@
       "samuraispirits",
       "savior",
       "shinsam"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=X-2VHaQA-TU"
   },
   {
     "id": "s32",
     "name": "遊スペース マジカル",
     "area": "兵庫県",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-26）",
     "address": "神戸市中央区琴ノ緒町5-2-3",
     "web": "https://alps.ne.jp/pages/163/",
     "x": "https://x.com/yu_magical",
@@ -553,7 +568,9 @@
       "garousp",
       "hokuto",
       "kof"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=lsrM73yS3Fc"
   },
   {
     "id": "s33",
@@ -589,14 +606,16 @@
     "id": "s36",
     "name": "Artcade DFW・3rd Strike Open 2026",
     "area": "米国",
-    "status": "営業状況未確認",
-    "address": "",
-    "web": "",
+    "status": "火・金曜営業（公式案内）",
+    "address": "2824 Central Dr #330, Bedford, TX 76021, USA",
+    "web": "https://www.central-arts.org/single-project",
     "x": "",
     "channels": [
       "OVR-0010"
     ],
-    "note": "米国テキサス州の3rd Strike Open 2026関連配信。"
+    "note": "火曜日はストIII 3rdのフリープレイ対戦会。米国テキサス州の現地時間で掲載しています。入場時の寄付については公式案内をご確認ください。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.central-arts.org/single-project"
   },
   {
     "id": "s38",
@@ -624,14 +643,16 @@
     "id": "s39",
     "name": "フローラ・SAGAE ゲームコーナー",
     "area": "山形県",
-    "status": "営業状況未確認",
+    "status": "施設公式の店舗一覧に掲載",
     "address": "",
     "web": "https://www.flora-sagae.jp/",
     "x": "",
     "channels": [
       "P11-YT-UC16KVdqr-iRaYzHrt3XvGHg"
     ],
-    "note": "山形 名作アーケードゲーム俱楽部によるスパ2Xやヴァンパイア セイヴァーの対戦記録があります。"
+    "note": "山形 名作アーケードゲーム俱楽部によるスパ2Xやヴァンパイア セイヴァーの対戦記録があります。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.flora-sagae.jp/"
   },
   {
     "id": "s40",
@@ -650,9 +671,9 @@
     "id": "s41",
     "name": "2ND LOOP ARCADE",
     "area": "米国",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-21）",
     "address": "",
-    "web": "",
+    "web": "https://www.2ndlooparcade.com/",
     "x": "",
     "channels": [
       "P13-YT-UC0TbfXCMEL9V_c_gA7TnqBA"
@@ -660,7 +681,9 @@
     "broadcasts": [
       "savior",
       "puzzle"
-    ]
+    ],
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=E-o62GjWaog"
   },
   {
     "id": "OVR-0014",
@@ -680,78 +703,93 @@
     "name": "マックスプラザ",
     "area": "香川県",
     "address": "香川県善通寺市",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-25）",
     "channels": [
       "P37-maxplaza"
     ],
     "web": "",
     "x": "https://x.com/maxplazazen2G",
-    "note": "あすか120%の店内対戦会やexA配信交流会の記録があります。"
+    "note": "あすか120%の店内対戦会やexA配信交流会の記録があります。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=weztC6qeBLY"
   },
   {
     "id": "P37-nanakuma",
+    "relatedCommunityIds": [
+      "P37-kyushu"
+    ],
     "name": "G-stage七隈",
     "area": "福岡県",
     "address": "福岡市城南区七隈8-4-8",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-19）",
     "channels": [
       "P37-nanakuma"
     ],
     "web": "",
     "x": "https://x.com/Gstage_Nanakuma",
-    "note": "カプエス2や3rdの対戦拠点。第十次電光大戦の予選会場。"
+    "note": "カプエス2や3rdの対戦拠点。第十次電光大戦の予選会場。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=MdfdXv7w-Yc"
   },
   {
     "id": "P37-axe",
     "name": "難波AXE",
     "area": "大阪府",
     "address": "大阪市難波",
-    "status": "営業状況未確認",
+    "status": "2026年12月の設置店情報に掲載",
     "channels": [
       "P37-axe"
     ],
     "web": "",
     "x": "https://x.com/axe_game",
-    "note": "関西カプエス2による月例ランキングバトルの配信。"
+    "note": "関西カプエス2による月例ランキングバトルの配信。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www31.atwiki.jp/cvs2/pages/78.html"
   },
   {
     "id": "P37-hikari",
     "name": "宇都宮アミューズメントヒカリ",
     "area": "栃木県",
     "address": "宇都宮市江野町7-13 プラザヒカリ1F",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-24）",
     "channels": [
       "P37-hikari"
     ],
     "web": "",
     "x": "",
-    "note": "スパ2Xの店内対戦や日曜対戦会の記録があります。"
+    "note": "スパ2Xの店内対戦や日曜対戦会の記録があります。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=JgXAtXP-Hbc"
   },
   {
     "id": "P37-apple",
     "name": "アップルグランリバー大井川店",
     "area": "静岡県",
     "address": "焼津市下江留1327",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-19）",
     "channels": [
       "P37-apple"
     ],
     "web": "https://www.mamatop.com/apple/groigawa.html",
     "x": "",
-    "note": "3rdの月例対戦会と静岡大会の会場。店舗関連の配信です。"
+    "note": "3rdの月例対戦会と静岡大会の会場。店舗関連の配信です。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=Ms5NNCsG-2k"
   },
   {
     "id": "P37-reversal",
     "name": "徳島ゲーセンリバース",
     "area": "徳島県",
     "address": "阿南市那賀川町",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-20）",
     "channels": [
       "P37-reversal"
     ],
     "web": "",
     "x": "https://x.com/Reversal55",
-    "note": "3rdの初心者・中級者対戦会やGGXXの野試合を配信。店主の個人配信も含みます。"
+    "note": "3rdの初心者・中級者対戦会やGGXXの野試合を配信。店主の個人配信も含みます。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=2EZjdvcUKiY"
   },
   {
     "id": "P37-kyushu",
@@ -771,12 +809,14 @@
     "name": "高円寺CUBE",
     "area": "東京都",
     "address": "杉並区高円寺南4-26-12 福丸ビルB1F",
-    "status": "営業状況未確認",
+    "status": "直近の配信実績あり（2026-12-25）",
     "channels": [
       "P37-cube"
     ],
     "web": "",
     "x": "",
-    "note": "高円寺のゲームスタジオキューブに関連する個人配信です。"
+    "note": "高円寺のゲームスタジオキューブに関連する個人配信です。",
+    "statusChecked": "2026-12-26",
+    "statusSource": "https://www.youtube.com/watch?v=AreKnn4Hp7Q"
   }
 ]
