@@ -16,8 +16,8 @@ const {root,production}=require('./tests/helpers.cjs');
       const requestPath=new URL(req.url,'http://localhost').pathname;
       const pathname=requestPath.startsWith(projectPath) ? requestPath.slice(projectPath.length-1) : requestPath;
       const name=pathname==='/'?'index.html':pathname.slice(1);
-      if(!['index.html','about.html','style.css','model.js','data.js','app.js','streams.json','analytics-config.js','analytics.js','multi.html','multi.css','multi.js'].includes(name) &&
-         !/^banners\/[a-z0-9-]+\.webp$/.test(name)){res.writeHead(404);res.end();return;}
+      if(!['guide.css','meetups.js','index.html','about.html','style.css','model.js','data.js','app.js','streams.json','analytics-config.js','analytics.js','multi.html','multi.css','multi.js'].includes(name) &&
+         !require('./scripts/guide.cjs').pages.some(file=>name==='guide/'+file) && !/^banners\/[a-z0-9-]+\.webp$/.test(name)){res.writeHead(404);res.end();return;}
       try{const body=await fs.readFile(path.join(root,'dist',name));res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.webp':'image/webp'})[path.extname(name)]);res.end(body);}catch{res.writeHead(500);res.end();}
     });
     await new Promise((resolve,reject)=>{host.once('error',reject);host.listen(0,'127.0.0.1',resolve);});
@@ -397,6 +397,7 @@ const {root,production}=require('./tests/helpers.cjs');
         await page.close();
       }
     }
+    await require('./tests/guide-browser.cjs')(browser,base+projectPath);
     await testPreview(browser);
     await require('./tests/multi-browser.cjs')(browser,base,projectPath,fixture);
     console.log('PASS browser: both site paths, mobile widths, keyboard and card targets, filters, sorting, errors and available real previews');

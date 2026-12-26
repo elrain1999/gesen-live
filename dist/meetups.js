@@ -20,6 +20,10 @@
   }
   form.hidden = false;
   form.onchange = filter;
-  form.onreset = () => queueMicrotask(filter);
+  form.onreset = event => {
+    event.preventDefault();
+    for (const select of form.querySelectorAll("select")) select.selectedIndex = 0;
+    filter();
+  };
   filter();
 })();
