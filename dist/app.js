@@ -41,12 +41,23 @@
   const byName = new Intl.Collator('ja');
   const groupButtons = new Map();
   const selectedGroups = new Set();
+  const clearSeries = byId('series-clear');
+  let series;
+  function resetSeries(){
+    if(!series)return;
+    series=undefined;
+    const url=new URL(location.href);
+    url.searchParams.delete('game');
+    history.replaceState(null,'',url);
+  }
+  clearSeries.onclick=()=>{resetSeries();render();byId('games-toggle').focus();};
   if (!snapshotPreview) {
     const params = new URLSearchParams(location.search);
     const state = params.get("state");
     if (Object.hasOwn(labels,state)) { states.clear(); states.add(state); }
     const game = params.get("game");
     if (M.games.some(([id])=>id===game)) games.add(game);
+    else series=M.guideSeries.find(([id])=>id===game);
     for (const id of params.getAll("group")) if (id && choices.has(id)) selectedGroups.add(id);
   }
   for (const [id,label] of choices) {
@@ -102,6 +113,7 @@
   });
   gamePanel.addEventListener('click', event => {
     if (!event.target.matches('[data-game]')) return;
+    resetSeries();
     const game = event.target.dataset.game;
     if (game) toggle(games,game);
     else games.clear();
@@ -140,15 +152,20 @@
   }
   function render() {
     for (const b of byId('states').children) b.setAttribute('aria-pressed',String(states.has(b.dataset.state)));
-    for (const b of gamePanel.children) b.setAttribute('aria-pressed',String(b.dataset.game ? games.has(b.dataset.game) : !games.size));
-    byId('games-toggle').textContent=games.size?'ゲーム選択（'+games.size+'）':'ゲーム選択';
+    for (const b of gamePanel.children) b.setAttribute('aria-pressed',String(b.dataset.game ? games.has(b.dataset.game) : !games.size && !series));
+    byId('games-toggle').textContent=games.size?'ゲーム '+games.size:'ゲーム選択';
+    clearSeries.hidden=!series;
+    if(series){
+      clearSeries.textContent=series[1]+' ×';
+      clearSeries.setAttribute('aria-label',series[1]+'の絞り込みを解除');
+    }
     byId('archive').hidden = !states.has('archive');
     const keywords = searchText(archiveSearch.value).trim().split(/\s+/).filter(Boolean);
     const now = Date.now();
     const provider = snapshot.providers?.YouTube?.status;
     const generated = Date.parse(snapshot.generated_at);
     const view = M.publicStreams(snapshot,registered,now);
-    const rows=view.rows.filter(s=>states.has(s.status) && (!games.size || s.game.some(tag=>games.has(tag))));
+    const rows=view.rows.filter(s=>states.has(s.status) && (!series || series[2].test(s.title.normalize('NFKC'))) && (!games.size || s.game.some(tag=>games.has(tag))));
     const stalled = snapshot.schema_version && now - generated >= M.liveMaxAge;
     let notice = stalled ? '更新が止まっています。現在のライブ配信状況は確認できません。' : error;
     if (!notice) {
@@ -205,7 +222,8 @@
     updateGroupCounts(summary);
     for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
     const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
-    groupToggle.textContent = selectedGroups.size ? '配信店舗・グループ（'+selection+'）' : '配信店舗・グループ';
+    groupToggle.textContent = selectedGroups.size ? '店舗 '+selectedGroups.size : '配信店舗';
+    groupToggle.setAttribute('aria-label','配信店舗・グループ（'+selection+'）');
     const archives = archiveRows.filter(matchesGroup);
     const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';

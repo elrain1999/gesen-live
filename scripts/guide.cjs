@@ -15,7 +15,9 @@ const link = (url,label) => {
   return '<a href="'+escape(url)+'"'+target+'>'+escape(label)+'</a>';
 };
 const venueLink = v => link(v.id+'.html',v.name);
-const gameNames = new Map(model.games.map(([id,name])=>[id,name]));
+const filters = new Map(model.games.map(([id,name])=>[id,name]));
+const guideOnly = model.guideSeries.map(([id,name])=>[id,name+'シリーズ']);
+const gameNames = new Map([...filters,...guideOnly]);
 const works = require('../data/game-works.json');
 const parents = new Map(model.games.filter(g=>g[3]).map(([id,,,parent])=>[id,parent]));
 const categories = [...gameNames.keys()].filter(id=>!parents.has(id));
@@ -31,11 +33,21 @@ const {prepare,schedule}=require('./meetings.cjs');
 const {directory}=require('./venue-map.cjs');
 const allRecords=prepare(meetings,byId);
 const records=allRecords.filter(e=>!e.date);
-const past=allRecords.filter(e=>e.date).sort((a,b)=>b.date.localeCompare(a.date));
-function pastList(items,showVenue=false) {
-  return items.length?'<h2>過去の単発イベント</h2>'+items.map(e=>
-    '<article><time>'+e.date+'</time> '+escape(e.title+' '+e.type)+
-    (showVenue?' · '+venueLink(byId.get(e.venueId)):'')+' · '+link(e.source,e.evidence)+'</article>').join(''):'';
+const pastGames=new Map([['ストIII 3rd','third'],['あすか120%エクサレント','asuka120']]);
+const past=allRecords.filter(e=>e.date).sort((a,b)=>b.date.localeCompare(a.date)).map(e=>{
+  const category=pastGames.get(e.title);
+  assert(categories.includes(category),'Missing event series for '+e.title);
+  return {...e,category};
+});
+function pastList(id) {
+  const items=past.filter(e=>e.category===id);
+  if(!items.length)return '';
+  return '<h2>過去の開催実績</h2>'+items.map(e=>{
+    const tournament=tournaments.find(([start,,,,,source])=>source===e.source&&start===e.date);
+    const detail=tournament?link('tournaments.html#event-'+e.date,tournament[2]):
+      link(e.source,e.title+' '+e.type);
+    return '<article><time>'+e.date+'</time> · '+venueLink(byId.get(e.venueId))+'<br>'+detail+'</article>';
+  }).join('');
 }
 const names = ['venues','games','meetups','tournaments',...byId.keys(),...gameNames.keys()];
 const pages = names.map(n=>n+'.html');
@@ -87,18 +99,13 @@ function build(active) {
       (v.address?'<p>'+escape(v.address)+'</p>':'')+list(links)+
       '<h2>配信チャンネル</h2>'+list([...channels,...related].map(c=>
         link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+c.display_name)))+
-      list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'このチャンネルの配信')])+
+      list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'動画を探す')])+
       (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):'')+
-      (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):'')+
-      pastList(past.filter(e=>e.venueId===v.id)));
+      (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):''));
   }
   const anchor=(id,index)=>id+'.html#work-'+index;
-  page('games','ゲーム紹介','シリーズごとに対戦ゲームの特徴を紹介。作品名から各紹介へ移動できます。',
-    categories.map(id=>{
-      const entries=worksFor(id);
-      return '<section class="game-section"><h2>'+link(id+'.html',categoryLabel(id))+'</h2>'+
-        (entries.length>1?list(entries.map(([name],i)=>link(anchor(id,i),name))):'<p>'+escape(entries[0][1])+'</p>')+'</section>';
-    }).join(''));
+  page('games','ゲーム紹介','シリーズや単独作品からゲームの特徴や配信を探せます。',
+    '<div class="series-index">'+categories.map(id=>link(id+'.html',categoryLabel(id))).join('')+'</div>');
   for(const [id,label] of gameNames) {
     const [,alias,series,year,maker,summary] = games[id];
     const stores = venues.filter(v=>v.broadcasts?.includes(id));
@@ -107,22 +114,21 @@ function build(active) {
     const intro=entries.length>1?entries.map(([name])=>name).slice(0,3).join('、')+'などの作品紹介。':summary;
     page(id,categoryLabel(id),label+'。'+intro,
       (entries.length===1?'<p class="detail">'+heading+' ／ '+escape(alias)+'</p>':'')+
-      list(['live','archive'].map((state,i)=>link('../index.html?game='+id+'&state='+state,i?'アーカイブ（30日）':'ライブを探す')))+
+      list([link('../index.html?game='+id,'動画を探す')])+
       entries.map(([name,blurb,child],i)=>
         '<article id="work-'+i+'"><h2>'+escape(name)+'</h2>'+
-        (i===0?'<p class="detail">'+escape(year+'年稼働 · '+maker+(entries.length>1?' · '+alias:''))+'</p>':'')+
-        '<p>'+escape(blurb)+'</p>'+(child?link(child+'.html',name+'の配信を探す'):'')+'</article>').join('')+
-      '<h2>配信実績のある店舗・グループ</h2><p>2026年12月26日時点の直近30日間。検索分類単位の記録です。</p>'+list(stores.map(venueLink)));
+        (i===0?'<p class="detail">'+escape([year&&year+'年稼働',maker,entries.length>1&&alias].filter(Boolean).join(' · '))+'</p>':'')+
+        '<p>'+escape(blurb)+'</p>'+(child?link(child+'.html',name+'の詳細'):'')+'</article>').join('')+
+      (stores.length?'<h2>配信実績のある店舗・グループ</h2><p>2026年12月26日時点の直近30日間。検索分類単位の記録です。</p>'+list(stores.map(venueLink)):'')+
+      pastList(id));
   }
   page('meetups','対戦会検索','曜日、地域、店舗、シリーズやゲーム別に開催記録を検索できます。',
-    '<div id="filters" hidden></div><output aria-live="polite"></output>'+schedule(records,escape,link,true)+
-    '<details><summary>掲載範囲と過去の単発イベント</summary>'+
-    '<p>2026年12月24日の統合表254件から、重複1件と対象外の会場・チャンネル5件を除き、種別や周期の根拠が不足する20件を保留しました。残る228件に店舗別調査の4件を加えています。単発の記録は検索件数に含めていません。</p>'+
-    pastList(past,true)+'</details>');
+    '<div id="filters" hidden></div><output aria-live="polite"></output>'+schedule(records,escape,link,true));
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   const events=tournaments.map(([start,end,name,place,game,source,video,label])=>{
     assert(start<=end && /^\d{4}-\d{2}-\d{2}$/.test(start));
-    return {start,end,name,place,game,source,sourceLabel:label||'公式情報',video:video||null,
+    const fragment=past.some(e=>e.source===source&&e.date===start)?'event-'+start:null;
+    return {start,end,name,place,game,source,...(fragment?{fragment}:{}),sourceLabel:label||'公式情報',video:video||null,
       status:end<today?'過去':start>today?'開催予定':'開催期間中'};
   });
   page('tournaments','全国大会・大型イベント','格闘ゲームなどの大会日程、会場、種目、公式情報と映像。',
@@ -131,7 +137,7 @@ function build(active) {
       const group=events.filter(e=>(e.status==='過去')===Boolean(i));
       if(!i)group.reverse();
       return '<h2>'+label+'</h2>'+(group.length?group.map(e=>
-        '<article><strong>'+escape(e.name)+'</strong><p><time>'+e.start+'</time>'+(e.end===e.start?'':' 〜 <time>'+e.end+'</time>')+
+        '<article'+(e.fragment?' id="'+e.fragment+'"':'')+'><strong>'+escape(e.name)+'</strong><p><time>'+e.start+'</time>'+(e.end===e.start?'':' 〜 <time>'+e.end+'</time>')+
         ' ／ '+escape(e.place)+'<br>'+escape(e.game)+'</p>'+link(e.source,e.sourceLabel)+(e.video?'　'+link(e.video,'配信・映像情報'):'')+'</article>').join(''):'<p>掲載情報はありません。</p>');
     }).join(''));
   const url=id=>base+'guide/'+id+'.html';
@@ -146,11 +152,12 @@ function build(active) {
     gameWorks:categories.flatMap(id=>worksFor(id).map(([title,summary,child],i)=>({
       title,summary,category:id,url:base+'guide/'+anchor(id,i),...(child?{detail:url(child)}:{})
     }))),
-    games:[...gameNames].map(([id,name])=>{
+    guideSeries:guideOnly.map(([id,name])=>({id,name,url:url(id)})),
+    games:[...filters].map(([id,name])=>{
       const [title,alias,series,year,maker,summary]=games[id];
       return {id,name,title,alias,series,year,maker,summary,url:url(id)};
     }),
-    pastEvents:past.map(e=>({...e,venueUrl:url(e.venueId)})),
+    pastEvents:past.map(e=>({...e,venueUrl:url(e.venueId),gameUrl:url(e.category)})),
     meetups:records.map(e=>({...e,venueUrl:url(e.venueId)})),tournaments:events};
   fs.writeFileSync('dist/guide.json',JSON.stringify(data)+'\n');
   fs.writeFileSync('dist/llms.txt',[
@@ -163,7 +170,7 @@ function build(active) {
     '## 公開ガイド','',
     `生成日 ${today} JST ／ 店舗・グループ ${venues.length} ／ 作品 ${data.gameWorks.length} ／ 対戦会等 ${records.length} ／ 大会 ${events.length}`,'',
     ...['venues','games','meetups','tournaments'].map((id,i)=>'- ['+['店舗','ゲーム','対戦会検索','全国大会'][i]+']('+url(id)+')'),
-    '- [公開データ]('+base+'guide.json) games は検索分類、gameWorks は紹介作品。meetups は推定を含み、pastEvents は単発の過去記録です。大会と重複する場合があります。',
+    '- [公開データ]('+base+'guide.json) games はゲーム選択の分類、guideSeries は紹介専用の追加シリーズ、gameWorks は紹介作品。meetups は推定を含み、pastEvents は単発の過去記録です。大会と重複する場合があります。',
     'checked は資料確認日、evidence は根拠・確度。配信例は今後の開催や周期を保証しません。source が空の場合は店舗ページの公式情報をご確認ください。生成日は確認日と異なります。',
     '- [サイトマップ]('+base+'sitemap.xml)','',
     '## 出典リンクのお願い','',

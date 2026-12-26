@@ -21,11 +21,13 @@ button[aria-pressed=true]::before { content:'✓ '; }
 :focus-visible { outline:3px solid #8ddfff; outline-offset:2px }
 [hidden] { display:none!important }
 #states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; max-width:520px }
-.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:10px }
-.controls label,.stamp,.meta { color:var(--muted); font-size:.82rem }
+.controls { display:grid; grid-template-columns:1fr .94fr 1.18fr 1fr; gap:6px; max-width:520px; margin-top:10px }
+.stamp,.meta { color:var(--muted); font-size:.82rem }
 :is(#games-toggle,#groups-toggle)::after { content:' ▾' } :is(#games-toggle,#groups-toggle)[aria-expanded=true]::after { content:' ▴' }
 #games, #archive-groups { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
-#groups-toggle { margin-top:8px; max-width:100%; overflow-wrap:anywhere }
+.controls > * { min-width:0; padding-inline:3px; white-space:nowrap }
+.controls select { text-align:center; width:100%; appearance:none; padding-right:14px; background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 8px center / 4px 4px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) right 4px center / 4px 4px no-repeat,var(--panel) }
+#series-clear { margin-top:8px; border-color:var(--accent); color:var(--accent) }
 #archive-groups { max-height:40vh; overflow-y:auto }
 #archive-groups button { display:flex; align-items:center; gap:6px; text-align:left }
 #archive-groups button span:first-child { flex:1; min-width:0; overflow-wrap:anywhere }
@@ -58,17 +60,11 @@ h3 { margin:0 0 4px; font-size:1rem; overflow-wrap:anywhere; line-height:1.45 }
 @media(max-width:540px){ .grid{grid-template-columns:1fr} .card{display:grid;grid-template-columns:36% minmax(0,1fr); align-items:center} .thumb{border-radius:5px;margin-left:7px} .body{padding:9px} h3{font-size:.94rem} .meta{font-size:.76rem} }
 @media(max-width:540px) {
   #top-banner { aspect-ratio:25 / 11; object-fit:cover; object-position:center top }
-  .controls { gap:6px }
-  .controls label { display:flex; align-items:center; gap:4px; white-space:nowrap }
-  .controls button, .controls select { font-size:.8rem; padding-inline:6px }
+  .controls { gap:clamp(3px, 1vw, 6px) }
+  .controls > * { font-size:clamp(11px,3.45vw,14px); padding-inline:1px }
   .stamp, #about-link { font-size:.75rem }
   .stamp-zone { display:none }
   .stamp-zone-short { display:inline; margin-left:.3em; text-decoration:none }
-}
-@media(max-width:360px) {
-  .controls { gap:4px }
-  .controls label { gap:3px }
-  .controls button, .controls select { font-size:.75rem; padding-inline:4px }
 }
 .header-meta { gap:4px }
 .header-meta a { white-space:nowrap }

@@ -28,12 +28,16 @@
 <div id="states" role="group" aria-label="配信状態">
 <button data-state="live" aria-pressed="true">ライブ</button><button data-state="upcoming" aria-pressed="true">予定</button><button data-state="archive" aria-pressed="true">アーカイブ</button>
 </div>
-<div class="controls"><button id="games-toggle" aria-expanded="false" aria-controls="games">ゲーム選択</button>
-<label>並び順 <select id="sort"><option value="viewers">同時視聴者数順</option><option value="time">開始が新しい順</option></select></label><button id="multi-live" type="button">Multi Live</button></div>
+<div class="controls">
+<button id="games-toggle" aria-expanded="false" aria-controls="games">ゲーム選択</button>
+<button id="groups-toggle" aria-expanded="false" aria-controls="archive-groups">配信店舗</button>
+<select id="sort" aria-label="並び順"><option value="viewers">視聴者数順</option><option value="time">新しい順</option></select>
+<button id="multi-live" type="button">Multi Live</button>
+</div>
 <div id="games" role="group" aria-label="ゲームタイトル" hidden></div>
-</section>
-<button id="groups-toggle" aria-expanded="false" aria-controls="archive-groups">配信店舗・グループ</button>
 <div id="archive-groups" role="group" aria-label="配信店舗・グループ" hidden></div>
+<button id="series-clear" hidden></button>
+</section>
 <p id="fetch-status" role="status"></p>
 <div id="results">
 <div id="current-results"></div>
