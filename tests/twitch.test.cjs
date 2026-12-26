@@ -17,8 +17,8 @@ const live=kohatsu.map((c,i)=>({type:'live',id:String(100+i),user_id:c.twitch_us
   user_name:c.display_name,title:'KOF98 対戦',started_at:now,viewer_count:i,thumbnail_url:'https://static-cdn.jtvnw.net/live_user-'+c.twitch_login+'-{width}x{height}.jpg'}));
 const mock=(data,status=200,headers)=>async url=>url.endsWith('/token')?reply(token):reply({data},status,headers);
 
-test('eight approved IDs use one live request; five Kohatsu feeds, no VOD or schedule',async()=>{
- assert.deepEqual(channels.map(c=>c.twitch_login).sort(),['fantasistaokayama','gamenewton','kouhatsu','kouhatsu2','kouhatsu3','kouhatsu5','kouhatsu6','sab1nuk1']);
+test('nine approved IDs use one live request; five Kohatsu feeds, no VOD or schedule',async()=>{
+ assert.deepEqual(channels.map(c=>c.twitch_login).sort(),['fantasistaokayama','gamenewton','kouhatsu','kouhatsu2','kouhatsu3','kouhatsu5','kouhatsu6','newton_ooyama','sab1nuk1']);
  const calls=[];
  const fetcher=async(url,init)=>{
    const u=new URL(url);calls.push(u.pathname);
@@ -91,4 +91,15 @@ test('independent Twitch step preserves YouTube and never publishes secrets or r
    assert.doesNotMatch(JSON.stringify(result),/mock-(client|secret|token)/);
  }
  assert.equal(JSON.parse(fs.readFileSync(cache)).YouTube.search_used,22);
+});
+
+test('Newton tournament feeds retain distinct owners and share one venue',async()=>{
+ const feeds=channels.filter(c=>['gamenewton','newton_ooyama'].includes(c.twitch_login));
+ const rows=feeds.map((c,i)=>({...live[0],id:String(200+i),user_id:c.twitch_user_id,user_login:c.twitch_login,user_name:c.display_name}));
+ const result=await collect(channels,{...options,fetcher:mock(rows)});
+ assert.equal(result.telemetry.streams,1);
+ assert.deepEqual(result.streams.map(s=>[s.source_channel_id,s.channel_id]),
+   [['72552651','CH-13-000003'],['41255767','CH-13-000010']]);
+ const catalog=M.archiveCatalog(registered);
+ for(const stream of result.streams)assert.equal(catalog.groups.get(stream.channel_id),'newton');
 });

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /gesen-live/
+Sitemap: https://elrain1999.github.io/gesen-live/sitemap.xml

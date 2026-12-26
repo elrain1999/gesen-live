@@ -16,8 +16,8 @@ const {root,production}=require('./tests/helpers.cjs');
       const requestPath=new URL(req.url,'http://localhost').pathname;
       const pathname=requestPath.startsWith(projectPath) ? requestPath.slice(projectPath.length-1) : requestPath;
       const name=pathname==='/'?'index.html':pathname.slice(1);
-      if(!['index.html','about.html','style.css','model.js','data.js','app.js','streams.json','analytics-config.js','analytics.js','multi.html','multi.css','multi.js'].includes(name) &&
-         !/^banners\/[a-z0-9-]+\.webp$/.test(name)){res.writeHead(404);res.end();return;}
+      if(!['guide.css','meetups.js','index.html','about.html','style.css','model.js','data.js','app.js','streams.json','analytics-config.js','analytics.js','multi.html','multi.css','multi.js'].includes(name) &&
+         !require('./scripts/guide.cjs').pages.some(file=>name==='guide/'+file) && !/^banners\/[a-z0-9-]+\.webp$/.test(name)){res.writeHead(404);res.end();return;}
       try{const body=await fs.readFile(path.join(root,'dist',name));res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html','.webp':'image/webp'})[path.extname(name)]);res.end(body);}catch{res.writeHead(500);res.end();}
     });
     await new Promise((resolve,reject)=>{host.once('error',reject);host.listen(0,'127.0.0.1',resolve);});
@@ -156,11 +156,11 @@ const {root,production}=require('./tests/helpers.cjs');
         'すべて','餓狼伝説SPECIAL','真サムライスピリッツ','ストリートファイターIII 3rd STRIKE',
         'CAPCOM VS. SNK 2','ヴァンパイアシリーズ','ストリートファイターIIシリーズ','北斗の拳',
         'ストリートファイターZEROシリーズ','ザ・キング・オブ・ファイターズシリーズ',
-        'ギルティギアシリーズ','餓狼伝説シリーズ','サムライスピリッツシリーズ'
+        'ギルティギアシリーズ','餓狼伝説シリーズ','サムライスピリッツシリーズ','エヌアイン'
       ]);
       await page.setViewportSize({width:320,height:844});
       for(const button of await page.locator('#games button:not([data-game=""])').all()) await button.click();
-      assert.match(await page.locator('#games-toggle').innerText(),/12/);
+      assert.match(await page.locator('#games-toggle').innerText(),/13/);
       assert.ok(await controlsFit(),'controls share a row at 320px with all categories selected');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.click('[data-game=""]');
@@ -397,6 +397,7 @@ const {root,production}=require('./tests/helpers.cjs');
         await page.close();
       }
     }
+    await require('./tests/guide-browser.cjs')(browser,base+projectPath);
     await testPreview(browser);
     await require('./tests/multi-browser.cjs')(browser,base,projectPath,fixture);
     console.log('PASS browser: both site paths, mobile widths, keyboard and card targets, filters, sorting, errors and available real previews');
