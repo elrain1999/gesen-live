@@ -64,7 +64,7 @@ test('independent titles and series can coexist as unique tags',()=>{
     ['サムライスピリッツ零SP / ＫＯＦ２００２ＵＭ',['kof','samuraispirits']],
     ['ガロスペ / Fatal Fury Special',['garousp','fatalfury']]
   ])assert.deepEqual(M.classify(title),tags,title);
-  assert.deepEqual(M.games.map(([id])=>id),['garousp','shinsam','third','cvs2','savior','sf2','hokuto','sfzero','kof','guiltygear','fatalfury','samuraispirits','eneins']);
+  assert.deepEqual(M.games.map(([id])=>id),['garousp','shinsam','third','cvs2','savior','sf2','hokuto','sfzero','kof','guiltygear','fatalfury','samuraispirits','eneins','puzzle']);
 });
 test('URL allowlists reject injected or unrelated links and thumbnails',()=>{
   for(const value of ['javascript:alert(1)','http://youtube.com/','https://youtube.com.evil.test/',new URL('/', 'https://' + ['user:pass', 'youtube.com'].join('@')).href,'https://example.com/'])assert.equal(M.safeUrl(value,'YouTube'),null);
@@ -179,8 +179,22 @@ test('one EN-EINS filter covers the three titles and aliases',()=>{
   for(const title of ['アカツキ','アカツキ電光戦記 Ausf.Achse','Akatsuki Blitzkampf','エヌアイン','EN-EINS','ＥＮ－ＥＩＮＳ','エヌアイン完全世界','エヌアイン完全世界 Anastasis','Anastasis','アナスタシス'])
     assert.deepEqual(M.classify(title),['eneins']);
   assert.deepEqual(M.classify('KOF98 / EN-EINS'),['kof','eneins']);
-  for(const title of ['テトリス','対戦ぱずるだま','ぷよぷよ','Anastasia'])assert.deepEqual(M.classify(title),[]);
+  assert.deepEqual(M.classify('Anastasia'),[]);
   const handles=registered.map(c=>c.youtube_handle?.toLowerCase()).filter(Boolean);
   assert.equal(new Set(handles).size,handles.length);
   assert.equal(registered.filter(c=>c.youtube_channel_id==='UCu0k14jjyUBr8S1UtdtIg0w').length,1);
+});
+
+test('puzzle titles and tournament aliases share a single filter',()=>{
+  for(const title of [
+    'テトリス','Tetris: The Grand Master','ぷよぷよ通','Puyo Puyo','対戦ぱずるだま','ときメモパズルダマ',
+    'パズルボブル２大会','Puzzle Bobble 2','Bust-A-Move','ストリートファイターパズル',
+    'スーパーパズルファイターⅡＸ','Puzzle Fighter Tournament #8','Super Puzzle Fighter II Turbo','SPF2X',
+    '【馬場】クレオパトラフォーチュン＋ 大会','池袋ゲーセンミカド ビグテト WBC大会',
+    'マジカルドロップ３対戦会','めざせ！戦球王！大会','ソルダム大会','マネーアイドルエクスチェンジャー',
+    'Magical Drop III','マジドロ＆ソルダム','ﾊﾟｽﾞﾙﾎﾞﾌﾞﾙ'
+  ]) assert.deepEqual(M.classify(title),['puzzle'],title);
+  for(const title of ['バブルボブル','パズルの話','WBC大会','Soldamian','マジカル'])assert.deepEqual(M.classify(title),[],title);
+  assert.deepEqual(M.classify('ストリートファイターII'),['sf2']);
+  assert.deepEqual(M.classify('スパ2X / パズルファイター'),['sf2','puzzle']);
 });

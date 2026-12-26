@@ -23,6 +23,21 @@ module.exports = async (browser,root) => {
   await page.locator('a[href*="state=live"]').click();
   assert.equal(await page.locator('[data-game=eneins]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-state=archive]').getAttribute('aria-pressed'),'false');
+  await page.goto(root+'guide/games.html');
+  await page.getByRole('link',{name:'パズル',exact:true}).click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const now=new Date().toISOString();
+  const streams=['ビグテト WBC大会','ストリートファイターII'].map((title,i)=>({
+    title,id:'puzzle0000'+i,channel_id:'CH-01-000001',status:'archive',starts_at:now,fetched_at:now,
+    url:'https://www.youtube.com/watch?v=puzzle0000'+i
+  }));
+  await page.route('**/streams.json',route=>route.fulfill({json:{
+    schema_version:1,generated_at:now,providers:{YouTube:{status:'ok'}},streams,checks:[]
+  }}));
+  await page.locator('a[href*="state=archive"]').click();
+  await page.getByText('ビグテト WBC大会',{exact:true}).waitFor();
+  assert.equal(await page.locator('[data-game=puzzle]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#archive-count').textContent(),'1件');
   assert.deepEqual(errors,[]);
   await page.close();
 };

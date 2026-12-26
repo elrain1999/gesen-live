@@ -156,11 +156,11 @@ const {root,production}=require('./tests/helpers.cjs');
         'すべて','餓狼伝説SPECIAL','真サムライスピリッツ','ストリートファイターIII 3rd STRIKE',
         'CAPCOM VS. SNK 2','ヴァンパイアシリーズ','ストリートファイターIIシリーズ','北斗の拳',
         'ストリートファイターZEROシリーズ','ザ・キング・オブ・ファイターズシリーズ',
-        'ギルティギアシリーズ','餓狼伝説シリーズ','サムライスピリッツシリーズ','エヌアイン'
+        'ギルティギアシリーズ','餓狼伝説シリーズ','サムライスピリッツシリーズ','エヌアイン','パズル'
       ]);
       await page.setViewportSize({width:320,height:844});
       for(const button of await page.locator('#games button:not([data-game=""])').all()) await button.click();
-      assert.match(await page.locator('#games-toggle').innerText(),/13/);
+      assert.match(await page.locator('#games-toggle').innerText(),/14/);
       assert.ok(await controlsFit(),'controls share a row at 320px with all categories selected');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.click('[data-game=""]');
