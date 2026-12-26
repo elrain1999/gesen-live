@@ -17,6 +17,9 @@ module.exports = async (browser,root) => {
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
   }
+  assert.deepEqual(await page.locator('header nav a').allTextContents(),['店舗','ゲーム','対戦会検索','大会']);
+  assert.equal(await page.locator('header .header-meta a').first().getAttribute('href'),'../index.html');
+  assert.equal(await page.locator('header strong').evaluate(el=>getComputedStyle(el).textAlign),'center');
   const total=await page.locator('li').count();
   assert.equal(await page.locator('select').count(),0);
   for(const [key,value] of Object.entries({day:'水曜日',area:'関西',venue:'KO-HATSU',game:'エヌアイン完全世界 Anastasis'})){
@@ -45,6 +48,11 @@ module.exports = async (browser,root) => {
     assert.equal(await related.getAttribute('target'),'_blank');
   }
   await page.goto(root+'guide/venues.html');
+  await page.getByRole('link',{name:'青森 いな@餓狼青森'}).click();
+  assert.equal(await page.locator('h1').innerText(),'いな@餓狼青森');
+  await page.locator('header a[href="../about.html"]').click();
+  assert.equal(await page.locator('.about h1').evaluate(el=>getComputedStyle(el).textAlign),'center');
+  await page.locator('a[href="guide/venues.html"]').click();
   assert.equal(await page.locator('a[href="s27.html"]').count(),0);
   assert.equal(await page.locator('[data-zoom="関西"] b').innerText(),'7');
   assert.equal(await page.locator('[data-zoom="関東"] b').innerText(),'13');

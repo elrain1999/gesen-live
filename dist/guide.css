@@ -9,7 +9,9 @@ ul { list-style:none; padding:0 }
 li, article { border-bottom:1px solid var(--line); padding:14px 0 }
 article strong { font-size:1.1rem }
 @media(max-width:480px) { nav { gap:4px } nav a { padding:6px; font-size:.86rem } }
-nav { display:grid; grid-template-columns: repeat(5,auto); justify-content:start }
+header { text-align:center; padding-top:4px }
+header .header-meta { font-size:.9rem }
+nav { display:grid; grid-template-columns:repeat(4,1fr); margin:8px 0 }
 nav a { justify-content:center; white-space:nowrap }
 .meetup-notice { line-height:1.65 }
 .detail, small, .columns { color:var(--muted); font-size:.84rem }
