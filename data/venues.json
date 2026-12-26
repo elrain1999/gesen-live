@@ -77,7 +77,10 @@
       "savior",
       "sf2",
       "sfzero",
-      "third"
+      "third",
+      "axelcity",
+      "lastblade",
+      "melty"
     ]
   },
   {
@@ -209,7 +212,8 @@
       "sf2",
       "sfzero",
       "third",
-      "puzzle"
+      "puzzle",
+      "melty"
     ]
   },
   {
@@ -266,7 +270,9 @@
       "savior",
       "sf2",
       "third",
-      "puzzle"
+      "puzzle",
+      "axelcity",
+      "virtua"
     ],
     "statusSource": "https://sites.google.com/view/tsuchiuratrf",
     "statusChecked": "2026-12-26"
@@ -489,7 +495,8 @@
     "broadcasts": [
       "kof",
       "savior",
-      "sf2"
+      "sf2",
+      "melty"
     ],
     "note": "店舗公式のほか、個人・大会コミュニティの関連チャンネルを含みます。"
   },
@@ -547,7 +554,9 @@
       "kof",
       "samuraispirits",
       "savior",
-      "shinsam"
+      "shinsam",
+      "virtua",
+      "melty"
     ],
     "statusChecked": "2026-12-26",
     "statusSource": "https://www.youtube.com/watch?v=X-2VHaQA-TU"
@@ -636,7 +645,8 @@
       "savior",
       "shinsam",
       "third",
-      "puzzle"
+      "puzzle",
+      "virtua"
     ]
   },
   {
@@ -680,7 +690,9 @@
     ],
     "broadcasts": [
       "savior",
-      "puzzle"
+      "puzzle",
+      "lastblade",
+      "asuka120"
     ],
     "statusChecked": "2026-12-26",
     "statusSource": "https://www.youtube.com/watch?v=E-o62GjWaog"

@@ -87,22 +87,30 @@ module.exports = async (browser,root) => {
   assert.equal(await plain.locator('.schedule h3').first().innerText(),'月曜日');
   await plain.close();
   await page.goto(root+'guide/s29.html');
-  await page.getByText('このチャンネルの配信').click();
+  await page.getByText('動画を探す').click();
   await page.waitForFunction(()=>!document.querySelector('#fetch-status').textContent.includes('読み込み中'));
   assert.equal(await page.locator('[data-group=kohatsu]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-state=live]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-state=upcoming]').getAttribute('aria-pressed'),'true');
   await page.goto(root+'guide/eneins.html');
-  await page.locator('a[href*="state=live"]').click();
+  await page.getByText('動画を探す').click();
   assert.equal(await page.locator('[data-game=eneins]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('[data-state=archive]').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('[data-state][aria-pressed=true]').count(),3);
   await page.goto(root+'about.html');
   await page.getByRole('link',{name:'店舗・対戦会 →'}).click();
   assert.ok(page.url().endsWith('/guide/venues.html'));
   await page.goto(root+'guide/games.html');
-  assert.equal(await page.locator('.game-section a[href^="fatalfury.html#"]').filter({hasText:'餓狼伝説SPECIAL'}).count(),1);
-  await page.getByRole('link',{name:'ヴァンパイア ハンター',exact:true}).click();
-  assert.equal(await page.locator('article:target h2').innerText(),'ヴァンパイア ハンター');
+  assert.equal(await page.locator('.series-index a').count(),18);
+  assert.equal(await page.locator('.series-index a[href*="#"]').count(),0);
+  await page.locator('a[href="savior.html"]').click();
+  assert.ok(await page.getByRole('heading',{name:'ヴァンパイア ハンター',exact:true}).isVisible());
+  await page.goto(root+'guide/third.html');
+  await page.getByText('第15回 3rd九州大会').click();
+  assert.match(await page.locator('article:target').innerText(),/第15回 3rd九州大会/);
+  await page.goto(root+'guide/asuka120.html');
+  assert.match(await page.locator('main').innerText(),/過去の開催実績[\s\S]*マックスプラザ/);
+  await page.goto(root+'guide/meetups.html');
+  assert.doesNotMatch(await page.locator('main').textContent(),/過去の単発|統合表254件|第15回 3rd九州大会/);
   await page.goto(root+'guide/games.html');
   await page.getByRole('link',{name:'パズル',exact:true}).click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -116,10 +124,22 @@ module.exports = async (browser,root) => {
   await page.route('**/streams.json',route=>route.fulfill({json:{
     schema_version:1,generated_at:now,providers:{YouTube:{status:'ok'}},streams,checks:[]
   }}));
-  await page.locator('a[href*="state=archive"]').click();
+  await page.getByText('動画を探す').click();
   await page.getByText('ビグテト WBC大会',{exact:true}).waitFor();
   assert.equal(await page.locator('[data-game=puzzle]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#archive-count').textContent(),'1件');
+  const samples=['ワールドヒーローズ2JET','アクセルシティ２ 店内対戦','月華の剣士Ⅱ',
+    'あすか120％エクサレント','バーチャファイター3tb','MBAACC'];
+  for(const [i,id] of ['worldheroes','axelcity','lastblade','asuka120','virtua','melty'].entries()){
+    streams[0].title=samples[i];
+    await page.goto(root+'guide/'+id+'.html');
+    await page.getByText('動画を探す').click();
+    await page.getByText(samples[i],{exact:true}).waitFor();
+    assert.equal(await page.locator('.card').count(),1);
+    assert.equal(await page.locator('[data-state][aria-pressed=true]').count(),3);
+    await page.click('#series-clear');
+    assert.equal(await page.locator('.card').count(),2);
+  }
   assert.deepEqual(errors,[]);
   await page.close();
 };

@@ -55,11 +55,11 @@ output { display:block; margin:8px 0 }
   .schedule li,.columns { grid-template-columns:minmax(0,1fr) 22% 21% 16%; font-size:clamp(12px,3.5vw,15px) }
   .schedule small { font-size:.78rem }
 }
-.game-section { margin:24px 0 32px }
-.game-section h2 a { text-decoration:none }
-.game-section h2 a:hover { text-decoration:underline }
-.game-section .directory { gap:6px }
-.game-section .directory a { padding:6px 10px; font-size:.9rem }
+.series-index { display:grid; gap:8px; margin:16px 0; grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr)) }
+.series-index a { display:flex; align-items:center; justify-content:space-between; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:8px; text-decoration:none; min-height:48px; padding:9px 12px; font-weight:600 }
+.series-index a::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); flex:none }
+.series-index a:hover { border-color:var(--accent) }
+article:target strong { color:var(--accent) }
 article[id] { scroll-margin-top:12px }
 article[id]:target h2 { color:var(--accent) }
 article[id] h2 { margin-top:6px }

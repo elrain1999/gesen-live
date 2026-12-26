@@ -34,6 +34,15 @@
     ['eneins','エヌアイン', /アカツキ|エヌ[・\s-]*アイン|アナスタシス|\bakatsuki\s*blitzkampf\b|\ben[\s‐‑–-]*eins\b|\banastasis\b/i],
     ['puzzle','パズル',puzzleTitles]
   ];
+  // Only for deep links from the guide. Keep the 14 game buttons and classify() unchanged.
+  const guideSeries = [
+    ['worldheroes','ワールドヒーローズ',/ワールド[・\s]*ヒーローズ|ワーヒー|\bworld[ -]*heroes/i],
+    ['axelcity','アクセルシティ',/アクセル[・\s]*シティ|\baxel[ -]*city/i],
+    ['lastblade','月華の剣士',/月[華下]の剣士|月華[12二幕]|\b(?:the )?last[ -]*blade/i],
+    ['asuka120','あすか120%',/(?:あすか|アスカ|asuka)\s*120/i],
+    ['virtua','バーチャファイター',/バーチャファイター|\bvirtua[ -]*fighter|\bvf[1-5]/i],
+    ['melty','MELTY BLOOD',/メルティブラッド|メルブラ|\bmelty[ -]*blood|\bmbaacc\b/i]
+  ];
   // The longer Real Bout title can contain the entire Fatal Fury Special alias.
   const realBoutTitle = /(?:(?:リアル[\s・-]*バウト|\breal[\s-]*bout\b)(?:[\s・-]*special)?|\brb(?:sp|[\s・-]*special)?\b)[\s・:()\[\]【】-]*(?:餓狼伝説\s*(?:special|スペシャル|sp\b)|fatal\s+fury\s+special|ガロスペ)/gi;
   const classify = title => {
@@ -185,5 +194,5 @@
   // Only approved accounts with numeric IDs are enabled. Other historical Twitch entries stay inactive.
   const activeChannels = registered => registered.filter(c=>c.platform==='YouTube' ||
     (c.platform==='Twitch' && /^\d+$/.test(c.twitch_user_id) && c.channel_url==='https://www.twitch.tv/'+c.twitch_login));
-  return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,classify,safeUrl,channels,streams,matches,youtubeChannels,activeChannels,liveMaxAge};
+  return {archiveCatalog,publicStreams,archiveSummary,archiveGroups,games,guideSeries,classify,safeUrl,channels,streams,matches,youtubeChannels,activeChannels,liveMaxAge};
 });

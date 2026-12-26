@@ -48,7 +48,7 @@ for (const file of pages) {
 }
 const rowCount = html => (html.match(/<li data-day=/g)||[]).length;
 assert.equal(rowCount(readPage('meetups.html')),guide.meetups.length);
-assert.equal((readPage('tournaments.html').match(/<article>/g)||[]).length,guide.tournaments.length);
+assert.equal((readPage('tournaments.html').match(/<article\b/g)||[]).length,guide.tournaments.length);
 for (const venue of guide.venues) {
   assert.equal(rowCount(readPage(venue.id+'.html')),guide.meetups.filter(e=>e.venueId===venue.id).length);
   assert(readPage('venues.html').includes('href="'+venue.id+'.html"'));

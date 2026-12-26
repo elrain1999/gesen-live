@@ -64,10 +64,10 @@ const {root,production}=require('./tests/helpers.cjs');
       const banner=page.locator('#top-banner');
       const fallbackTitle=page.locator('header h1');
       const controlsFit=()=>page.evaluate(()=>{
-        const game=document.querySelector('#games-toggle').getBoundingClientRect();
-        const sort=document.querySelector('#sort').getBoundingClientRect();
-        return game.top===sort.top && game.right<sort.left && sort.right<=innerWidth &&
-          game.height>=44 && sort.height>=44;
+        const nodes=[...document.querySelectorAll('.controls > *')];
+        const rects=nodes.map(node=>node.getBoundingClientRect());
+        return nodes.length===4 && rects.every((r,i)=>r.top===rects[0].top && r.height===44 &&
+          (!i||r.left>rects[i-1].right) && r.right<=innerWidth && nodes[i].scrollWidth<=nodes[i].clientWidth);
       });
       const checkBannerHeight=width=>banner.evaluate((image,mobile)=>{
         const expectedHeight=image.clientWidth*image.naturalHeight/image.naturalWidth*(mobile ? .88 : 1);
@@ -240,6 +240,7 @@ const {root,production}=require('./tests/helpers.cjs');
       assert.ok(labels.includes('いな@餓狼青森') && labels.includes('riz0ne（superloreboys）'));
       assert.doesNotMatch(labels.join(' '),/資料表記|主催者告知の表記/);
       await page.setViewportSize({width:320,height:844});
+      assert.ok(await controlsFit(),'selected store fits at 320px');
       assert.equal(await page.locator('#archive-groups').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
       assert.ok(await page.locator('#archive-groups button:not([hidden])').evaluateAll(buttons=>buttons.every(b=>
         b.scrollWidth<=b.clientWidth && b.firstElementChild.getBoundingClientRect().right<=b.lastElementChild.getBoundingClientRect().left)));
