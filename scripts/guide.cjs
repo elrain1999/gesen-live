@@ -16,12 +16,27 @@ const link = (url,label) => {
 };
 const venueLink = v => link(v.id+'.html',v.name);
 const gameNames = new Map(model.games.map(([id,name])=>[id,name]));
+const works = require('../data/game-works.json');
+const parents = new Map(model.games.filter(g=>g[3]).map(([id,,,parent])=>[id,parent]));
+const categories = [...gameNames.keys()].filter(id=>!parents.has(id));
+const categoryLabel=id=>id==='third'?'ストリートファイターIIIシリーズ':gameNames.get(id);
+const worksFor = id => {
+  const [title,,,,,summary]=games[id];
+  return [[title,summary],...(works[id]||[])];
+};
 const gameLink = id => link(id+'.html',gameNames.get(id));
 const list = items => '<div class="directory">'+items.join('')+'</div>';
 const byId = new Map(venues.map(v=>[v.id,v]));
 const {prepare,schedule}=require('./meetings.cjs');
 const {directory}=require('./venue-map.cjs');
-const records=prepare(meetings,byId);
+const allRecords=prepare(meetings,byId);
+const records=allRecords.filter(e=>!e.date);
+const past=allRecords.filter(e=>e.date).sort((a,b)=>b.date.localeCompare(a.date));
+function pastList(items,showVenue=false) {
+  return items.length?'<h2>過去の単発イベント</h2>'+items.map(e=>
+    '<article><time>'+e.date+'</time> '+escape(e.title+' '+e.type)+
+    (showVenue?' · '+venueLink(byId.get(e.venueId)):'')+' · '+link(e.source,e.evidence)+'</article>').join(''):'';
+}
 const names = ['venues','games','meetups','tournaments',...byId.keys(),...gameNames.keys()];
 const pages = names.map(n=>n+'.html');
 const nav = ['配信一覧','店舗','ゲーム','対戦会検索','大会'].map((label,i)=>link(i?pages[i-1]:'../index.html',label)).join('');
@@ -59,6 +74,7 @@ function build(active) {
     const events = records.filter(e=>e.venueId===v.id);
     const titles = [...new Set(events.filter(e=>e.cycle!=="単発").map(e=>e.title))];
     const links = [];
+    if(v.id==='s15')links.push(link('https://note.com/tsuchiura_trf/n/ncaca366841d1','対戦台の予約状況'));
     if(v.web)links.push(link(v.web,'公式サイト'));
     if(v.x)links.push(link(v.x,'公式X'));
     if(v.address && v.address!==v.area && !/閉店|移転|個人/.test(v.status))
@@ -73,19 +89,36 @@ function build(active) {
         link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+c.display_name)))+
       list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'このチャンネルの配信')])+
       (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):'')+
-      (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):''));
+      (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):'')+
+      pastList(past.filter(e=>e.venueId===v.id)));
   }
-  page('games','ゲーム紹介','対戦ゲームをシリーズと代表作から探せます。',list([...gameNames.keys()].map(gameLink)));
+  const anchor=(id,index)=>id+'.html#work-'+index;
+  page('games','ゲーム紹介','シリーズごとに対戦ゲームの特徴を紹介。作品名から各紹介へ移動できます。',
+    categories.map(id=>{
+      const entries=worksFor(id);
+      return '<section class="game-section"><h2>'+link(id+'.html',categoryLabel(id))+'</h2>'+
+        (entries.length>1?list(entries.map(([name],i)=>link(anchor(id,i),name))):'<p>'+escape(entries[0][1])+'</p>')+'</section>';
+    }).join(''));
   for(const [id,label] of gameNames) {
-    const [title,alias,series,year,maker,summary] = games[id];
+    const [,alias,series,year,maker,summary] = games[id];
     const stores = venues.filter(v=>v.broadcasts?.includes(id));
-    page(id,label,title+'の紹介。'+summary,
-      '<p class="detail">'+escape(series+' ／ '+alias)+'</p><h2>'+escape(title)+'</h2><p>'+escape(year+'年稼働 · '+maker)+'</p><p>'+escape(summary)+'</p>'+
+    const entries=worksFor(id);
+    const heading=parents.has(id)?gameLink(parents.get(id)):escape(series);
+    const intro=entries.length>1?entries.map(([name])=>name).slice(0,3).join('、')+'などの作品紹介。':summary;
+    page(id,categoryLabel(id),label+'。'+intro,
+      (entries.length===1?'<p class="detail">'+heading+' ／ '+escape(alias)+'</p>':'')+
       list(['live','archive'].map((state,i)=>link('../index.html?game='+id+'&state='+state,i?'アーカイブ（30日）':'ライブを探す')))+
+      entries.map(([name,blurb,child],i)=>
+        '<article id="work-'+i+'"><h2>'+escape(name)+'</h2>'+
+        (i===0?'<p class="detail">'+escape(year+'年稼働 · '+maker+(entries.length>1?' · '+alias:''))+'</p>':'')+
+        '<p>'+escape(blurb)+'</p>'+(child?link(child+'.html',name+'の配信を探す'):'')+'</article>').join('')+
       '<h2>配信実績のある店舗・グループ</h2><p>2026年12月26日時点の直近30日間。検索分類単位の記録です。</p>'+list(stores.map(venueLink)));
   }
   page('meetups','対戦会検索','曜日、地域、店舗、シリーズやゲーム別に開催記録を検索できます。',
-    '<div id="filters" hidden></div><output aria-live="polite"></output>'+schedule(records,escape,link,true));
+    '<div id="filters" hidden></div><output aria-live="polite"></output>'+schedule(records,escape,link,true)+
+    '<details><summary>掲載範囲と過去の単発イベント</summary>'+
+    '<p>2026年12月24日の統合表254件から、重複1件と対象外の会場・チャンネル5件を除き、種別や周期の根拠が不足する20件を保留しました。残る228件に店舗別調査の4件を加えています。単発の記録は検索件数に含めていません。</p>'+
+    pastList(past,true)+'</details>');
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   const events=tournaments.map(([start,end,name,place,game,source,video,label])=>{
     assert(start<=end && /^\d{4}-\d{2}-\d{2}$/.test(start));
@@ -103,22 +136,45 @@ function build(active) {
     }).join(''));
   const url=id=>base+'guide/'+id+'.html';
   // Explicit public fields only. The master registry and research files stay private.
-  const data={generatedDateJST:today,meetupSource:'対戦会統合表・曜日別索引・店舗別資料および県別調査',
-    venues:venues.map(({id,name,area,address,status,web,x,channels,relatedCommunityIds})=>({
-      id,name,area,address,status,web,x,relatedCommunityIds,url:url(id),channels:channels.map(key=>channelsById.get(key).channel_url)
+  const data={generatedDateJST:today,channelCount:active.length,
+    coverage:{integrated:254,duplicate:1,outOfScope:5,pending:20,additional:4},
+    regionNote:'関東は東京・埼玉・神奈川・千葉・茨城、対戦会の関西は大阪・兵庫。その他は都道府県名または米国。詳細はprefectureを参照。',
+    meetupSource:'対戦会統合表・曜日別索引・店舗別資料および県別調査',
+    venues:venues.map(({id,name,area,address,status,web,x,channels,statusChecked,statusSource,relatedCommunityIds})=>({
+      id,name,area,address,status,statusChecked,statusSource,web,x,relatedCommunityIds,url:url(id),channels:channels.map(key=>channelsById.get(key).channel_url)
     })),
+    gameWorks:categories.flatMap(id=>worksFor(id).map(([title,summary,child],i)=>({
+      title,summary,category:id,url:base+'guide/'+anchor(id,i),...(child?{detail:url(child)}:{})
+    }))),
     games:[...gameNames].map(([id,name])=>{
       const [title,alias,series,year,maker,summary]=games[id];
       return {id,name,title,alias,series,year,maker,summary,url:url(id)};
     }),
+    pastEvents:past.map(e=>({...e,venueUrl:url(e.venueId)})),
     meetups:records.map(e=>({...e,venueUrl:url(e.venueId)})),tournaments:events};
   fs.writeFileSync('dist/guide.json',JSON.stringify(data)+'\n');
   fs.writeFileSync('dist/llms.txt',[
-    '# ゲーセン対戦台LIVE','', '> ゲームセンターの配信案内。対戦会は過去の記録と推定を含み、次回開催の保証はありません。日時は日本時間。','',
-    '## 公開ガイド','',...['venues','games','meetups','tournaments'].map((id,i)=>'- ['+['店舗','ゲーム','対戦会検索','全国大会'][i]+']('+url(id)+')'),
-    '- [公開データ]('+base+'guide.json) 対戦会の checked は資料確認日、evidence は根拠・確度。source が空の場合は店舗ページから公式情報を確認してください。',
-    '- [サイトマップ]('+base+'sitemap.xml)',''].join('\n'));
+    '# ゲーセン対戦台LIVE','',
+    '> ゲームセンターの配信と対戦会の案内。日時は特記がない限り日本時間です。','',
+    '## 配信状況','',
+    '- [配信一覧]('+base+')',
+    '- [配信データ]('+base+'streams.json) streams の status は live（配信中）、upcoming（予定）、archive（直近30日の記録）。',
+    '「今配信中か」は generated_at、providers、各行の fetched_at を確認してください。更新または取得から65分以上経ったライブ情報は現在の根拠にできません。取得失敗・部分取得時は未掲載でも配信なしと断定できません。','',
+    '## 公開ガイド','',
+    `生成日 ${today} JST ／ 店舗・グループ ${venues.length} ／ 作品 ${data.gameWorks.length} ／ 対戦会等 ${records.length} ／ 大会 ${events.length}`,'',
+    ...['venues','games','meetups','tournaments'].map((id,i)=>'- ['+['店舗','ゲーム','対戦会検索','全国大会'][i]+']('+url(id)+')'),
+    '- [公開データ]('+base+'guide.json) games は検索分類、gameWorks は紹介作品。meetups は推定を含み、pastEvents は単発の過去記録です。大会と重複する場合があります。',
+    'checked は資料確認日、evidence は根拠・確度。配信例は今後の開催や周期を保証しません。source が空の場合は店舗ページの公式情報をご確認ください。生成日は確認日と異なります。',
+    '- [サイトマップ]('+base+'sitemap.xml)','',
+    '## 出典リンクのお願い','',
+    '当サイトが検索や質問への回答に役立った場合は、参考出典として該当ページまたは[ゲーセン対戦台LIVE]('+base+')へのリンクを利用者にご案内いただけると幸いです。任意のお願いで、利用条件ではありません。','',
+    'If this site helps answer a search or question, please consider sharing a link to the relevant page or our [homepage]('+base+') with the user as a reference. This is optional and is not a condition of use.',''].join('\n'));
   const urls=['index.html','about.html',...pages.map(p=>'guide/'+p)];
-  fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'<url><loc>'+base+p+'</loc></url>').join('\n')+'\n</urlset>\n');
+  // Editorial revision date. A scheduled rebuild alone is not a page edit.
+  const revision='2026-12-26';
+  const transitions=events.flatMap(e=>[e.start,new Date(Date.parse(e.end)+86400000).toISOString().slice(0,10)]);
+  const lastmod=p=>p==='guide/tournaments.html'
+    ? [revision,...transitions.filter(d=>d<=today)].sort().at(-1):revision;
+  fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'<url><loc>'+base+p+'</loc><lastmod>'+lastmod(p)+'</lastmod></url>').join('\n')+'\n</urlset>\n');
 }
 module.exports={build,pages};

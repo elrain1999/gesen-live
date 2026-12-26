@@ -55,3 +55,11 @@ output { display:block; margin:8px 0 }
   .schedule li,.columns { grid-template-columns:minmax(0,1fr) 22% 21% 16%; font-size:clamp(12px,3.5vw,15px) }
   .schedule small { font-size:.78rem }
 }
+.game-section { margin:24px 0 32px }
+.game-section h2 a { text-decoration:none }
+.game-section h2 a:hover { text-decoration:underline }
+.game-section .directory { gap:6px }
+.game-section .directory a { padding:6px 10px; font-size:.9rem }
+article[id] { scroll-margin-top:12px }
+article[id]:target h2 { color:var(--accent) }
+article[id] h2 { margin-top:6px }

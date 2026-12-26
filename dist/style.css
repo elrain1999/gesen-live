@@ -25,7 +25,7 @@ button[aria-pressed=true]::before { content:'✓ '; }
 .controls label,.stamp,.meta { color:var(--muted); font-size:.82rem }
 :is(#games-toggle,#groups-toggle)::after { content:' ▾' } :is(#games-toggle,#groups-toggle)[aria-expanded=true]::after { content:' ▴' }
 #games, #archive-groups { margin-top:10px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-width:680px }
-#groups-toggle { max-width:100%; overflow-wrap:anywhere }
+#groups-toggle { margin-top:8px; max-width:100%; overflow-wrap:anywhere }
 #archive-groups { max-height:40vh; overflow-y:auto }
 #archive-groups button { display:flex; align-items:center; gap:6px; text-align:left }
 #archive-groups button span:first-child { flex:1; min-width:0; overflow-wrap:anywhere }

@@ -11,7 +11,7 @@ const pins = [
   ['新潟',161,141,138.9,37.6,'s17 s18'],
   ['石川',110,180,136.5,36.45,'s19 s20'],
   ['宇都宮',290,163,139.88,36.56,'P37-hikari'],
-  ['関東',289,217,139.75,35.75,'s4 s5 s6 s7 s8 s10 s11 s12 s13 s14 s15 s16 s38 P37-cube'],
+  ['関東',289,217,139.75,35.75,'s4 s5 s6 s7 s10 s11 s12 s13 s14 s15 s16 s38 P37-cube'],
   ['東海',213,285,137.6,34.9,'s21 s22 s23 s24 P37-apple'],
   ['近畿',135,235,135.5,34.75,'s26 s28 s29 s30 s31 s32 P37-axe'],
   ['倉敷',53,218,133.68,34.56,'s33'],
@@ -29,7 +29,7 @@ const regions = [
     ['南浦和',172,56,139.67,35.85,'s4'],
     ['土浦',302,40,140.20,36.08,'s15'],
     ['立川',47,132,139.41,35.70,'s12'],
-    ['練馬・板橋',75,84,139.63,35.75,'s10 s8'],
+    ['富士見台',75,84,139.63,35.74,'s10'],
     ['池袋・新宿',81,230,139.70,35.71,'s14 s38 s13'],
     ['高円寺',49,179,139.65,35.71,'P37-cube'],
     ['西日暮里',248,114,139.77,35.73,'s7'],
@@ -53,7 +53,7 @@ function region(area) {
 }
 function directory(venues,venueLink,escape) {
   const byId = new Map(venues.map(v=>[v.id,v]));
-  const domestic = venues.filter(v=>prefectures.includes(v.area) && !/個人|コミュニティ/.test(v.status));
+  const domestic = venues.filter(v=>!v.mapExcluded && prefectures.includes(v.area) && !/個人|コミュニティ/.test(v.status));
   assert.deepEqual(pins.flatMap(p=>p[5].split(' ')).sort(), domestic.map(v=>v.id).sort());
   const tile = v => '<div class="place">'+venueLink(v)+(v.id==='s8'?'<small>'+escape(v.status)+'</small>':'')+'</div>';
   const clusters=[];

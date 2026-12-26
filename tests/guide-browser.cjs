@@ -47,6 +47,8 @@ module.exports = async (browser,root) => {
   await page.goto(root+'guide/venues.html');
   assert.equal(await page.locator('a[href="s27.html"]').count(),0);
   assert.equal(await page.locator('[data-zoom="関西"] b').innerText(),'7');
+  assert.equal(await page.locator('[data-zoom="関東"] b').innerText(),'13');
+  assert.equal(await page.locator('.pin[href="s8.html"]').count(),0);
   const scope=page.locator('.scope');
   const controlsY=(await scope.boundingBox()).y;
   const checkControls=async()=>{
@@ -94,9 +96,18 @@ module.exports = async (browser,root) => {
   await page.locator('a[href*="state=live"]').click();
   assert.equal(await page.locator('[data-game=eneins]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('[data-state=archive]').getAttribute('aria-pressed'),'false');
+  await page.goto(root+'about.html');
+  await page.getByRole('link',{name:'店舗・対戦会 →'}).click();
+  assert.ok(page.url().endsWith('/guide/venues.html'));
+  await page.goto(root+'guide/games.html');
+  assert.equal(await page.locator('.game-section a[href^="fatalfury.html#"]').filter({hasText:'餓狼伝説SPECIAL'}).count(),1);
+  await page.getByRole('link',{name:'ヴァンパイア ハンター',exact:true}).click();
+  assert.equal(await page.locator('article:target h2').innerText(),'ヴァンパイア ハンター');
   await page.goto(root+'guide/games.html');
   await page.getByRole('link',{name:'パズル',exact:true}).click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await page.locator('article h2').first().innerText(),'ときめきメモリアル対戦ぱずるだま');
+  assert.match(await page.locator('article h2').nth(1).innerText(),/ビッグテトリス/);
   const now=new Date().toISOString();
   const streams=['ビグテト WBC大会','ストリートファイターII'].map((title,i)=>({
     title,id:'puzzle0000'+i,channel_id:'CH-01-000001',status:'archive',starts_at:now,fetched_at:now,

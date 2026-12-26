@@ -205,7 +205,7 @@
     updateGroupCounts(summary);
     for (const b of groupPanel.children) b.setAttribute('aria-pressed',String(b.dataset.group ? selectedGroups.has(b.dataset.group) : !selectedGroups.size));
     const selection = selectedGroups.size > 1 ? selectedGroups.size+'件' : choices.get([...selectedGroups][0] || '');
-    groupToggle.textContent = '配信店舗・グループ（'+selection+'）';
+    groupToggle.textContent = selectedGroups.size ? '配信店舗・グループ（'+selection+'）' : '配信店舗・グループ';
     const archives = archiveRows.filter(matchesGroup);
     const noArchiveMatches = states.has('archive') && snapshot.schema_version && (keywords.length || selectedGroups.size) && !archives.length;
     byId('archive-count').textContent = archives.length+'件';
