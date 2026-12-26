@@ -10,6 +10,14 @@
     /(?:^|初代\s*|[\s【】\[\]「」『』(）)・/])(?:ヴァ|バ)ンパイ[アヤ](?=$|[\s]*[】\]」』)]|[\s・]*(?:初代|対戦|大会|配信|野試合|段位戦))/,
     /\b(?:dark[\s-]*stalkers(?:[\s:-]*[1-3])?|night[\s-]+warriors|vampire[\s-]+(?:hunter|saviou?r)(?:\s*(?:2|ii))?|vsav2?)\b/
   ].map(pattern=>pattern.source).join('|'), 'i');
+  // Match game names rather than generic words such as "パズル" or "大会".
+  const puzzleTitles = new RegExp([
+    /テトリス|ビッ?グテト|ぷよぷよ|ぷよ通|ぱずるだま|パズルダマ/,
+    /パズル[・\s]*(?:ボブル|ファイター)|パズファイ|ストリート[・\s]*ファイター[・\s]*パズル/,
+    /クレオパトラ[・\s]*フォーチュン|マジカル[・\s]*ドロップ|マジドロ|戦球王|ソルダム|マネーアイドル[・\s]*エクスチェンジャー/,
+    /\b(?:tetris|puyo[\s-]*puyo|puzzle[\s-]*(?:bobble|fighter)|bust[\s-]*a[\s-]*move|puzzle[\s-]*dama|street[\s-]*fighter[\s-]*puzzle)(?![a-z])/,
+    /\b(?:spf2x|spf2t|cleopatra['’]?s?[\s-]*fortune|magical[\s-]*drop|soldam|money[\s-]*idol[\s-]*exchanger|money[\s-]*puzzle[\s-]*exchanger)(?![a-z])/
+  ].map(pattern=>pattern.source).join('|'), 'i');
   const games = [
     ['garousp','餓狼伝説SPECIAL', /餓狼伝説\s*(?:special|スペシャル|sp\b)|ガロスペ|fatal\s+fury\s+special/i, 'fatalfury'],
     ['shinsam','真サムライスピリッツ', /真サム|真[・\s]*侍魂|\bsamurai\s+shodown\s*(?:ii|2)\b/i, 'samuraispirits'],
@@ -23,7 +31,8 @@
     ['guiltygear','ギルティギアシリーズ', /ギルティ[・\s]*ギア|\bguilty\s*gear|\bgg(?:xrd(?:\s*rev\s*[12])?|xx(?:\s*ac(?:pr)?)?|x|st|acpr)(?![a-z0-9])/i],
     ['fatalfury','餓狼伝説シリーズ', /餓狼伝説|餓狼\s*(?:mow|[-–\s]*garou)|\bfatal\s+fury\b|\bgarou\s*[:–-]?\s*mark\s+of\s+the\s+wolves|\breal[\s-]*bout(?:\s+special|\s*2)\b|リアル[\s・-]*バウト|\brb(?:sp|2|[\s・-]*special)\b/i],
     ['samuraispirits','サムライスピリッツシリーズ', /サムライ[・\s]*スピリッツ|\bsamurai\s+(?:shodown|spirits)\b|(?:零|三)サム/i],
-    ['eneins','エヌアイン', /アカツキ|エヌ[・\s-]*アイン|アナスタシス|\bakatsuki\s*blitzkampf\b|\ben[\s‐‑–-]*eins\b|\banastasis\b/i]
+    ['eneins','エヌアイン', /アカツキ|エヌ[・\s-]*アイン|アナスタシス|\bakatsuki\s*blitzkampf\b|\ben[\s‐‑–-]*eins\b|\banastasis\b/i],
+    ['puzzle','パズル',puzzleTitles]
   ];
   // The longer Real Bout title can contain the entire Fatal Fury Special alias.
   const realBoutTitle = /(?:(?:リアル[\s・-]*バウト|\breal[\s-]*bout\b)(?:[\s・-]*special)?|\brb(?:sp|[\s・-]*special)?\b)[\s・:()\[\]【】-]*(?:餓狼伝説\s*(?:special|スペシャル|sp\b)|fatal\s+fury\s+special|ガロスペ)/gi;
