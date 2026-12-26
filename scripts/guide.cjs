@@ -1,7 +1,9 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const model = require('../dist/model.js');
-const venues = require('../data/venues.json');
+const registry = require('../data/venues.json');
+// Keep historical channel ownership in the registry, outside the public directory.
+const venues = registry.filter(v=>v.status!=='閉店');
 const games = require('../data/games.json');
 const meetings = require('../data/meetups.json');
 const tournaments = require('../data/tournaments.json');
@@ -9,7 +11,8 @@ const base = 'https://elrain1999.github.io/gesen-live/';
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link = (url,label) => {
   assert(/^(https?:\/\/|\.\.\/index\.html|[\w-]+\.html)/.test(url));
-  return '<a href="'+escape(url)+'">'+escape(label)+'</a>';
+  const target=/^https:\/\/(www\.)?youtube\.com\//.test(url)?' target="_blank" rel="noopener noreferrer"':'';
+  return '<a href="'+escape(url)+'"'+target+'>'+escape(label)+'</a>';
 };
 const venueLink = v => link(v.id+'.html',v.name);
 const gameNames = new Map(model.games.map(([id,name])=>[id,name]));
@@ -37,12 +40,21 @@ ${['venues','meetups'].includes(id)?'<script defer src="../meetups.js"></script>
 }
 function build(active) {
   fs.mkdirSync('dist/guide',{recursive:true});
+  for(const v of registry.filter(v=>v.status==='閉店')){
+    assert(/^[\w-]+$/.test(v.id));
+    fs.rmSync('dist/guide/'+v.id+'.html',{force:true});
+  }
   const channelsById = new Map(active.map(c=>[c.record_id,c]));
-  assert.deepEqual(venues.flatMap(v=>v.channels).sort(),[...channelsById.keys()].sort());
+  assert.deepEqual(registry.flatMap(v=>v.channels).sort(),[...channelsById.keys()].sort());
   const catalog = model.archiveCatalog(active);
   page('venues','配信店舗・コミュニティ','全国の配信店舗を日本地図と地域から探せます。',directory(venues,venueLink,escape));
   for (const v of venues) {
     const channels = v.channels.map(id=>channelsById.get(id));
+    const related=(v.relatedCommunityIds||[]).flatMap(id=>{
+      const community=byId.get(id);
+      assert.equal(community?.status,'コミュニティ');
+      return community.channels.map(key=>channelsById.get(key));
+    });
     const groups = [...new Set(v.channels.map(id=>catalog.groups.get(id)))];
     const events = records.filter(e=>e.venueId===v.id);
     const titles = [...new Set(events.filter(e=>e.cycle!=="単発").map(e=>e.title))];
@@ -57,7 +69,8 @@ function build(active) {
     page(v.id,v.name,v.area+'。'+note,
       '<p class="detail">'+escape(v.area+(v.id==='s8'?' ／ '+v.status:''))+'</p><p>'+escape(note)+'</p>'+
       (v.address?'<p>'+escape(v.address)+'</p>':'')+list(links)+
-      '<h2>配信チャンネル</h2>'+list(channels.map(c=>link(c.channel_url,c.platform+' · '+c.display_name)))+
+      '<h2>配信チャンネル</h2>'+list([...channels,...related].map(c=>
+        link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+c.display_name)))+
       (channels.some(c=>c.platform==='YouTube')?list([link('../index.html?state=archive&'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'同じ配信グループのアーカイブ（30日）')]):'')+
       (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):'')+
       (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):''));
@@ -91,8 +104,8 @@ function build(active) {
   const url=id=>base+'guide/'+id+'.html';
   // Explicit public fields only. The master registry and research files stay private.
   const data={generatedDateJST:today,meetupSource:'対戦会統合表・曜日別索引・店舗別資料および県別調査',
-    venues:venues.map(({id,name,area,address,status,web,x,channels})=>({
-      id,name,area,address,status,web,x,url:url(id),channels:channels.map(key=>channelsById.get(key).channel_url)
+    venues:venues.map(({id,name,area,address,status,web,x,channels,relatedCommunityIds})=>({
+      id,name,area,address,status,web,x,relatedCommunityIds,url:url(id),channels:channels.map(key=>channelsById.get(key).channel_url)
     })),
     games:[...gameNames].map(([id,name])=>{
       const [title,alias,series,year,maker,summary]=games[id];

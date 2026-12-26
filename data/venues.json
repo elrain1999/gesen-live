@@ -403,6 +403,7 @@
   },
   {
     "id": "s24",
+    "relatedCommunityIds": ["s25"],
     "name": "大須ビデオゲーム専門店 名古屋ガロスペスタジアム",
     "area": "愛知県",
     "status": "調査時営業中",
@@ -690,6 +691,7 @@
   },
   {
     "id": "P37-nanakuma",
+    "relatedCommunityIds": ["P37-kyushu"],
     "name": "G-stage七隈",
     "area": "福岡県",
     "address": "福岡市城南区七隈8-4-8",

@@ -38,7 +38,15 @@ module.exports = async (browser,root) => {
   await page.locator('.tree:visible button').first().click();
   assert.equal(await garou.getAttribute('aria-pressed'),'mixed');
   await reset.click();
+  for(const [id,name] of [['s24','名古屋餓狼会'],['P37-nanakuma','九州サード']]){
+    await page.goto(root+'guide/'+id+'.html');
+    const related=page.locator('a[href*="youtube.com"]').filter({hasText:name});
+    assert.match(await related.innerText(),/関連コミュニティ/);
+    assert.equal(await related.getAttribute('target'),'_blank');
+  }
   await page.goto(root+'guide/venues.html');
+  assert.equal(await page.locator('a[href="s27.html"]').count(),0);
+  assert.equal(await page.locator('[data-zoom="関西"] b').innerText(),'7');
   const scope=page.locator('.scope');
   const controlsY=(await scope.boundingBox()).y;
   const checkControls=async()=>{
@@ -56,7 +64,7 @@ module.exports = async (browser,root) => {
   await page.click('[data-scope="関西"]');
   await checkControls();
   assert.deepEqual(await page.locator('#places section:visible h2').allTextContents(),['滋賀県','大阪府','兵庫県']);
-  assert.equal(await page.locator('.pin:visible').count(),6);
+  assert.equal(await page.locator('.pin:visible').count(),5);
   await page.goBack();
   await page.waitForSelector('.near.selected');
   await page.click('[data-scope="全国"]');
