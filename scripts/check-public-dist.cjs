@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const files = ['guide.css','meetups.js','sitemap.xml','robots.txt','about.html', 'analytics-config.js', 'analytics.js', 'app.js', 'data.js', 'index.html', 'model.js', 'multi.html', 'multi.css', 'multi.js', 'streams.json', 'style.css'];
+const files = ['guide.json','llms.txt','guide.css','meetups.js','sitemap.xml','robots.txt','about.html', 'analytics-config.js', 'analytics.js', 'app.js', 'data.js', 'index.html', 'model.js', 'multi.html', 'multi.css', 'multi.js', 'streams.json', 'style.css'];
 const bannerPaths = fs.readFileSync('dist/index.html', 'utf8').match(/id="top-banner"[^>]+data-sources="([^"]*)"/)[1].split(/\s+/).filter(Boolean);
 assert.deepEqual(fs.readdirSync('dist').sort(), bannerPaths.length ? [...files, 'guide', 'banners'].sort() : [...files,'guide'].sort());
 if (bannerPaths.length) {
@@ -32,4 +32,24 @@ for (const name of files) {
   if (forbidden(contents)) {
     throw Error('Public asset scan failed in ' + name);
   }
+}
+
+// Crawlers should see the same records without loading scripts or following filters.
+const guide = JSON.parse(fs.readFileSync('dist/guide.json','utf8'));
+const sitemap = fs.readFileSync('dist/sitemap.xml','utf8');
+const readPage = file => fs.readFileSync(path.join('dist/guide',file),'utf8');
+for (const file of pages) {
+  const html = readPage(file);
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
+  assert(canonical.endsWith('/guide/'+file) && sitemap.includes('<loc>'+canonical+'</loc>'));
+  assert(html.includes('href="../guide.json"'));
+  for (const [,target] of html.matchAll(/href="([\w-]+\.html)"/g))
+    assert(pages.includes(target),file+' links to '+target);
+}
+const rowCount = html => (html.match(/<li data-day=/g)||[]).length;
+assert.equal(rowCount(readPage('meetups.html')),guide.meetups.length);
+assert.equal((readPage('tournaments.html').match(/<article>/g)||[]).length,guide.tournaments.length);
+for (const venue of guide.venues) {
+  assert.equal(rowCount(readPage(venue.id+'.html')),guide.meetups.filter(e=>e.venueId===venue.id).length);
+  assert(readPage('venues.html').includes('href="'+venue.id+'.html"'));
 }

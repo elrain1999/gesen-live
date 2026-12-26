@@ -8,7 +8,7 @@ if(!result.passed)throw Error('Snapshot audit failed: preview not exported');
 const inline=value=>value.replace(/<\/script/gi,'<\\/script');
 const safeJson=JSON.stringify(snapshot).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 let html=fs.readFileSync('dist/index.html','utf8');
-html=html.replace(/<nav class="guide-links">.*<\/nav>/,"");
+html=html.replace(/<a id="guide-link"[^>]*>.*<\/a>/,"");
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+fs.readFileSync('dist/style.css','utf8')+'</style>');
 html=html.replace(/<script src="(?:model|data|app|analytics(?:-config)?)\.js" defer><\/script>/g,'');
 const about=fs.readFileSync('dist/about.html','utf8').match(/<main class="about">([\s\S]*?)<\/main>/)[1];
