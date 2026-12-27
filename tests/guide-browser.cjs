@@ -156,6 +156,16 @@ module.exports = async (browser,root) => {
     await page.click('#series-clear');
     assert.equal(await page.locator('.card').count(),2);
   }
+  streams[0].channel_id='CH-23-000002';
+  streams[1].channel_id='grgrpon3713';
+  streams[1].title='261226名古屋 GAMEBOXQ3 3rd配信';
+  streams.push({...streams[0],id:'other000001',channel_id:'CH-01-000001',url:'https://www.youtube.com/watch?v=other000001'});
+  await page.goto(root+'guide/s23.html');
+  assert.equal(await page.locator('a[href="https://www.youtube.com/@grgrpon3713"]').getAttribute('target'),'_blank');
+  await page.getByText('動画を探す').click();
+  await page.getByText(streams[1].title,{exact:true}).waitFor();
+  assert.equal(await page.locator('.card').count(),2);
+  assert.equal(await page.locator('[data-group="CH-23-000002"]').getAttribute('aria-pressed'),'true');
   assert.deepEqual(errors,[]);
   await page.close();
 };

@@ -112,3 +112,9 @@ YouTubeへの直接接続は403、ローカルに API キーなし。2件はハ�
 
 - [G-station](https://www.youtube.com/@g-station6715/videos) は提供画像で七隈のアルカナハート3投稿を確認。複数店舗の可能性があり、収録時は動画単位で会場を判定。
 - [ななくまGステ](https://www.youtube.com/@gg-stagenanakuma779/streams) は提供画像で2022年1月の七隈3rd・零SPの配信を確認。
+
+## 2026-12-27 BOX.Q3 追加
+
+[grgrpon](https://www.youtube.com/@grgrpon3713/streams) を店舗関連の個人配信として採用。提供されたライブ一覧で「名古屋 GAMEBOXQ3 3rd配信」を12月5・12・19・26日の4回確認。定期対戦会の告知とは扱わず、チャンネル全動画の会場も一律には認定しない。店舗公式の UCsh0fc-bIqSdh6sQbi-yJhw と同じ検索グループ CH-23-000002 にまとめる。
+
+ハンドルの重複なし。新規UC IDは未固定で、既存の channels.list(forHandle) による照合対象。YouTube 69、Twitch 9、合計78。七隈追加後から通常更新の playlistItems.list は1件増え、各20本の模擬試験で videos.list は28回、search.list は1回のまま。

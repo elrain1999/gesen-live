@@ -902,6 +902,17 @@
       "youtube_handle": "@zan1dot",
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "grgrpon3713",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "grgrpon（BOX.Q3・個人配信）",
+      "channel_url": "https://www.youtube.com/@grgrpon3713",
+      "youtube_channel_id": null,
+      "youtube_handle": "@grgrpon3713",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }
