@@ -27,7 +27,7 @@ class Pilot(unittest.TestCase):
             second = 'pageToken' in params
             return dict(items=[{'contentDetails':{'videoId':x+suffix}} for x in
                                (['upload0000','private000','pending000','deleted000'] if second else
-                                ['stream0000','upload0000'])], nextPageToken=None if second else 'p2')
+                                ['-tream0000','upload0000'])], nextPageToken=None if second else 'p2')
         self.assertEqual(endpoint,'videos')
         videos = []
         for vid in params['id'].split(','):
@@ -37,7 +37,7 @@ class Pilot(unittest.TestCase):
                                           liveBroadcastContent='upcoming' if vid.startswith('pending') else 'none'),
                      status=dict(privacyStatus='private' if vid.startswith('private') else 'public'),
                      contentDetails=dict(duration='PT15M'))
-            if vid.startswith('stream'):
+            if vid.startswith('-tream'):
                 v['liveStreamingDetails']=dict(actualStartTime='2026-01-01T16:00:00Z',actualEndTime='2026-01-01T16:15:00Z')
             videos.append(v)
         return {'items':videos}
@@ -53,6 +53,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual(report['channels']['game'],dict(expected=2,listed=6,duplicates=1,unavailable=2,pending=1,upload=1,live_archive=1))
         with (self.out/'acho.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))
+        self.assertEqual(rows[0]['video_id'],'-tream00000')
         self.assertEqual(rows[0]['event_date'],'2026-01-02')
         self.assertEqual(rows[1]['event_date'],'')
         self.assertEqual(rows[1]['title'],"'=1+1")

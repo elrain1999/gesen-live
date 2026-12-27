@@ -86,7 +86,7 @@ def export(src, dest):
                                first_seen=checked, last_checked=checked,
                                evidence='YouTube videos.list'+('; actualStartTime JST' if start else ''))
                     db.execute('INSERT INTO videos VALUES (?,?,?)', (vid,cid,json.dumps(row,ensure_ascii=False)))
-                    writer.writerow({k:cell(v) for k,v in row.items()})
+                    writer.writerow({k:v if k=='video_id' else cell(v) for k,v in row.items()})
                     if description:
                         print(json.dumps(dict(video_id=vid,description=description),ensure_ascii=False),file=desc)
                 if not page['next']:
