@@ -21,6 +21,13 @@ def save(path, data):
     tmp.replace(path)
 
 
+def private_path(value):
+    path = Path(value).resolve()
+    if path.is_relative_to(Path(__file__).resolve().parents[1]):
+        raise ValueError('use a private directory outside the checkout')
+    return path
+
+
 def collect(folder, request):
     folder.mkdir(parents=True, exist_ok=True)
     ledger = folder / 'usage.json'
@@ -81,7 +88,8 @@ def youtube(endpoint, params):
 
 if __name__ == '__main__':
     try:
-        collect(Path(sys.argv[1]), youtube)
+        os.umask(0o077)
+        collect(private_path(sys.argv[1]), youtube)
     except Exception as exc:
         print('Stopped:', type(exc).__name__, getattr(exc, 'code', ''), flush=True)
         sys.exit(1)
