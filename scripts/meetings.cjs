@@ -33,8 +33,8 @@ function prepare(rows,venues) {
     a.start.localeCompare(b.start,'ja') || a.title.localeCompare(b.title,'ja'));
 }
 function schedule(rows,escape,link,withVenues=false) {
-  const warning='<p class="detail meetup-notice">公式サイトや告知で確認した情報と、過去の配信記録から推定した情報が含まれます。次回の開催を保証するものではありません。ご参加・ご視聴の前に、必ず公式サイトやXの最新告知、配信状況をご確認ください。<br>'+
-    '※掲載対象は、当サイトが配信チャンネルを把握している店舗のみです。配信を行っていない店舗の対戦会情報は把握していません。</p>';
+  const warning='<p class="detail meetup-notice">公式サイトや告知で確認した情報と、過去の配信記録から推定した情報が含まれます。次回の開催を保証するものではありません。ご参加・ご視聴の前に、必ず公式サイトやXの最新告知、配信状況をご確認ください。'+
+    (withVenues?'<br>※掲載対象は、当サイトが配信チャンネルを把握している店舗のみです。配信を行っていない店舗の対戦会情報は把握していません。':'')+'</p>';
   function item(e) {
     const venue=withVenues?escape(e.prefecture)+(e.timeZone?'（現地時間）':'')+' · '+link(e.venueId+'.html',e.venue):'';
     return `<li data-day="${e.day}" data-area="${escape(e.region)}" data-game="${escape(e.title)}" data-series="${escape(e.series||'')}" data-venue="${e.venueId}">

@@ -10,7 +10,7 @@ module.exports = async (browser,root) => {
     if(name==='s29'||name==='meetups'){
       const notice=await page.locator('.meetup-notice').innerText();
       assert.match(notice,/配信記録から推定/);
-      assert.match(notice,/配信を行っていない店舗の対戦会情報は把握していません/);
+      assert.equal(notice.includes('※掲載対象'),name==='meetups');
       assert.doesNotMatch(await page.locator('main').innerText(),/周期推定|継続未確認|調査時営業中/);
       const rows=page.locator('li[data-day]');
       assert.equal(await rows.locator('small a').count(),name==='meetups'?await rows.count():0);
