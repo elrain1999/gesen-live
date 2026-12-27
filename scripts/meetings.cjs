@@ -41,7 +41,8 @@ function schedule(rows,escape,link,withVenues=false) {
       <strong>${escape(e.title)}</strong><span>${escape(e.cycle)}</span><span>${escape(e.type)}</span><span>${escape(e.start)}</span>
       ${venue?'<small>'+venue+'</small>':''}</li>`;
   }
-  return warning+days.map(d=>{
+  const controls=withVenues?'<div id="filters" hidden></div><output aria-live="polite"></output>':'';
+  return warning+controls+days.map(d=>{
     const group=rows.filter(e=>e.day===d);
     return !group.length?'':`<section class="schedule"><h3>${d==='不定'?'曜日不定':d+'曜日'}</h3>
       <div class="columns"><span>タイトル</span><span>周期</span><span>種別</span><span>開始</span></div>

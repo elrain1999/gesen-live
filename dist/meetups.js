@@ -83,6 +83,8 @@
       update();
     };
   }
+  const reset=element(root,'button','すべて解除');
+  reset.className='reset-filters';
   const tabs=element(root,'div');
   tabs.className='tabs';
   const panels=[];
@@ -132,18 +134,32 @@
       }
     }
   }
-  const reset=element(root,'button','すべて解除');
+  const tags=element(root,'div');
+  tags.className='filter-tags';
+  const venues=new Map(items.map(row=>[row.dataset.venue,row.querySelector('small a').textContent]));
   reset.onclick=()=>{
     for(const set of Object.values(selections))set.clear();
     update();
   };
   function update(write=true) {
+    tags.replaceChildren();
     for(const [key,label] of Object.entries(filters)){
       const set=selections[key];
       headings[key].textContent=label+(set.size?' ('+set.size+')':'');
       params.delete(key);
-      for(const value of set)params.append(key,value);
+      for(const value of set){
+        params.append(key,value);
+        const name=key==='venue'?venues.get(value):key==='day'&&value!=='不定'?value+'曜日':value;
+        const tag=element(tags,'button',name+' ×');
+        tag.setAttribute('aria-label',label+'「'+name+'」を解除');
+        tag.onclick=()=>{
+          set.delete(value);
+          update();
+          headings[key].focus({preventScroll:true});
+        };
+      }
     }
+    reset.disabled=!tags.childElementCount;
     if(write)save();
     for(const {btn,selected,values} of controls){
       const count=values.filter(v=>selected.has(v)).length;

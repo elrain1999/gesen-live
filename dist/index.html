@@ -31,8 +31,12 @@
 <div class="controls">
 <button id="games-toggle" aria-expanded="false" aria-controls="games">ゲーム選択</button>
 <button id="groups-toggle" aria-expanded="false" aria-controls="archive-groups">配信店舗</button>
-<select id="sort" aria-label="並び順"><option value="viewers">視聴者数順</option><option value="time">新しい順</option></select>
+<button id="sort" aria-expanded="false" aria-controls="sort-options">視聴者数順</button>
 <button id="multi-live" type="button">Multi Live</button>
+</div>
+<div id="sort-options" role="group" aria-label="並び順" hidden>
+<button data-sort="viewers" aria-pressed="true">視聴者数順</button>
+<button data-sort="time" aria-pressed="false">新しい順</button>
 </div>
 <div id="games" role="group" aria-label="ゲームタイトル" hidden></div>
 <div id="archive-groups" role="group" aria-label="配信店舗・グループ" hidden></div>
