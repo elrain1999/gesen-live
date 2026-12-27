@@ -1,4 +1,4 @@
-"""Private a-cho inventory. Use a new directory for each review, reuse it only to resume."""
+"""Private closed3 inventory. Use a new directory for each review, reuse it only to resume."""
 import datetime as dt
 import json
 import os
@@ -10,9 +10,8 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
-CHANNELS = dict(staff='UCoBRHnYHaz-Xk1gFicgAKGw', battle='UCkXtcsyQ6g8coNrclPvt29w',
-                game='UCCfnriDcUslGMUMX4Ctkyjg')
-LIMIT = 550
+CHANNELS = {'matsudo': 'UChugF0M9fDSCvNc1x4wMCXg', 'mitama': 'UCu0k14jjyUBr8S1UtdtIg0w', 'wisdom': '@game-my7gq', 'pythagoras': '@ゲームピタゴラス'}
+LIMIT = 48
 
 
 def save(path, data):
@@ -45,12 +44,14 @@ def collect(folder, request):
         directory.mkdir(exist_ok=True)
         info = directory / 'channel.json'
         if not info.exists():
-            items = api('channels', part='snippet,contentDetails,statistics', id=cid,
-                        fields='items(id,snippet/title,contentDetails/relatedPlaylists/uploads,statistics/videoCount)')['items']
-            if len(items) != 1 or items[0]['id'] != cid:
+            items = api('channels', part='snippet,contentDetails,statistics',
+                        **({'forHandle':cid} if cid.startswith('@') else {'id':cid}),
+                        fields='items(id,snippet(title,customUrl),contentDetails/relatedPlaylists/uploads,statistics/videoCount)')['items']
+            if len(items) != 1 or not items[0]['id'].startswith('UC') or (not cid.startswith('@') and items[0]['id'] != cid):
                 raise RuntimeError('channel mismatch')
             save(info, items[0])
         channel = json.loads(info.read_text())
+        cid = channel['id']
         playlist = channel['contentDetails']['relatedPlaylists']['uploads']
         tokens = set()
         token = ''
