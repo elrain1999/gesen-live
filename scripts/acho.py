@@ -1,4 +1,4 @@
-"""Private a-cho inventory. Use a new directory for each review, reuse it only to resume."""
+"""Private closed2 inventory. Use a new directory for each review, reuse it only to resume."""
 import datetime as dt
 import json
 import os
@@ -10,9 +10,8 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
-CHANNELS = dict(staff='UCoBRHnYHaz-Xk1gFicgAKGw', battle='UCkXtcsyQ6g8coNrclPvt29w',
-                game='UCCfnriDcUslGMUMX4Ctkyjg')
-LIMIT = 550
+CHANNELS = {'vision': 'UC-NW4gnAj5meQbDpuXnWqyQ', 'cats': 'UCtHRVoqvsaTWvJOOq_rdHbQ', 'enpara': 'UCm5i8NXuPlQ_BcdyQ_uP-Mg', 'gigo': 'UC1vbpPFTvKN5YRFAw1oGlnw', 'goi': 'UCpNIh58w55YtdetpL9Mjxhw'}
+LIMIT = 375
 
 
 def save(path, data):
