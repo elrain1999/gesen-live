@@ -735,7 +735,9 @@
     "address": "福岡市城南区七隈8-4-8",
     "status": "直近の配信実績あり（2026-12-19）",
     "channels": [
-      "P37-nanakuma"
+      "P37-nanakuma",
+      "nanakuma-sub",
+      "zan1dot"
     ],
     "web": "",
     "x": "https://x.com/Gstage_Nanakuma",

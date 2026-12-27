@@ -27,7 +27,7 @@
 [customcombojp](https://www.twitch.tv/customcombojp) | — | customcombojp | 未確認 | 未確認 | 未確認 | 除外 | 旧台帳却下継続 | 2026-12-26
 [d44bas](https://www.twitch.tv/d44bas) | — | BIG-ONE 2nd | big-one | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
 [leisureland_gamecenter](https://www.twitch.tv/leisureland_gamecenter) | — | バイパスレジャーランド藤江本館 | CH-17-000001 | 未確認 | 未確認 | 保留 | 独自配信の裏付け待ち | 2026-12-26
-[gamenewton](https://www.twitch.tv/gamenewton) | 72552651 | ゲームニュートン | CH-13-000002 | 9月実績 | 内容重複未確認 | 採用 | 公式指定・大型大会用 | 2026-12-26
+[gamenewton](https://www.twitch.tv/gamenewton) | 72552651 | ゲームニュートン | CH-13-000002 | 12月26日 3rd大忘年会の本番表示確認（提供画像） | 内容重複未確認 | 採用 | 公式指定・大型大会用 | 2026-12-26
 [newton_ooyama](https://www.twitch.tv/newton_ooyama) | 41255767 | ゲームニュートン | CH-13-000002 | 照合時オフライン | 内容重複未確認 | 採用 | 公式指定・店舗大会用、追加承認 | 2026-12-26
 [sab1nuk1](https://www.twitch.tv/sab1nuk1) | 584108623 | 富士見台ワイワイ | CH-13-000004 | 未確認 | 未確認 | 採用 | 現行採用継続 | 2026-12-26
 [game_versus](https://www.twitch.tv/game_versus) | — | 西日暮里バーサス | CH-13-000001 | 未確認 | 未確認 | 除外 | 旧台帳却下継続 | 2026-12-26

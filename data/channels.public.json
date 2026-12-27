@@ -880,6 +880,28 @@
       "youtube_handle": null,
       "twitch_login": "newton_ooyama",
       "twitch_user_id": "41255767"
+    },
+    {
+      "record_id": "nanakuma-sub",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "G-stage七隈サブチャンネル",
+      "channel_url": "https://www.youtube.com/@g-stage6107",
+      "youtube_channel_id": null,
+      "youtube_handle": "@g-stage6107",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "zan1dot",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "激浅甘えちゃんねる（G-stage七隈・個人配信）",
+      "channel_url": "https://www.youtube.com/@zan1dot",
+      "youtube_channel_id": null,
+      "youtube_handle": "@zan1dot",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }
