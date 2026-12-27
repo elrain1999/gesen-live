@@ -5,7 +5,7 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clock = new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   const formatTime = value => Number.isFinite(Date.parse(value)) ? clock.format(new Date(value)) : '未取得';
-  const labels = {live:'ライブ',upcoming:'予定',archive:'アーカイブ'};
+  const labels = {live:'ライブ',upcoming:'予定',archive:'最新アーカイブ'};
   const states = new Set(Object.keys(labels));
   const games = new Set();
   const snapshotPreview = window.RETRO_RING_OFFLINE_SNAPSHOT;
@@ -145,13 +145,23 @@
   byId('results').addEventListener('error', event => {
     if(event.target.matches('img')) event.target.hidden=true;
   },true);
+  function hasViewers(item) {
+    return Number.isSafeInteger(item.concurrent_viewers) && item.concurrent_viewers >= 0;
+  }
+  function viewerTotal(items) {
+    const known = items.filter(hasViewers);
+    const sum = known.reduce((n,item)=>n+item.concurrent_viewers,0);
+    const value = known.length ? sum.toLocaleString('ja-JP')+'人' : '不明';
+    const partial = known.length && known.length < items.length ? '（判明分）' : '';
+    return '<span class="viewer-total">合計 '+value+partial+'</span>';
+  }
   function card(item) {
     const live = item.status === 'live';
     const platform = item.channel.platform;
     const name = platform==='Twitch' && item.broadcaster_name && item.broadcaster_name!==item.channel.display_name
       ? item.channel.display_name+'（'+item.broadcaster_name+'）' : item.channel.display_name;
     const image = M.safeUrl(item.thumbnail_url,platform,true);
-    const viewers = Number.isSafeInteger(item.concurrent_viewers) ? item.concurrent_viewers.toLocaleString('ja-JP')+'人' : '不明';
+    const viewers = hasViewers(item) ? item.concurrent_viewers.toLocaleString('ja-JP')+'人' : '不明';
     const uncertain = item.stale || error || item.fetched_at !== snapshot.generated_at;
     const badge = labels[item.status]+(live && uncertain ? '・要再確認' : '');
     return '<a class="card '+item.status+'" data-video="'+escape(item.id)+'" href="'+escape(M.safeUrl(item.url,platform))+'" target="_blank" rel="noopener noreferrer"><div class="thumb"><small>画像なし</small>'+
@@ -232,7 +242,7 @@
     const matchesGroup=row=>!selectedGroups.size||selectedGroups.has(summary.assignments.get(row.id));
     const currentHtml = ['live', 'upcoming'].map(state => {
       const items = itemsFor(state).filter(matchesGroup);
-      return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small></h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
+      return items.length ? '<section id="'+state+'"><h2>'+labels[state]+'<small>'+items.length+'件</small>'+(state==='live'?viewerTotal(items):'')+'</h2><div class="grid">'+items.map(card).join('')+'</div></section>' : '';
     }).join('');
     if (view.issues.length || summary.issues.length) console.warn('archive audit',view.issues,summary.issues);
     updateGroupCounts(summary);
@@ -245,7 +255,7 @@
     byId('archive-count').textContent = archives.length+'件';
     updateResults(byId('current-results'), currentHtml);
     updateResults(byId('archive-cards'), noArchiveMatches
-      ? '<p>条件に該当するアーカイブがありません。</p>' : archives.map(card).join(''));
+      ? '<p>条件に該当する最新アーカイブがありません。</p>' : archives.map(card).join(''));
     const empty = byId('empty-results');
     empty.hidden = Boolean(currentHtml || archives.length || noArchiveMatches);
     empty.textContent = empty.hidden ? '' : notice && states.size

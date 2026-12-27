@@ -20,7 +20,15 @@ button[aria-pressed=true] { background:var(--accent); color:#172014; border-colo
 button[aria-pressed=true]::before { content:'✓ '; }
 :focus-visible { outline:3px solid #8ddfff; outline-offset:2px }
 [hidden] { display:none!important }
-#states { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; max-width:520px }
+#states { display:grid; grid-template-columns:1fr 1fr 1.55fr; gap:6px; max-width:520px }
+#states button { padding-inline:2px; white-space:nowrap; font-size:clamp(.8rem,4vw,.9rem) }
+#live h2 { display:flex; align-items:baseline; flex-wrap:wrap }
+.viewer-total { margin-left:auto; font-size:.84rem; color:var(--muted); font-variant-numeric:tabular-nums }
+@media(max-width:360px) {
+  #live h2 { font-size:1rem }
+  .viewer-total { font-size:.76rem }
+  .archive .badge { font-size:.65rem; padding-inline:3px; left:3px }
+}
 .controls { display:grid; grid-template-columns:1fr .94fr 1.18fr 1fr; gap:6px; max-width:520px; margin-top:10px }
 .stamp,.meta { color:var(--muted); font-size:.82rem }
 .controls [aria-expanded]::after { content:' ▾' } .controls [aria-expanded][aria-expanded=true]::after { content:' ▴' }
