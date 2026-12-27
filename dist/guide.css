@@ -17,6 +17,11 @@ nav a { justify-content:center; white-space:nowrap }
 .detail, small, .columns { color:var(--muted); font-size:.84rem }
 .scope, .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 }
 .scope button,.tabs button { padding-inline:8px; flex:auto }
+.reset-filters { display:block; margin-left:auto; color:var(--accent) }
+.reset-filters:disabled { color:var(--muted); cursor:default }
+.tabs { margin-top:6px }
+.filter-tags { display:flex; gap:6px; flex-wrap:wrap }
+.filter-tags button { background:var(--accent); color:#172014; max-width:100%; overflow-wrap:anywhere }
 .tabs button::after { content:" ▾" }
 .tabs button[aria-expanded=true]::after { content:" ▴" }
 .tabs button[aria-expanded=true] { border-color:var(--accent) }

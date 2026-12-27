@@ -20,6 +20,7 @@ module.exports = async (browser,root) => {
   assert.deepEqual(await page.locator('header nav a').allTextContents(),['店舗','ゲーム','対戦会検索','大会']);
   assert.equal(await page.locator('header .header-meta a').first().getAttribute('href'),'../index.html');
   assert.equal(await page.locator('header strong').evaluate(el=>getComputedStyle(el).textAlign),'center');
+  assert.equal(await page.locator('.meetup-notice + #filters').count(),1);
   const total=await page.locator('li').count();
   assert.equal(await page.locator('select').count(),0);
   for(const [key,value] of Object.entries({day:'水曜日',area:'関西',venue:'KO-HATSU',game:'エヌアイン完全世界 Anastasis'})){
@@ -30,8 +31,14 @@ module.exports = async (browser,root) => {
   assert.equal(await page.locator('li:visible').count(),1);
   await page.reload();
   assert.equal(await page.locator('li:visible').count(),1);
+  const tags=page.locator('.filter-tags button');
+  assert.deepEqual(await tags.allTextContents(),['水曜日 ×','関西 ×','KO-HATSU（コーハツ） ×','エヌアイン完全世界 Anastasis ×']);
+  await tags.nth(2).click();
+  assert.equal(await tags.count(),3);
+  assert.ok(!new URL(page.url()).searchParams.has('venue'));
   const reset=page.getByText('すべて解除');
   await reset.click();
+  assert.equal(await tags.count(),0);
   assert.equal(await page.locator('li:visible').count(),total);
   await page.click('[aria-controls=options-game]');
   const garou=page.locator('.branch > button[aria-pressed]').filter({hasText:'餓狼伝説シリーズ'});
@@ -57,6 +64,7 @@ module.exports = async (browser,root) => {
   assert.equal(await page.locator('[data-zoom="関西"] b').innerText(),'7');
   assert.equal(await page.locator('[data-zoom="関東"] b').innerText(),'13');
   assert.equal(await page.locator('.pin[href="s8.html"]').count(),0);
+  assert.equal(await page.locator('.near a[href="#map"]').count(),0);
   const scope=page.locator('.scope');
   const controlsY=(await scope.boundingBox()).y;
   const checkControls=async()=>{
@@ -148,6 +156,16 @@ module.exports = async (browser,root) => {
     await page.click('#series-clear');
     assert.equal(await page.locator('.card').count(),2);
   }
+  streams[0].channel_id='CH-23-000002';
+  streams[1].channel_id='grgrpon3713';
+  streams[1].title='261226名古屋 GAMEBOXQ3 3rd配信';
+  streams.push({...streams[0],id:'other000001',channel_id:'CH-01-000001',url:'https://www.youtube.com/watch?v=other000001'});
+  await page.goto(root+'guide/s23.html');
+  assert.equal(await page.locator('a[href="https://www.youtube.com/@grgrpon3713"]').getAttribute('target'),'_blank');
+  await page.getByText('動画を探す').click();
+  await page.getByText(streams[1].title,{exact:true}).waitFor();
+  assert.equal(await page.locator('.card').count(),2);
+  assert.equal(await page.locator('[data-group="CH-23-000002"]').getAttribute('aria-pressed'),'true');
   assert.deepEqual(errors,[]);
   await page.close();
 };

@@ -125,7 +125,7 @@ function build(active) {
       pastList(id));
   }
   page('meetups','対戦会検索','曜日、地域、店舗、シリーズやゲーム別に開催記録を検索できます。',
-    '<div id="filters" hidden></div><output aria-live="polite"></output>'+schedule(records,escape,link,true));
+    schedule(records,escape,link,true));
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   const events=tournaments.map(([start,end,name,place,game,source,video,label])=>{
     assert(start<=end && /^\d{4}-\d{2}-\d{2}$/.test(start));

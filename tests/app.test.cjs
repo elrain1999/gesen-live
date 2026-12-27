@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,79);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,66);
+  assert.equal(registered.length,82);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,69);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,13);
-  assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,18);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,79);
+  assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,21);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,82);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -123,6 +123,9 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN','Matsu_YS','当て身投げに惚れた男','PJぴーじぇー']);
   assert.deepEqual(names('port24'),['Port24 Yagoto','スパ2xポート24浜松']);
   assert.deepEqual(names('robot'),['Video Games Robot ビデオゲームミュージアム ロボット 深谷店','good-san']);
+  assert.deepEqual(names('CH-23-000002'),['ゲームセンターBOX.Q3','grgrpon（BOX.Q3・個人配信）']);
+  assert.deepEqual(M.classify('261226名古屋 GAMEBOXQ3 3rd配信'),['third']);
+  assert.deepEqual(names('P37-nanakuma'),['G-stage七隈','G-stage七隈サブチャンネル','激浅甘えちゃんねる（G-stage七隈・個人配信）']);
   assert.deepEqual(names('kohatsu'),['やまぞー','コーハツ 第1配信','コーハツ 第2配信','コーハツ 第3配信','コーハツ 第5配信','コーハツ 第6配信']);
   assert.deepEqual(names('newton'),['ゲーム ニュートンGAME-NEWTON','大山ニュートン（大型大会用）','大山ニュートン（店舗大会用）']);
   assert.deepEqual(names('fantasista'),['ジスタチャンネル','ファンタジスタ岡山']);

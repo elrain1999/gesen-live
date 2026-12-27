@@ -79,7 +79,8 @@ module.exports = async function testPreview(browser) {
       await page.locator('#offline-about:visible').waitFor();
       await page.locator('.back').click();
       await page.locator('#offline-about').waitFor({state:'hidden'});
-      await page.selectOption('#sort','time');
+      await page.click('#sort');
+      await page.click('[data-sort=time]');
       await checkResults(page,expected);
       if (expected.length) await checkExpiry(page,snapshot);
       assert.deepEqual(requests,[]);
@@ -102,7 +103,8 @@ async function checkExpiry(page,snapshot) {
   const expected = archives.filter(row=>after25h-Date.parse(row.starts_at)<=30*day);
   async function renderAt(time) {
     await page.clock.setFixedTime(new Date(time));
-    await page.locator('#sort').dispatchEvent('change');
+    await page.click('#sort');
+    await page.click('[data-sort][aria-pressed=true]');
   }
   await renderAt(after25h);
   assert.equal(await page.locator('.card.live').count(),0);

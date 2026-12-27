@@ -71,7 +71,7 @@ function directory(venues,venueLink,escape) {
       leaders.push(`<path d="M${x} ${y}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="3"/>`);
       const action=zoom?' data-zoom="'+zoom.scope+'"':'';
       targets.push(`<a class="pin"${action} style="left:${x/3.6}%;top:${y/3.55}%" href="${multiple?'#'+id:group[0].id+'.html'}" aria-label="${label} ${multiple?group.length+'店舗':escape(group[0].name)}">${label}${multiple?' <b>'+group.length+'</b>':''}</a>`);
-      if(multiple)clusters.push(`<section class="near" id="${id}"><h2>${label}周辺</h2>${group.map(tile).join('')}<a href="#map">地図に戻る ↑</a></section>`);
+      if(multiple)clusters.push(`<section class="near" id="${id}"><h2>${label}周辺</h2>${group.map(tile).join('')}</section>`);
     }
     const land=detail?
       `<g stroke="#91b49e" stroke-width=".8" fill-rule="evenodd"><path fill="#304940" d="${detail.land[0]}"/><path fill="#537764" d="${detail.land[1]}"/></g><path fill="#192e2a" d="${detail.land[2]}"/>`:

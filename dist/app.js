@@ -123,7 +123,24 @@
     gamePanel.hidden = !gamePanel.hidden;
     event.currentTarget.setAttribute('aria-expanded', String(!gamePanel.hidden));
   };
-  byId('sort').onchange = render;
+  const sortToggle=byId('sort');
+  const sortOptions=byId('sort-options');
+  let sort='viewers';
+  function showSort(open){
+    sortOptions.hidden=!open;
+    sortToggle.setAttribute('aria-expanded',String(open));
+  }
+  sortToggle.onclick=()=>showSort(sortOptions.hidden);
+  for(const option of sortOptions.children){
+    option.onclick=()=>{
+      sort=option.dataset.sort;
+      sortToggle.textContent=option.textContent;
+      for(const button of sortOptions.children)button.setAttribute('aria-pressed',String(button===option));
+      showSort(false);
+      sortToggle.focus({preventScroll:true});
+      render();
+    };
+  }
   archiveSearch.addEventListener('input', render);
   byId('results').addEventListener('error', event => {
     if(event.target.matches('img')) event.target.hidden=true;
@@ -194,7 +211,6 @@
     const previousSuccess = byId('updated-success');
     previousSuccess.hidden = provider === 'ok' || !snapshot.last_success_at;
     previousSuccess.textContent = previousSuccess.hidden ? '' : '最終取得成功 '+formatTime(snapshot.last_success_at);
-    const sort=byId('sort').value;
     function itemsFor(state) {
       return rows.filter(row=>{
         if (row.status !== state) return false;
