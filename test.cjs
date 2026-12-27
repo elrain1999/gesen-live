@@ -241,6 +241,7 @@ const {root,production}=require('./tests/helpers.cjs');
       const labels=await page.locator('#archive-groups button span:first-child').allTextContents();
       assert.deepEqual(labels.slice(3),labels.slice(3).sort(new Intl.Collator('ja').compare));
       assert.ok(labels.includes('いな@餓狼青森') && labels.includes('riz0ne（superloreboys）'));
+      assert.ok(labels.includes('レジャラン藤江'));
       assert.doesNotMatch(labels.join(' '),/資料表記|主催者告知の表記/);
       await page.setViewportSize({width:320,height:844});
       assert.ok(await controlsFit(),'selected store fits at 320px');

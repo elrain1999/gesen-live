@@ -48,6 +48,14 @@ module.exports = async (browser,root) => {
   await page.locator('.tree:visible button').first().click();
   assert.equal(await garou.getAttribute('aria-pressed'),'mixed');
   await reset.click();
+  await page.goto(root+'guide/meetups.html?game=ストリートファイター6&game=ウルトラストリートファイターIV');
+  assert.deepEqual(await tags.allTextContents(),['スト6 ×','ウル4 ×']);
+  assert.equal(await page.locator('li:visible').count(),6);
+  await tags.first().click();
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('game'),['ウルトラストリートファイターIV']);
+  await page.goto(root+'guide/s19.html');
+  assert.equal(await page.locator('h1').innerText(),'バイパスレジャーランド藤江本館');
+  assert.match(await page.locator('a[href*="youtube.com"]').innerText(),/藤江本館/);
   for(const [id,name] of [['s24','名古屋餓狼会'],['P37-nanakuma','九州サード']]){
     await page.goto(root+'guide/'+id+'.html');
     const related=page.locator('a[href*="youtube.com"]').filter({hasText:name});

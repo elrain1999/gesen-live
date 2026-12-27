@@ -71,10 +71,21 @@
     return [...map];
   }
   const popular=(a,b)=>b[1].length-a[1].length;
+  // Shorten button text only. URL parameters and result rows retain the original labels.
+  const shortTitles=new Map([
+    ['ストリートファイター6','スト6'],
+    ['ウルトラストリートファイターIV','ウル4'],
+    ['ストリートファイターZERO3','ストZERO3'],
+    ['ストリートファイターシリーズ','ストリートファイター']
+  ]);
+  function compact(key,label){
+    return key==='game' ? shortTitles.get(label) || label : label;
+  }
   function option(parent,key,label,values,rows){
     const btn=element(parent,'button');
     const selected=selections[key];
-    element(btn,'span',label);
+    element(btn,'span',compact(key,label));
+    if(compact(key,label)!==label)btn.title=label;
     element(btn,'small',rows.length+'件');
     controls.push({btn,selected,values});
     btn.onclick=()=>{
@@ -150,7 +161,7 @@
       for(const value of set){
         params.append(key,value);
         const name=key==='venue'?venues.get(value):key==='day'&&value!=='不定'?value+'曜日':value;
-        const tag=element(tags,'button',name+' ×');
+        const tag=element(tags,'button',compact(key,name)+' ×');
         tag.setAttribute('aria-label',label+'「'+name+'」を解除');
         tag.onclick=()=>{
           set.delete(value);
