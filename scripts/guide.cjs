@@ -100,10 +100,10 @@ function build(active) {
       '<p class="detail">'+escape(v.area+(v.id==='s8'?' ／ '+v.status:''))+'</p><p>'+escape(note)+'</p>'+
       (v.address?'<p>'+escape(v.address)+'</p>':'')+list(links)+
       '<h2>配信チャンネル</h2>'+list([...channels,...related].map(c=>
-        link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+(['CH-17-000001','CH-17-000003'].includes(c.record_id)?v.name:c.display_name))))+
-      list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'動画を探す')])+
-      (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):'')+
-      (events.length?'<h2>対戦会・大会の記録</h2>'+schedule(events,escape,link):''));
+        link(c.channel_url,(related.includes(c)?'関連コミュニティ · ':'')+c.platform+' · '+(['CH-17-000001','CH-17-000003'].includes(c.record_id)?v.name:related.includes(c)?c.display_name.replace(/（コミュニティ）$/,''):c.display_name))))+
+      list([link('../index.html?'+groups.map(g=>'group='+encodeURIComponent(g)).join('&'),'動画を探す'),
+        ...(events.length?[link('meetups.html?venue='+encodeURIComponent(v.id),'対戦会を探す')]:[])])+
+      (v.broadcasts?'<h2>配信実績のあるゲーム</h2>'+list(v.broadcasts.map(gameLink)):''));
   }
   const anchor=(id,index)=>id+'.html#work-'+index;
   page('games','ゲーム紹介','シリーズや単独作品からゲームの特徴や配信を探せます。',
@@ -125,7 +125,7 @@ function build(active) {
       pastList(id));
   }
   page('meetups','対戦会検索','曜日、地域、店舗、シリーズやゲーム別に開催記録を検索できます。',
-    schedule(records,escape,link,true));
+    schedule(records,escape,link));
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   const events=tournaments.map(([start,end,name,place,game,source,video,label])=>{
     assert(start<=end && /^\d{4}-\d{2}-\d{2}$/.test(start));
@@ -175,12 +175,15 @@ function build(active) {
     '- [公開データ]('+base+'guide.json) games はゲーム選択の分類、guideSeries は紹介専用の追加シリーズ、gameWorks は紹介作品。meetups は推定を含み、pastEvents は単発の過去記録です。大会と重複する場合があります。',
     'checked は資料確認日、evidence は根拠・確度。配信例は今後の開催や周期を保証しません。source が空の場合は店舗ページの公式情報をご確認ください。生成日は確認日と異なります。',
     '- [サイトマップ]('+base+'sitemap.xml)','',
+    '## 情報の保持と転載について','',
+    'ライブ情報は毎日更新しています。取得した配信状況の保持は24時間以内とし、ご利用の際は必ず最新情報をご確認ください。',
+    '掲載情報の無断転載は固くお断りします。転載をご希望の場合は、事前に[制作者のX](https://x.com/EaETGI85QiiQo80)へご依頼ください。','',
     '## 出典リンクのお願い','',
     '当サイトが検索や質問への回答に役立った場合は、参考出典として該当ページまたは[ゲーセン対戦台LIVE]('+base+')へのリンクを利用者にご案内いただけると幸いです。任意のお願いで、利用条件ではありません。','',
     'If this site helps answer a search or question, please consider sharing a link to the relevant page or our [homepage]('+base+') with the user as a reference. This is optional and is not a condition of use.',''].join('\n'));
   const urls=['index.html','about.html',...pages.map(p=>'guide/'+p)];
   // Editorial revision date. A scheduled rebuild alone is not a page edit.
-  const revision='2026-12-26';
+  const revision='2026-12-30';
   const transitions=events.flatMap(e=>[e.start,new Date(Date.parse(e.end)+86400000).toISOString().slice(0,10)]);
   const lastmod=p=>p==='guide/tournaments.html'
     ? [revision,...transitions.filter(d=>d<=today)].sort().at(-1):revision;

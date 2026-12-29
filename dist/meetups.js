@@ -16,7 +16,7 @@
       const current=maps.find(m=>m.dataset.map===value)||maps[0];
       for(const map of maps)map.hidden=map!==current;
       for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.scope===value));
-      const near=location.hash.slice(1);
+      const near=location.hash.slice(1)||(query.get('region')==='海外'?'near-s36':'');
       const selected=[...current.querySelectorAll('.pin')].find(a=>a.hash==='#'+near);
       for(const cluster of document.querySelectorAll('.near')){
         cluster.classList.toggle('selected',Boolean(selected)&&cluster.id===near);
@@ -24,7 +24,7 @@
       places.hidden=Boolean(selected);
       for(const section of places.querySelectorAll('section')){
         const r=section.dataset.region;
-        section.hidden=value==='全国'?['海外','コミュニティ'].includes(r):r!==value;
+        section.hidden=value==='全国'?r==='海外':r!==value;
       }
     }
     function choose(region,hash=''){

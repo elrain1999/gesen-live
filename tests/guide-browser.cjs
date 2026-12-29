@@ -7,13 +7,17 @@ module.exports = async (browser,root) => {
     await page.goto(root+'guide/'+name+'.html');
     assert.ok(await page.locator('h1').isVisible());
     assert.equal(await page.locator('a[href="../guide.json"],a[href="../sitemap.xml"]').count(),0);
-    if(name==='s29'||name==='meetups'){
+    if(name==='s29'){
+      assert.equal(await page.locator('.meetup-notice,.schedule').count(),0);
+      assert.equal(await page.getByText('対戦会を探す').getAttribute('href'),'meetups.html?venue=s29');
+    }
+    if(name==='meetups'){
       const notice=await page.locator('.meetup-notice').innerText();
       assert.match(notice,/配信記録から推定/);
-      assert.equal(notice.includes('※掲載対象'),name==='meetups');
+      assert.match(notice,/※掲載対象/);
       assert.doesNotMatch(await page.locator('main').innerText(),/周期推定|継続未確認|調査時営業中/);
       const rows=page.locator('li[data-day]');
-      assert.equal(await rows.locator('small a').count(),name==='meetups'?await rows.count():0);
+      assert.equal(await rows.locator('small a').count(),await rows.count());
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name);
   }
@@ -64,7 +68,7 @@ module.exports = async (browser,root) => {
   }
   await page.goto(root+'guide/venues.html');
   await page.getByRole('link',{name:'青森 いな@餓狼青森'}).click();
-  assert.equal(await page.locator('h1').innerText(),'いな@餓狼青森');
+  assert.equal(await page.locator('h1').innerText(),'いな@餓狼青森（コミュニティ）');
   await page.locator('header a[href="../about.html"]').click();
   assert.equal(await page.locator('.about h1').evaluate(el=>getComputedStyle(el).textAlign),'center');
   await page.locator('a[href="guide/venues.html"]').click();
@@ -76,10 +80,21 @@ module.exports = async (browser,root) => {
   const scope=page.locator('.scope');
   const controlsY=(await scope.boundingBox()).y;
   const checkControls=async()=>{
-    assert.equal(await scope.locator('button:visible').count(),5);
+    assert.deepEqual(await scope.locator('button:visible').allTextContents(),['全国','関東','東海','関西']);
     assert.equal((await scope.boundingBox()).y,controlsY);
     assert.equal(await page.evaluate(()=>scrollY),0);
   };
+  await page.click('.pin[href="#near-s36"]');
+  await checkControls();
+  assert.equal(await page.locator('.near:visible .place').count(),3);
+  await page.click('.pin[href="#near-P37-nanakuma"]');
+  assert.match(await page.locator('.near:visible').innerText(),/九州サード.*（コミュニティ）/);
+  await page.click('.pin[data-zoom="東海"]');
+  await checkControls();
+  assert.equal(await page.locator('.pin:visible').count(),6);
+  assert.equal(await page.locator('#places .place:visible').count(),6);
+  assert.match(await page.locator('#places').innerText(),/名古屋餓狼会（コミュニティ）/);
+  await page.click('[data-scope="全国"]');
   await page.click('.pin[data-zoom="関東"]');
   await checkControls();
   assert.equal(await page.locator('.pin:visible').count(),11);
@@ -108,8 +123,17 @@ module.exports = async (browser,root) => {
   await plain.goto(root+'guide/meetups.html');
   assert.equal(await plain.locator('li:visible').count(),total);
   await plain.goto(root+'guide/s7.html');
-  assert.equal(await plain.locator('.schedule h3').first().innerText(),'月曜日');
+  assert.equal(await plain.getByText('対戦会を探す').getAttribute('href'),'meetups.html?venue=s7');
   await plain.close();
+  await page.goto(root+'guide/s4.html');
+  assert.deepEqual(await page.locator('a[href*="youtube.com"]').allTextContents(),
+    [1,2,3,4,5].map(n=>'YouTube · BIG-ONE2nd CH'+n));
+  await page.goto(root+'guide/s21.html');
+  await page.getByText('対戦会を探す').click();
+  assert.equal(await page.locator('li:visible').count(),2);
+  assert.equal(await page.locator('li[data-venue=s21]:visible').count(),2);
+  await page.getByText('すべて解除').click();
+  assert.equal(await page.locator('li:visible').count(),total);
   await page.goto(root+'guide/s29.html');
   await page.getByText('動画を探す').click();
   await page.waitForFunction(()=>!document.querySelector('#fetch-status').textContent.includes('読み込み中'));

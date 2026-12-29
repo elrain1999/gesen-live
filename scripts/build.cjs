@@ -4,7 +4,7 @@ const model = require('../dist/model.js');
 
 const input = fs.readFileSync('data/channels.public.json');
 const source = JSON.parse(input);
-const registryHash = 'd6dab842de317fde5a12bc2761446556390caf3096e2eaceab10c23ce98609d8';
+const registryHash = '2c1d65140d427ecb539072e5d73be4d803b6ae0b294fb777d5c1960da08f04e6';
 if (crypto.createHash('sha256').update(input).digest('hex') !== registryHash) throw Error('Public registry changed: review required');
 const channels = model.channels(source);
 const active = model.activeChannels(channels);

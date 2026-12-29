@@ -50,11 +50,15 @@ const rowCount = html => (html.match(/<li data-day=/g)||[]).length;
 assert.equal(rowCount(readPage('meetups.html')),guide.meetups.length);
 assert.equal((readPage('tournaments.html').match(/<article\b/g)||[]).length,guide.tournaments.length);
 for (const venue of guide.venues) {
-  assert.equal(rowCount(readPage(venue.id+'.html')),guide.meetups.filter(e=>e.venueId===venue.id).length);
+  const html=readPage(venue.id+'.html');
+  assert.equal(rowCount(html),0);
+  assert.equal(html.includes('href="meetups.html?venue='+venue.id+'">対戦会を探す</a>'),
+    guide.meetups.some(e=>e.venueId===venue.id),venue.id);
   assert(readPage('venues.html').includes('href="'+venue.id+'.html"'));
 }
 
 const llms=fs.readFileSync('dist/llms.txt','utf8');
+assert(llms.includes('24時間以内') && llms.includes('無断転載') && llms.includes('https://x.com/'));
 assert(llms.includes('/streams.json') && llms.includes('任意') && llms.includes('optional'));
 assert.equal((sitemap.match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)||[]).length,pages.length+2);
 const {integrated,duplicate,outOfScope,pending,additional}=guide.coverage;
