@@ -1,0 +1,57 @@
+name: Extra8 private inventory
+on:
+  push:
+    branches: [codex/extra8-once-1230]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/extra8.py "$RUNNER_TEMP/acho"
+      - name: Seal inventory
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          cat > public.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIECTCCAnGgAwIBAgIUMlCoZxDgUA4425WRt8a0kGFpYL4wDQYJKoZIhvcNAQEL
+          BQAwFDESMBAGA1UEAwwJaW52ZW50b3J5MB4XDTI2MTIzMDA4NTUyMloXDTI3MDEw
+          MTA4NTUyMlowFDESMBAGA1UEAwwJaW52ZW50b3J5MIIBojANBgkqhkiG9w0BAQEF
+          AAOCAY8AMIIBigKCAYEA1qozKtenRN8NVe1x8kOKzNXO7nb5PkBq0sgYQCzOnljG
+          wuwC3aBoDg7rlj5Gy4X4ZMQzKapwgSHbK/EaoNI8+dyZVNcaAFsWrCJcY9zMtFOD
+          S8m5nM8HBT6zJ0T0mO40hIb6luir9GrOYlkjN+5t8x/C8/R4R7+eSEBIzstxqvhd
+          BGmn0kN4Xcr3eXO3b1kORNJYUv+0QWmD44eqags0A9WfCsBx5AkyBVIX0T+2fb4r
+          PjSnDQKIeSpKqVklnuoEXQcZfQkNUk0WwD3KKf0HatQ9yRc9PAq2SSGrpw5JJSz/
+          ZICW2yPk3+r6LvkSM0T61MbwyOsjCUzQgGau6NMjOsFNwPUiZsMGTbZPcZzJ/qAh
+          wWcvlmSbDpeD9l2dgjA5N4cwmAX2x6sf8ndTKiahzFws8JYhUomEY3BILehUBW2d
+          oXJTOT+0yFYd7Ze4INawV8htTzejlawlFtuvE1iXulby7rSHNpD4GmLp4zK3xQlZ
+          BYMFguCpwDxPc+ynpOUBAgMBAAGjUzBRMB0GA1UdDgQWBBQx2DTUyLlU3lxvpn2J
+          k1vAF4Cq6jAfBgNVHSMEGDAWgBQx2DTUyLlU3lxvpn2Jk1vAF4Cq6jAPBgNVHRMB
+          Af8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQDRlL6cr2LoKIu/6fYCTxroxTza
+          10L0pjzGszI6/10nNjTmF3TnTz7irtQEmi5yHBpz5ZHxieuZcePiaSdzcuAikXda
+          /C4s3vbJXpFsRP4bfVPByvMCZOWVXxIu87aCQI5yz9J+kZtQG2BfImJvk3AHvCrr
+          oCa4fWu4rlEezLOfTr1vXyjODEGlKg27USNJD9MS+wfvkvw4YtNkoKXgRe2IjBys
+          yjSTj0CTF1MKZxBtRBYfbMEg832ZzhwWTOmdy9lwJNQUlAOP/N15dOv1vMsPFsj2
+          2J1wbqaLv/qhImguu1N1zmhtnrUngkpi8j1uXkI0fXzNj5rX+PpZJ2cY3FZ68mWO
+          OEGjd8d66rglKc3Rsvce/7XN1e2K1Wln8xRG9Urx8PMJ10VkaCQk6Lg8crpZE9Nv
+          e0hPLnZxWbJRpB2vIpu3VI76xYsKyLomq1rzMUpAOsDWruxsTIL8cWngrpLsQqC/
+          COmKXehNxYMrEiGXCiTJeX5cG3X+ONGGGNHwp40=
+          -----END CERTIFICATE-----
+          CERT
+          tar czf inventory.tar.gz acho
+          openssl cms -encrypt -binary -aes256 -in inventory.tar.gz -outform DER -out inventory.cms public.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sealed-inventory
+          path: ${{ runner.temp }}/inventory.cms
+          retention-days: 1
+          if-no-files-found: error
