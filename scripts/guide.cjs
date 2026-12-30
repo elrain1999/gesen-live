@@ -11,7 +11,7 @@ const base = 'https://elrain1999.github.io/gesen-live/';
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link = (url,label) => {
   assert(/^(https?:\/\/|\.\.\/index\.html|[\w-]+\.html)/.test(url));
-  const target=/^https:\/\/(www\.)?youtube\.com\//.test(url)?' target="_blank" rel="noopener noreferrer"':'';
+  const target=new URL(url,base).origin!==new URL(base).origin?' target="_blank" rel="noopener noreferrer"':'';
   return '<a href="'+escape(url)+'"'+target+'>'+escape(label)+'</a>';
 };
 const venueLink = v => link(v.id+'.html',v.name);

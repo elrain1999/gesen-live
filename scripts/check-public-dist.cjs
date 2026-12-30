@@ -29,6 +29,16 @@ for (const name of files) {
   const file = path.join('dist', name);
   assert(fs.lstatSync(file).isFile());
   const contents = fs.readFileSync(file, 'utf8');
+  if (name.endsWith('.html')) {
+    const site = new URL('https://elrain1999.github.io/gesen-live/');
+    for (const [tag, href] of contents.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/gi)) {
+      if (new URL(href, site).origin === site.origin) {
+        assert(!tag.includes('target="_blank"'), name + ': ' + tag);
+      } else {
+        assert(tag.includes('target="_blank"') && tag.includes('rel="noopener noreferrer"'), name + ': ' + tag);
+      }
+    }
+  }
   if (forbidden(contents)) {
     throw Error('Public asset scan failed in ' + name);
   }
