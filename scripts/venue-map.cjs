@@ -5,7 +5,7 @@ const japan = require('../data/japan.json');
 // Dense areas link to an accessible shortlist instead of overlapping targets.
 const pins = [
   // Label, label x/y, approximate longitude/latitude, venue IDs
-  ['海外',52,44,null,null,'s36 s41 OVR-0014'],
+  ['海外',52,44,null,null,'s36 s41 OVR-0014 retrohk'],
   ['北海道',219,34,141.35,43.06,'s1'],
   ['青森',304,56,140.47,40.60,'s2'], // 弘前市・主催者個人配信
   ['山形',165,90,140.28,38.38,'s39'],
@@ -88,8 +88,8 @@ function directory(venues,venueLink,escape) {
       <svg viewBox="0 0 360 355" aria-hidden="true">${land}<g stroke="#b8d795" fill="#e2ff86">${leaders.join('')}</g></svg>${targets.join('')}</div>`;
   }
   const map='<div id="map">'+renderMap()+regions.map(renderMap).join('')+'</div>';
-  const areas=[...prefectures,'米国'];
-  const scopes={'米国':'海外','滋賀県':'関西','静岡県':'東海','愛知県':'東海'};
+  const areas=[...prefectures,'米国','香港'];
+  const scopes={'米国':'海外','香港':'海外','滋賀県':'関西','静岡県':'東海','愛知県':'東海'};
   const sections=areas.map(area=>{
     const group=venues.filter(v=>area==='九州'?['福岡県','熊本県','九州'].includes(v.area):v.area===area);
     if(!group.length)return '';

@@ -135,6 +135,7 @@ function build(active) {
   });
   page('tournaments','全国大会・大型イベント','格闘ゲームなどの大会日程、会場、種目、公式情報と映像。',
     '<p class="detail">資料確認日 2026-12-24～26。日程や配信先の変更は公式情報をご確認ください。</p>'+
+    '<p>選手名・大会結果の参考資料　'+link('https://fgamers.jp/','格ゲープレイヤーWiki')+' · '+link('https://kakuge-checker.com/','格ゲーチェッカー')+'</p>'+
     ['開催予定・開催中','過去の大会'].map((label,i)=>{
       const group=events.filter(e=>(e.status==='過去')===Boolean(i));
       if(!i)group.reverse();
@@ -145,7 +146,7 @@ function build(active) {
   const url=id=>base+'guide/'+id+'.html';
   // Explicit public fields only. The master registry and research files stay private.
   const data={generatedDateJST:today,channelCount:active.length,
-    coverage:{integrated:254,duplicate:1,outOfScope:5,pending:20,additional:4},
+    coverage:{integrated:254,duplicate:1,outOfScope:5,pending:20,additional:5},
     regionNote:'関東は東京・埼玉・神奈川・千葉・茨城、対戦会の関西は大阪・兵庫。その他は都道府県名または米国。詳細はprefectureを参照。',
     meetupSource:'対戦会統合表・曜日別索引・店舗別資料および県別調査',
     venues:venues.map(({id,name,area,address,status,web,x,channels,statusChecked,statusSource,relatedCommunityIds})=>({

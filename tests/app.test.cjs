@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,82);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,69);
+  assert.equal(registered.length,84);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,71);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,13);
   assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,21);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,82);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,84);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -20,8 +20,8 @@ test('generated data contains only production display and identity fields',()=>{
   const context={window:{}};vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),context);
   const generated=JSON.parse(JSON.stringify(context.window.CHANNEL_DATA));
   assert.deepEqual(generated.channels.map(c=>c.record_id),M.activeChannels(registered).map(c=>c.record_id));
-  const publicKeys=['record_id','status','platform','display_name','channel_url','youtube_handle','youtube_channel_id','twitch_user_id','twitch_login'];
-  assert.deepEqual(generated.channels,M.activeChannels(registered).map(c=>Object.fromEntries(publicKeys.map(k=>[k,c[k]]))));
+  const publicKeys=['record_id','status','platform','display_name','channel_name','channel_url','youtube_handle','youtube_channel_id','twitch_user_id','twitch_login'];
+  assert.deepEqual(generated.channels,M.activeChannels(registered).map(c=>Object.fromEntries(publicKeys.filter(k=>k in c).map(k=>[k,c[k]]))));
   assert.doesNotMatch(fs.readFileSync('dist/index.html','utf8'),/SAMPLE_DATA|サンプルデータ/);
 });
 test('Real Bout Special aliases never count as Garou Special',()=>{
@@ -119,13 +119,13 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.equal(new Set(members).size,members.length);
   assert.ok(members.every(id=>active.some(c=>c.record_id===id)));
   const names=key=>M.archiveGroups.find(([id])=>id===key)[2].map(id=>active.find(c=>c.record_id===id).display_name);
-  assert.deepEqual(names('sporan'),['Honkan Ssl','よこ卯',"Arcade King's Battle"]);
-  assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','れみちゅわん','てりーまん','アテナ日本橋セイヴァー','JIN','Matsu_YS','当て身投げに惚れた男','PJぴーじぇー']);
+  assert.deepEqual(names('sporan'),['Honkan Ssl','新宿スポーツランド本館（よこ卯）',"Arcade King's Battle"]);
+  assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','アテナ日本橋（れみちゅわん）','アテナ日本橋（てりーまん）','アテナ日本橋セイヴァー','アテナ日本橋（JIN）','アテナ日本橋（Matsu_YS）','アテナ日本橋（当て身投げに惚れた男）','アテナ日本橋（PJぴーじぇー）']);
   assert.deepEqual(names('port24'),['Port24 Yagoto','スパ2xポート24浜松']);
   assert.deepEqual(names('robot'),['Video Games Robot ビデオゲームミュージアム ロボット 深谷店','good-san']);
-  assert.deepEqual(names('CH-23-000002'),['ゲームセンターBOX.Q3','grgrpon（BOX.Q3・個人配信）']);
+  assert.deepEqual(names('CH-23-000002'),['ゲームセンターBOX.Q3','ゲームセンターBOX.Q3（grgrpon）']);
   assert.deepEqual(M.classify('261226名古屋 GAMEBOXQ3 3rd配信'),['third']);
-  assert.deepEqual(names('P37-nanakuma'),['G-stage七隈','G-stage七隈サブチャンネル','激浅甘えちゃんねる（G-stage七隈・個人配信）']);
+  assert.deepEqual(names('P37-nanakuma'),['G-stage七隈','G-stage七隈サブチャンネル','G-stage七隈（激浅甘えちゃんねる）']);
   assert.deepEqual(names('kohatsu'),['やまぞー','コーハツ 第1配信','コーハツ 第2配信','コーハツ 第3配信','コーハツ 第5配信','コーハツ 第6配信']);
   assert.deepEqual(names('newton'),['ゲーム ニュートンGAME-NEWTON','大山ニュートン（大型大会用）','大山ニュートン（店舗大会用）']);
   assert.deepEqual(names('fantasista'),['ジスタチャンネル','ファンタジスタ岡山']);
@@ -200,4 +200,31 @@ test('puzzle titles and tournament aliases share a single filter',()=>{
   for(const title of ['バブルボブル','パズルの話','WBC大会','Soldamian','マジカル'])assert.deepEqual(M.classify(title),[],title);
   assert.deepEqual(M.classify('ストリートファイターII'),['sf2']);
   assert.deepEqual(M.classify('スパ2X / パズルファイター'),['sf2','puzzle']);
+});
+
+test('CUBE uses Wednesday in Japan and the normalized venue name, only for Hekky',()=>{
+  const hekky=registered.find(c=>c.record_id==='hekky');
+  const cube=registered.find(c=>c.record_id==='P37-cube');
+  const visible=(starts_at,title='高 円寺 ＣｕＢＥ',status='live',owner=hekky)=>{
+    const item=stream(owner,{starts_at,title,status,fetched_at:starts_at});
+    return M.streams({streams:[item]},registered,Date.parse(starts_at)).length;
+  };
+  assert.equal(visible('2026-11-17T14:59:59Z'),0);
+  assert.equal(visible('2026-11-17T15:00:00Z'),1);
+  assert.equal(visible('2026-11-18T14:59:59Z','高円寺CUBE 定額対戦会','archive'),1);
+  assert.equal(visible('2026-11-18T15:00:00Z','高円寺CUBE','archive'),0);
+  assert.equal(visible('2026-11-18T10:00:00Z','高円寺cube','upcoming'),1);
+  assert.equal(visible('2026-11-18T10:00:00Z','セイヴァー','upcoming'),0);
+  assert.equal(visible('2026-11-19T10:00:00Z','セイヴァー','live',cube),1);
+  assert.equal(M.archiveCatalog(registered).groups.get('hekky'),cube.record_id);
+  assert.ok(M.matches(hekky,null,null,'へっきーちゃんねる'));
+  assert.ok(M.matches(registered.find(c=>c.record_id==='zan1dot'),null,null,'激浅甘え'));
+});
+
+test('RETRO.HK requires both a tournament and a supported game',()=>{
+  const hk=registered.find(c=>c.record_id==='retrohk');
+  const titles=['2026 復古盃 街霸 3.3 挑戰賽','復古盃 Super Street Fighter II Turbo',"RetroCup KOF'98",
+    'RetroCup 復古盃 Little Fighter 2','復古盃 KOF 分享會','KOF 98','Hong Kong Game Creators Talk'];
+  const streams=titles.map((title,i)=>stream(hk,{id:'test'+i,title}));
+  assert.deepEqual(M.publicStreams({streams},registered,Date.parse(now)).rows.map(s=>s.game),[['third'],['sf2'],['kof']]);
 });
