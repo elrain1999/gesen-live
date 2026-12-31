@@ -4,11 +4,11 @@ const model = require('../dist/model.js');
 
 const input = fs.readFileSync('data/channels.public.json');
 const source = JSON.parse(input);
-const registryHash = '2c1d65140d427ecb539072e5d73be4d803b6ae0b294fb777d5c1960da08f04e6';
+const registryHash = '8f0d554e64c068c9a809a87b656664dcbc98cf2ef468ff7e85beb6d816530854';
 if (crypto.createHash('sha256').update(input).digest('hex') !== registryHash) throw Error('Public registry changed: review required');
 const channels = model.channels(source);
 const active = model.activeChannels(channels);
-if (source.channels.length !== 83 || channels.length !== 82 || active.length !== 78) throw Error('Platform count mismatch');
+if (source.channels.length !== 85 || channels.length !== 84 || active.length !== 80) throw Error('Platform count mismatch');
 const twitch = active.filter(c=>c.platform==='Twitch');
 if (twitch.length!==9 || new Set(twitch.map(c=>c.twitch_user_id)).size!==9 ||
     twitch.some(c=>c.channel_url!=='https://www.twitch.tv/'+c.twitch_login)) throw Error('Invalid Twitch registry');
@@ -16,7 +16,7 @@ const fixedIds = active.map(c => c.youtube_channel_id).filter(Boolean);
 if (new Set(fixedIds).size !== fixedIds.length) throw Error('Duplicate YouTube channel ID');
 
 const fields = (record, keys) => Object.fromEntries(keys.filter(key => record[key] !== undefined).map(key => [key, record[key]]));
-const channelKeys = ['record_id','status','platform','display_name','channel_url','youtube_handle','youtube_channel_id','twitch_user_id','twitch_login'];
+const channelKeys = ['record_id','status','platform','display_name','channel_name','channel_url','youtube_handle','youtube_channel_id','twitch_user_id','twitch_login'];
 const output = {schema_version:1,channels:active.map(c=>fields(c,channelKeys))};
 fs.writeFileSync('dist/data.js','// Generated from the production registry. Do not edit.\nwindow.CHANNEL_DATA = '+JSON.stringify(output)+';\n');
 

@@ -121,6 +121,7 @@ function broadcast(video,row,now){
     if(video.snippet.liveBroadcastContent!=='live')return null;
     status='live';
   }else if(details.scheduledStartTime)status='upcoming';
+  if(row.channel.record_id==='hekky' && status==='archive' && !details.actualStartTime)return null;
   const starts=details.actualStartTime||details.scheduledStartTime;
   if(!status||!Number.isFinite(Date.parse(starts))||typeof video.snippet.title!=='string')return null;
   const raw=details.concurrentViewers;

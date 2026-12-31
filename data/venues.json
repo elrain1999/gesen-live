@@ -827,12 +827,31 @@
     "address": "杉並区高円寺南4-26-12 福丸ビルB1F",
     "status": "直近の配信実績あり（2026-12-25）",
     "channels": [
-      "P37-cube"
+      "P37-cube",
+      "hekky"
     ],
     "web": "",
     "x": "",
-    "note": "高円寺のゲームスタジオキューブに関連する個人配信です。",
+    "note": "高円寺のゲームスタジオキューブに関連する個人配信です。へっきーちゃんねるは日本時間の水曜開始でタイトルに「高円寺CUBE」を含む配信を掲載します。",
     "statusChecked": "2026-12-26",
     "statusSource": "https://www.youtube.com/watch?v=AreKnn4Hp7Q"
+  },
+  {
+    "id": "retrohk",
+    "name": "RETRO.HK（コミュニティ）",
+    "area": "香港",
+    "address": "",
+    "status": "イベント配信",
+    "channels": [
+      "retrohk"
+    ],
+    "web": "",
+    "x": "",
+    "broadcasts": [
+      "third",
+      "sf2",
+      "kof"
+    ],
+    "note": "香港の復古盃（RetroCup）からストIII 3rd、ストIIシリーズ、KOFシリーズの配信を掲載します。"
   }
 ]

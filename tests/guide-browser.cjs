@@ -86,7 +86,8 @@ module.exports = async (browser,root) => {
   };
   await page.click('.pin[href="#near-s36"]');
   await checkControls();
-  assert.equal(await page.locator('.near:visible .place').count(),3);
+  assert.equal(await page.locator('.near:visible .place').count(),4);
+  assert.match(await page.locator('.near:visible').innerText(),/RETRO.HK/);
   await page.click('.pin[href="#near-P37-nanakuma"]');
   assert.match(await page.locator('.near:visible').innerText(),/九州サード.*（コミュニティ）/);
   await page.click('.pin[data-zoom="東海"]');

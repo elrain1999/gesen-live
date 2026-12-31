@@ -66,3 +66,23 @@ test('viewer count from existing video details; upload playlist cache survives r
   await Y.collect([youtube],{key:'fixture',now,state:first.state,fetcher});
   assert.deepEqual(calls,['videos','playlistItems']);
 });
+
+test('Hekky uses actual start for archives even when the reservation was on Wednesday',async()=>{
+  const c=all.find(row=>row.record_id==='hekky');
+  const scheduledStartTime='2026-11-18T14:55:00Z',actualEndTime='2026-11-18T16:00:00Z';
+  const items=[undefined,'2026-11-18T15:01:00Z','2026-11-18T14:58:00Z'].map((actualStartTime,i)=>({
+    id:'video'+i,snippet:{channelId:c.youtube_channel_id,title:'高円寺CUBE'},
+    liveStreamingDetails:{scheduledStartTime,actualStartTime,actualEndTime}
+  }));
+  const fetcher=async url=>{
+    switch(new URL(url).pathname.split('/').pop()){
+      case 'channels':return reply({items:[{id:c.youtube_channel_id,contentDetails:{relatedPlaylists:{uploads:'uploads'}}}]});
+      case 'playlistItems':return reply({items:items.map(v=>({contentDetails:{videoId:v.id}}))});
+      case 'videos':return reply({items});
+      default:return reply({items:[]});
+    }
+  };
+  const result=await Y.collect([c],{key:'test',now:actualEndTime,fetcher});
+  const M=require('../dist/model.js');
+  assert.deepEqual(M.streams(result,[c],Date.parse(actualEndTime)).map(s=>s.id),['video2']);
+});

@@ -21,13 +21,13 @@
   const games = [
     ['garousp','餓狼伝説SPECIAL', /餓狼伝説\s*(?:special|スペシャル|sp\b)|ガロスペ|fatal\s+fury\s+special/i, 'fatalfury'],
     ['shinsam','真サムライスピリッツ', /真サム|真[・\s]*侍魂|\bsamurai\s+shodown\s*(?:ii|2)\b/i, 'samuraispirits'],
-    ['third','ストリートファイターIII 3rd STRIKE', /\bsfiii\s*3rd\b|3rd\s*strike|スト(?:リートファイター)?(?:III|3)(?:\s*3rd|サード)|ストIII|サード|\b3rd\b/i],
+    ['third','ストリートファイターIII 3rd STRIKE', /街(?:霸|頭霸王)\s*3\.3|\bsfiii\s*3rd\b|3rd\s*strike|スト(?:リートファイター)?(?:III|3)(?:\s*3rd|サード)|ストIII|サード|\b3rd\b/i],
     ['cvs2','CAPCOM VS. SNK 2', /capcom\s*vs\.?\s*snk\s*2|カプエス\s*2|\bcvs\s*2\b/i],
     ['savior','ヴァンパイアシリーズ', vampireTitles],
-    ['sf2','ストリートファイターIIシリーズ', /ストリートファイター(?:ii(?!i)|2(?!\d))|(?<![ァ-ヺー])(?:スパ|スト)(?:2(?!\d)|ii(?!i))|street fighter\s*ii(?!i)|super turbo|\bssf2x\b/i],
+    ['sf2','ストリートファイターIIシリーズ', /街(?:霸|頭霸王)\s*(?:2|II(?!I))|ストリートファイター(?:ii(?!i)|2(?!\d))|(?<![ァ-ヺー])(?:スパ|スト)(?:2(?!\d)|ii(?!i))|street fighter\s*ii(?!i)|super turbo|\bssf2x\b/i],
     ['hokuto','北斗の拳', /北斗の拳|hokuto no ken|fist of the north star/i],
     ['sfzero','ストリートファイターZEROシリーズ', /(?:ストリートファイター|(?<![ァ-ヺー])スト)\s*(?:zero|ゼロ)|\bstreet\s+fighter\s+(?:zero[123]?|alpha[123]?)(?![a-z0-9])|\b(?:zero[123]|sf[az][123])(?![a-z0-9])/i],
-    ['kof','ザ・キング・オブ・ファイターズシリーズ', /(?:ザ[・\s]*)?キング[・\s]*オブ[・\s]*ファイターズ|\b(?:the\s+)?king\s+of\s+fighters|\bkof(?:[\s'’.-]*(?:(?:19)?(?:9[4-9])|(?:20)?0[0-3]|1[1-5]|xi{1,3}|xiv|xv|neowave|maximum\s*impact)(?:um|fe|unlimited\s*match)?)?(?![a-z0-9])/i],
+    ['kof','ザ・キング・オブ・ファイターズシリーズ', /拳皇|(?:ザ[・\s]*)?キング[・\s]*オブ[・\s]*ファイターズ|\b(?:the\s+)?king\s+of\s+fighters|\bkof(?:[\s'’.-]*(?:(?:19)?(?:9[4-9])|(?:20)?0[0-3]|1[1-5]|xi{1,3}|xiv|xv|neowave|maximum\s*impact)(?:um|fe|unlimited\s*match)?)?(?![a-z0-9])/i],
     ['guiltygear','ギルティギアシリーズ', /ギルティ[・\s]*ギア|\bguilty\s*gear|\bgg(?:xrd(?:\s*rev\s*[12])?|xx(?:\s*ac(?:pr)?)?|x|st|acpr)(?![a-z0-9])/i],
     ['fatalfury','餓狼伝説シリーズ', /餓狼伝説|餓狼\s*(?:mow|[-–\s]*garou)|\bfatal\s+fury\b|\bgarou\s*[:–-]?\s*mark\s+of\s+the\s+wolves|\breal[\s-]*bout(?:\s+special|\s*2)\b|リアル[\s・-]*バウト|\brb(?:sp|2|[\s・-]*special)\b/i],
     ['samuraispirits','サムライスピリッツシリーズ', /サムライ[・\s]*スピリッツ|\bsamurai\s+(?:shodown|spirits)\b|(?:零|三)サム/i],
@@ -72,6 +72,19 @@
     });
   }
   const liveMaxAge = 65 * 60000; // Hourly collection plus a short publishing grace period.
+  function listed(channelId, stream) {
+    const title = stream.title.normalize('NFKC');
+    if (channelId === 'hekky') {
+      const japan = new Date(Date.parse(stream.starts_at) + 9 * 3600000);
+      return japan.getUTCDay() === 3 && /高円寺cube/i.test(title.replace(/\s/g,''));
+    }
+    if (channelId === 'retrohk') {
+      return /retro\s*cup|復古[盃杯]/i.test(title) && !/分享會|creators? talk|訪談|interview/i.test(title) &&
+        classify(title).some(game => ['third','sf2','kof'].includes(game));
+    }
+    return true;
+  }
+
   function streams(snapshot, registered, now=Date.now(), {keepUnconfirmedLive=false}={}) {
     const byId = new Map(registered.map(c => [c.record_id,c]));
     const seen = new Set();
@@ -79,6 +92,7 @@
       const c = byId.get(s?.channel_id);
       const key = `${c?.platform}:${s?.id}`;
       if (!c || typeof s.id !== 'string' || !s.id || seen.has(key) || !['live','upcoming','archive'].includes(s.status) || !safeUrl(s.url,c.platform) || typeof s.title !== 'string' || !Number.isFinite(Date.parse(s.starts_at)) || !Number.isFinite(Date.parse(s.fetched_at))) return false;
+      if (!listed(c.record_id,s)) return false;
       if (c.platform==='Twitch' && (s.status!=='live' || s.url!==c.channel_url ||
           !c.twitch_user_id || s.source_channel_id!==c.twitch_user_id || !/^\d+$/.test(s.id))) return false;
       const fetched = Date.parse(s.fetched_at);
@@ -92,7 +106,7 @@
     }).map(s => ({...s, game: classify(s.title), stale: now-Date.parse(s.fetched_at)>3600000, channel:byId.get(s.channel_id)}));
   }
   function matches(channel, game, platform, query) {
-    return (!platform || channel.platform === platform) && (!query || [channel.display_name,...(channel.venues||[]),...(channel.events||[])].join(' ').normalize('NFKC').toLowerCase().includes(query.normalize('NFKC').toLowerCase())) &&
+    return (!platform || channel.platform === platform) && (!query || [channel.display_name,channel.youtube_handle,channel.channel_name,...(channel.venues||[]),...(channel.events||[])].join(' ').normalize('NFKC').toLowerCase().includes(query.normalize('NFKC').toLowerCase())) &&
       (!game || (channel.games||[]).some(({title})=>{
         const tags=classify(title);
         return game==='other' ? tags.length===0 : tags.includes(game);
@@ -101,6 +115,7 @@
   // Group by stable registry IDs. Unlisted channels retain their own identity.
   const archiveGroups = [
     ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
+    ['P37-cube','高円寺CUBE',['P37-cube','hekky']],
     ['big-one','BIG-ONE2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
     ['waiwai','富士見台ワイワイ',['CH-13-000004','CH-13-000013']],
     ['will','ゲームセンターWILL',['CH-13-000006','CH-13-000007','CH-13-000008']],
