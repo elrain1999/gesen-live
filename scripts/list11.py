@@ -1,0 +1,71 @@
+"""Private list11 inventory. Use a new directory for each review, reuse it only to resume."""
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import random
+import sys
+import time
+import urllib.parse
+import urllib.request
+import urllib.error
+
+LIMIT = 4
+
+def save(path, data):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+    tmp.replace(path)
+
+
+def private_path(value):
+    path = Path(value).resolve()
+    if path.is_relative_to(Path(__file__).resolve().parents[1]):
+        raise ValueError('use a private directory outside the checkout')
+    return path
+
+
+def collect(folder, request):
+    folder.mkdir(parents=True, exist_ok=True)
+    ledger = folder / 'usage.json'
+    calls = json.loads(ledger.read_text()) if ledger.exists() else {}
+
+    def api(endpoint, **params):
+        if sum(calls.values()) >= LIMIT:
+            raise RuntimeError('budget exhausted')
+        calls[endpoint] = calls.get(endpoint, 0) + 1
+        save(ledger, calls)
+        return request(endpoint, params)
+
+    if os.getenv('GITHUB_RUN_ATTEMPT','1')!='1':raise RuntimeError()
+    def fetch(name, endpoint, **kw):
+        try:r=api(endpoint,maxResults=50,**kw)
+        except urllib.error.HTTPError as e:r={'status':e.code}
+        save(folder/(name+'.json'),r)
+        return r
+    token={}
+    for n in range(4):
+        d=fetch('list'+str(n),'playlistItems',playlistId='FLT7IItBoEUGQoysqpbrwpFQ',part='snippet,contentDetails',fields='pageInfo,nextPageToken,items(snippet(title,videoOwnerChannelId,videoOwnerChannelTitle),contentDetails/videoId)',**token)
+        if not d.get('nextPageToken'):break
+        token={'pageToken':d['nextPageToken']}
+    for h in ['BlackVegeta','ATLFunkyP','Lionx']:
+        if sum(calls.values())>=LIMIT:break
+        c=fetch(h,'channels',part='snippet,statistics',forHandle='@'+h,fields='items(id,snippet(title,customUrl),statistics/videoCount)').get('items',[])
+        if h=='BlackVegeta' and c and sum(calls.values())<LIMIT:
+            fetch('sets','playlists',channelId=c[0]['id'],part='snippet,contentDetails',fields='pageInfo,nextPageToken,items(id,snippet/title,contentDetails/itemCount)')
+
+def youtube(endpoint, params):
+    time.sleep(0.08 + random.random()*0.04)
+    url = 'https://www.googleapis.com/youtube/v3/' + endpoint + '?' + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={'X-Goog-Api-Key': os.environ['YOUTUBE_API_KEY']})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        return json.load(response)
+
+
+if __name__ == '__main__':
+    try:
+        os.umask(0o077)
+        collect(private_path(sys.argv[1]), youtube)
+    except Exception as exc:
+        print('Stopped:', type(exc).__name__, getattr(exc, 'code', ''), flush=True)
+        sys.exit(1)
