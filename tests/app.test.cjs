@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,84);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,71);
+  assert.equal(registered.length,88);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,75);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,13);
   assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,21);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,84);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,88);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -123,7 +123,7 @@ test('archive groups cover distinct active channels and preserve the new handle'
   assert.deepEqual(names('athena'),['ATHENA_NIPPONBASHI CHANNEL','アテナ日本橋（れみちゅわん）','アテナ日本橋（てりーまん）','アテナ日本橋セイヴァー','アテナ日本橋（JIN）','アテナ日本橋（Matsu_YS）','アテナ日本橋（当て身投げに惚れた男）','アテナ日本橋（PJぴーじぇー）']);
   assert.deepEqual(names('port24'),['Port24 Yagoto','スパ2xポート24浜松']);
   assert.deepEqual(names('robot'),['Video Games Robot ビデオゲームミュージアム ロボット 深谷店','good-san']);
-  assert.deepEqual(names('CH-23-000002'),['ゲームセンターBOX.Q3','ゲームセンターBOX.Q3（grgrpon）']);
+  assert.deepEqual(names('CH-23-000002'),['ゲームセンターBOX.Q3','ゲームセンターBOX.Q3（grgrpon）','ゲームセンターBOX.Q3（さっちゃんさん）']);
   assert.deepEqual(M.classify('261226名古屋 GAMEBOXQ3 3rd配信'),['third']);
   assert.deepEqual(names('P37-nanakuma'),['G-stage七隈','G-stage七隈サブチャンネル','G-stage七隈（激浅甘えちゃんねる）']);
   assert.deepEqual(names('kohatsu'),['やまぞー','コーハツ 第1配信','コーハツ 第2配信','コーハツ 第3配信','コーハツ 第5配信','コーハツ 第6配信']);
@@ -227,4 +227,35 @@ test('RETRO.HK requires both a tournament and a supported game',()=>{
     'RetroCup 復古盃 Little Fighter 2','復古盃 KOF 分享會','KOF 98','Hong Kong Game Creators Talk'];
   const streams=titles.map((title,i)=>stream(hk,{id:'test'+i,title}));
   assert.deepEqual(M.publicStreams({streams},registered,Date.parse(now)).rows.map(s=>s.game),[['third'],['sf2'],['kof']]);
+});
+
+test('三宮アルゴ shares one venue and limits only 小純 to GGXX at アルゴ',()=>{
+  const store=registered.find(c=>c.record_id==='sannomiya-algo');
+  const personal=registered.find(c=>c.record_id==='algo-kojun');
+  const catalog=M.archiveCatalog(registered);
+  for(const c of [store,personal]) {
+    assert.equal(catalog.groups.get(c.record_id),store.record_id);
+    assert.equal(catalog.labels.get(catalog.groups.get(c.record_id)),'三宮アルゴ');
+  }
+  for(const status of ['live','upcoming','archive']){
+    const visible=(c,title)=>M.streams({streams:[stream(c,{starts_at:now,status,title})]},registered,Date.parse(now));
+    assert.equal(visible(store,'三宮アルゴ：スパ2X対戦会').length,1);
+    assert.equal(visible(personal,'ＧＧＸＸＡＣ　アルゴ三宮　毎週土曜日対戦会')[0].channel.display_name,'三宮アルゴ（小純）');
+    assert.equal(visible(personal,'三宮 ｱﾙｺﾞ ggxx').length,1);
+    for(const title of ['海釣り','GGXXAC 自宅','アルゴ三宮','GGXX 別店舗','アルゴ GGXrd'])assert.equal(visible(personal,title).length,0);
+  }
+});
+
+test('おきなや is unrestricted and only Q3 on-site CvS2 is listed for さっちゃんさん',()=>{
+  const visible=(id,title,status)=>M.streams({streams:[stream(registered.find(c=>c.record_id===id),{title,status,starts_at:now})]},registered,Date.parse(now));
+  for(const status of ['live','upcoming','archive']){
+    assert.equal(visible('okinaya','機動戦士ガンダム 店内対戦',status).length,1);
+    assert.equal(visible('CH-23-000002','スパ2X',status).length,1);
+    for(const title of ['【カプエス２】ファイコレの強豪をＱ３に迎えて対戦会','BOX.Q3 CVS2 arcade','カプエス2家庭用発売21周年記念対戦会＠BOX Q3','オンライン化で注目のカプエス2対戦会＠Q3']){
+      assert.deepEqual(visible('q3-sachansan',title,status)[0].game,['cvs2']);
+    }
+    for(const title of ['明日のQ3宣伝 カプエス２ steam版ランクマ','CVS2 オンライン大会 Q3','CVS2 Q3 ランクマ','Q3 3rd','カプエス2 名古屋','Q30 CVS2','CVS2 Q3 Steam','CVS2 Q3 家庭用対戦']){
+      assert.equal(visible('q3-sachansan',title,status).length,0,title);
+    }
+  }
 });

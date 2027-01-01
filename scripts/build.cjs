@@ -4,11 +4,11 @@ const model = require('../dist/model.js');
 
 const input = fs.readFileSync('data/channels.public.json');
 const source = JSON.parse(input);
-const registryHash = '8f0d554e64c068c9a809a87b656664dcbc98cf2ef468ff7e85beb6d816530854';
+const registryHash = '990983d1d0263c0bf8400d932902060bd1636ad5fa657f1a6bae5a81727cfffb';
 if (crypto.createHash('sha256').update(input).digest('hex') !== registryHash) throw Error('Public registry changed: review required');
 const channels = model.channels(source);
 const active = model.activeChannels(channels);
-if (source.channels.length !== 85 || channels.length !== 84 || active.length !== 80) throw Error('Platform count mismatch');
+if (source.channels.length !== 89 || channels.length !== 88 || active.length !== 84) throw Error('Platform count mismatch');
 const twitch = active.filter(c=>c.platform==='Twitch');
 if (twitch.length!==9 || new Set(twitch.map(c=>c.twitch_user_id)).size!==9 ||
     twitch.some(c=>c.channel_url!=='https://www.twitch.tv/'+c.twitch_login)) throw Error('Invalid Twitch registry');

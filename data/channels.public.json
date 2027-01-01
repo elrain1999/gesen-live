@@ -945,6 +945,54 @@
       "youtube_handle": "@RETROHK",
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "sannomiya-algo",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "三宮アルゴ",
+      "channel_name": "スーパーアミューズメントスクエア アルゴ",
+      "channel_url": "https://www.youtube.com/channel/UCsRn6wAUoMo4t3C3O4NSveA",
+      "youtube_channel_id": "UCsRn6wAUoMo4t3C3O4NSveA",
+      "youtube_handle": "@スーパーアミューズメントスクエアアルゴ",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "algo-kojun",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "三宮アルゴ（小純）",
+      "channel_name": "小純",
+      "channel_url": "https://www.youtube.com/channel/UCmwqgd4vH3MPB1tWOL7TL4g",
+      "youtube_channel_id": "UCmwqgd4vH3MPB1tWOL7TL4g",
+      "youtube_handle": "@小純-e5i",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "okinaya",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "ゲームセンターおきなや",
+      "channel_name": "ゲームセンターおきなや",
+      "channel_url": "https://www.youtube.com/channel/UCNlmtms6TSREGCsEkKv-ViQ",
+      "youtube_channel_id": "UCNlmtms6TSREGCsEkKv-ViQ",
+      "youtube_handle": "@ゲームセンターおきなや",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "q3-sachansan",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "ゲームセンターBOX.Q3（さっちゃんさん）",
+      "channel_name": "さっちゃんさん",
+      "channel_url": "https://www.youtube.com/channel/UCkHSSXBRcbnRqrAjUxg5hZg",
+      "youtube_channel_id": "UCkHSSXBRcbnRqrAjUxg5hZg",
+      "youtube_handle": "@さっちゃんさん-y2k",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }

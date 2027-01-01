@@ -74,6 +74,15 @@
   const liveMaxAge = 65 * 60000; // Hourly collection plus a short publishing grace period.
   function listed(channelId, stream) {
     const title = stream.title.normalize('NFKC');
+    if (channelId === 'q3-sachansan') {
+      if (!/q\s*3(?!\d)/i.test(title) || !classify(title).includes('cvs2')) return false;
+      // 店舗対戦でも「家庭用発売記念」「オンライン化」「ファイコレの強豪」への言及がある。
+      return !/ランクマ|ランク戦|steam|オンライン(?!化)|ネット対戦|家庭用(?!発売)|ファイコレ2?で(?:の)?対戦|fightcade|ranked|online/i.test(title);
+    }
+    if (channelId === 'algo-kojun') {
+      const compact = title.replace(/\s/g,'');
+      return compact.includes('アルゴ') && /ggxx/i.test(compact);
+    }
     if (channelId === 'hekky') {
       const japan = new Date(Date.parse(stream.starts_at) + 9 * 3600000);
       return japan.getUTCDay() === 3 && /高円寺cube/i.test(title.replace(/\s/g,''));
@@ -115,6 +124,7 @@
   // Group by stable registry IDs. Unlisted channels retain their own identity.
   const archiveGroups = [
     ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
+    ['sannomiya-algo','三宮アルゴ',['sannomiya-algo','algo-kojun']],
     ['P37-cube','高円寺CUBE',['P37-cube','hekky']],
     ['big-one','BIG-ONE2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
     ['waiwai','富士見台ワイワイ',['CH-13-000004','CH-13-000013']],
@@ -126,7 +136,7 @@
     ['robot','ロボット深谷',['CH-11-000006','P11-YT-UCIJmJ1fRurSYiLpOFySxk0Q']],
     ['CH-17-000003','レジャラン加賀',['CH-17-000003']],
     ['CH-17-000001','レジャラン藤江',['CH-17-000001']],
-    ['CH-23-000002','ゲームセンターBOX.Q3',['CH-23-000002','grgrpon3713']],
+    ['CH-23-000002','ゲームセンターBOX.Q3',['CH-23-000002','grgrpon3713','q3-sachansan']],
     ['P37-nanakuma','G-stage七隈',['P37-nanakuma','nanakuma-sub','zan1dot']],
     ['kohatsu','コーハツ',['CH-27-000029','CH-27-000014','CH-27-000015','CH-27-000016','CH-27-000018','CH-27-000019']],
     ['newton','大山ニュートン',['CH-13-000002','CH-13-000003','CH-13-000010']],
