@@ -584,6 +584,26 @@
     "statusSource": "https://www.youtube.com/watch?v=lsrM73yS3Fc"
   },
   {
+    "id": "sannomiya-algo",
+    "name": "三宮アルゴ",
+    "area": "兵庫県",
+    "address": "神戸市中央区（生田神社前）",
+    "status": "直近の配信実績あり（2026-12-30）",
+    "channels": [
+      "sannomiya-algo",
+      "algo-kojun"
+    ],
+    "web": "",
+    "x": "",
+    "broadcasts": [
+      "sf2",
+      "guiltygear"
+    ],
+    "note": "スーパーアミューズメントスクエア アルゴ。店舗公式に加え、小純の配信はタイトルに「アルゴ」と「GGXX」の両方がある場合に掲載します。",
+    "statusChecked": "2027-01-01",
+    "statusSource": "https://www.youtube.com/watch?v=iPI6IGhTm1Y"
+  },
+  {
     "id": "s33",
     "name": "ファンタジスタ",
     "area": "岡山県",

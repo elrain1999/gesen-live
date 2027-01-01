@@ -74,6 +74,10 @@
   const liveMaxAge = 65 * 60000; // Hourly collection plus a short publishing grace period.
   function listed(channelId, stream) {
     const title = stream.title.normalize('NFKC');
+    if (channelId === 'algo-kojun') {
+      const compact = title.replace(/\s/g,'');
+      return compact.includes('アルゴ') && /ggxx/i.test(compact);
+    }
     if (channelId === 'hekky') {
       const japan = new Date(Date.parse(stream.starts_at) + 9 * 3600000);
       return japan.getUTCDay() === 3 && /高円寺cube/i.test(title.replace(/\s/g,''));
@@ -115,6 +119,7 @@
   // Group by stable registry IDs. Unlisted channels retain their own identity.
   const archiveGroups = [
     ['tobu','ゲームコーナー東部',['CH-04-000002','CH-04-000003']],
+    ['sannomiya-algo','三宮アルゴ',['sannomiya-algo','algo-kojun']],
     ['P37-cube','高円寺CUBE',['P37-cube','hekky']],
     ['big-one','BIG-ONE2nd',['CH-11-000001','CH-11-000002','CH-11-000003','CH-11-000004','P11-YT-UCgu23ULKlHOtiQEfzZm4STA']],
     ['waiwai','富士見台ワイワイ',['CH-13-000004','CH-13-000013']],

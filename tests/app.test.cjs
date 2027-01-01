@@ -6,11 +6,11 @@ const M=require('../dist/model.js');
 const {production,now,stream}=require('./helpers.cjs');
 const source=production(), registered=M.channels(source), channel=registered[0];
 test('production population and excluded IDs; multiple channels stay separate',()=>{
-  assert.equal(registered.length,84);
-  assert.equal(registered.filter(c=>c.platform==='YouTube').length,71);
+  assert.equal(registered.length,86);
+  assert.equal(registered.filter(c=>c.platform==='YouTube').length,73);
   assert.equal(registered.filter(c=>c.platform==='Twitch').length,13);
   assert.equal(registered.filter(c=>c.platform==='YouTube'&&!c.youtube_channel_id).length,21);
-  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,84);
+  assert.equal(M.channels({...source,channels:[...source.channels,{...channel,record_id:'hold',status:'on_hold'},{...channel,record_id:'reject',status:'excluded'}]}).length,86);
   assert.equal(source.channels.find(c=>c.youtube_handle==='@nen0211').status,'excluded');
   assert.ok(!registered.some(c=>c.youtube_handle==='@nen0211'));
   const will=registered.filter(c=>c.display_name.includes('WILL'));assert.ok(will.length>=2);
@@ -227,4 +227,21 @@ test('RETRO.HK requires both a tournament and a supported game',()=>{
     'RetroCup 復古盃 Little Fighter 2','復古盃 KOF 分享會','KOF 98','Hong Kong Game Creators Talk'];
   const streams=titles.map((title,i)=>stream(hk,{id:'test'+i,title}));
   assert.deepEqual(M.publicStreams({streams},registered,Date.parse(now)).rows.map(s=>s.game),[['third'],['sf2'],['kof']]);
+});
+
+test('三宮アルゴ shares one venue and limits only 小純 to GGXX at アルゴ',()=>{
+  const store=registered.find(c=>c.record_id==='sannomiya-algo');
+  const personal=registered.find(c=>c.record_id==='algo-kojun');
+  const catalog=M.archiveCatalog(registered);
+  for(const c of [store,personal]) {
+    assert.equal(catalog.groups.get(c.record_id),store.record_id);
+    assert.equal(catalog.labels.get(catalog.groups.get(c.record_id)),'三宮アルゴ');
+  }
+  for(const status of ['live','upcoming','archive']){
+    const visible=(c,title)=>M.streams({streams:[stream(c,{starts_at:now,status,title})]},registered,Date.parse(now));
+    assert.equal(visible(store,'三宮アルゴ：スパ2X対戦会').length,1);
+    assert.equal(visible(personal,'ＧＧＸＸＡＣ　アルゴ三宮　毎週土曜日対戦会')[0].channel.display_name,'三宮アルゴ（小純）');
+    assert.equal(visible(personal,'三宮 ｱﾙｺﾞ ggxx').length,1);
+    for(const title of ['海釣り','GGXXAC 自宅','アルゴ三宮','GGXX 別店舗','アルゴ GGXrd'])assert.equal(visible(personal,title).length,0);
+  }
 });
