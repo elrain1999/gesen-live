@@ -969,6 +969,30 @@
       "youtube_handle": "@小純-e5i",
       "twitch_login": null,
       "twitch_user_id": null
+    },
+    {
+      "record_id": "okinaya",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "ゲームセンターおきなや",
+      "channel_name": "ゲームセンターおきなや",
+      "channel_url": "https://www.youtube.com/channel/UCNlmtms6TSREGCsEkKv-ViQ",
+      "youtube_channel_id": "UCNlmtms6TSREGCsEkKv-ViQ",
+      "youtube_handle": "@ゲームセンターおきなや",
+      "twitch_login": null,
+      "twitch_user_id": null
+    },
+    {
+      "record_id": "q3-sachansan",
+      "status": "approved_candidate",
+      "platform": "YouTube",
+      "display_name": "ゲームセンターBOX.Q3（さっちゃんさん）",
+      "channel_name": "さっちゃんさん",
+      "channel_url": "https://www.youtube.com/channel/UCkHSSXBRcbnRqrAjUxg5hZg",
+      "youtube_channel_id": "UCkHSSXBRcbnRqrAjUxg5hZg",
+      "youtube_handle": "@さっちゃんさん-y2k",
+      "twitch_login": null,
+      "twitch_user_id": null
     }
   ]
 }

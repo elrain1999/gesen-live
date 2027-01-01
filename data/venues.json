@@ -367,6 +367,21 @@
     "note": "加賀レジャの愛称で知られる店舗。クイズマジックアカデミーの店舗大会の記録があります。"
   },
   {
+    "id": "okinaya",
+    "name": "ゲームセンターおきなや",
+    "area": "長野県",
+    "address": "長野市権堂",
+    "status": "直近の配信実績あり（2026-12-30）",
+    "channels": [
+      "okinaya"
+    ],
+    "web": "",
+    "x": "",
+    "note": "長野市権堂のレトロゲームセンター。ストIII 3rd、メルティブラッド、ガンダムなどの店内対戦や大会を配信しています。",
+    "statusChecked": "2027-01-01",
+    "statusSource": "https://www.youtube.com/watch?v=YD6ivJ52Dws"
+  },
+  {
     "id": "s21",
     "name": "ポート24浜松店",
     "area": "静岡県",
@@ -411,10 +426,11 @@
     "x": "https://x.com/9m5W0woxsuN995W",
     "channels": [
       "CH-23-000002",
-      "grgrpon3713"
+      "grgrpon3713",
+      "q3-sachansan"
     ],
-    "broadcasts": ["third"],
-    "note": "名古屋駅西側のゲームセンター。店舗チャンネルのほか、grgrponさんが店内のストIII 3rd対戦を配信しています。"
+    "broadcasts": ["third", "cvs2"],
+    "note": "名古屋駅西側のゲームセンター。店舗公式に加え、grgrponさんのストIII 3rd配信と、さっちゃんさんのQ3でのカプエス2配信を掲載します。"
   },
   {
     "id": "s24",

@@ -3,7 +3,7 @@ module.exports = async (browser,root) => {
   const page=await browser.newPage({viewport:{width:320,height:800}});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  for(const name of ['venues','games','tournaments','s29','sannomiya-algo','eneins','meetups']){
+  for(const name of ['venues','games','tournaments','s29','okinaya','sannomiya-algo','eneins','meetups']){
     await page.goto(root+'guide/'+name+'.html');
     assert.ok(await page.locator('h1').isVisible());
     assert.equal(await page.locator('a[href="../guide.json"],a[href="../sitemap.xml"]').count(),0);
@@ -80,6 +80,8 @@ module.exports = async (browser,root) => {
   assert.equal(await page.locator('[data-zoom="関東"] b').innerText(),'13');
   assert.equal(await page.locator('.pin[href="s8.html"]').count(),0);
   assert.equal(await page.locator('.near a[href="#map"]').count(),0);
+  assert.equal(await page.locator('.pin[href="okinaya.html"]').innerText(),'長野');
+  assert.equal(await page.locator('#places a[href="okinaya.html"]').innerText(),'ゲームセンターおきなや');
   const scope=page.locator('.scope');
   const controlsY=(await scope.boundingBox()).y;
   const checkControls=async()=>{
@@ -197,11 +199,16 @@ module.exports = async (browser,root) => {
   streams[1].channel_id='grgrpon3713';
   streams[1].title='261226名古屋 GAMEBOXQ3 3rd配信';
   streams.push({...streams[0],id:'other000001',channel_id:'CH-01-000001',url:'https://www.youtube.com/watch?v=other000001'});
+  for(const [id,title] of [['q3local0001','【カプエス2】名古屋BOX.Q3対戦会'],['q3steam0001','Q3告知 カプエス2 Steamランクマ']]){
+    streams.push({...streams[0],id,title,channel_id:'q3-sachansan',url:'https://www.youtube.com/watch?v='+id});
+  }
   await page.goto(root+'guide/s23.html');
   assert.equal(await page.locator('a[href="https://www.youtube.com/@grgrpon3713"]').getAttribute('target'),'_blank');
   await page.getByText('動画を探す').click();
   await page.getByText(streams[1].title,{exact:true}).waitFor();
-  assert.equal(await page.locator('.card').count(),2);
+  assert.equal(await page.locator('.card').count(),3);
+  assert.equal(await page.getByText('【カプエス2】名古屋BOX.Q3対戦会',{exact:true}).count(),1);
+  assert.equal(await page.getByText(/Steamランクマ/).count(),0);
   assert.equal(await page.locator('[data-group="CH-23-000002"]').getAttribute('aria-pressed'),'true');
   assert.deepEqual(errors,[]);
   await page.close();
