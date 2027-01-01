@@ -58,7 +58,7 @@ def collect(folder, request):
         ids=[item['contentDetails']['videoId'] for item in page.get('items',[])]
         if ids:
             response=details(ids)
-            save(folder/f'{i}.json',{'more':bool(page.get('nextPageToken')),'items':[v for v in response.get('items',[]) if v['snippet']['channelId']==channel['id'] and v['status']['privacyStatus']=='public']})
+            save(folder/f'{i}.json',{'more':bool(page.get('nextPageToken')),'items':[v for v in response if v['snippet']['channelId']==channel['id'] and v['status']['privacyStatus']=='public']})
 
 def youtube(endpoint, params):
     time.sleep(0.08 + random.random()*0.04)
