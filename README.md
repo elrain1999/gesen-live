@@ -9,3 +9,5 @@ Node.js 22で `npm run build`、`npm test` を実行し、`python3 -m http.serve
 
 ## チャンネル台帳
 本番チャンネル登録には表示・取得に使う情報を収録しています。ビルドは登録ファイルのSHA-256、サービス別件数、YouTube IDの重複を確認します。実API取得とテスト用の模擬データは分けて扱います。
+
+[非公開アーカイブの差分巡回と再生数更新](docs/archive-sync.md)

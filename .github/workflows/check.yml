@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: npm run build && npm test
+      - run: PYTHONPATH=scripts python3 -B tests/test_archive_sync.py
   browser:
     # Pin a Playwright-supported image; ubuntu-latest currently resolves to 26.04.
     runs-on: ubuntu-24.04
