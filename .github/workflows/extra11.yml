@@ -1,0 +1,52 @@
+name: extra11 private inventory
+on:
+  push:
+    branches: [codex/extra11-once-0102]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inventory
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/extra11.py "$RUNNER_TEMP/acho"
+      - name: Seal inventory
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          cat > public.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDCTCCAfGgAwIBAgIUFbxqpGRcnTa1bvLO329XYMidBi8wDQYJKoZIhvcNAQEL
+          BQAwFDESMBAGA1UEAwwJaW52ZW50b3J5MB4XDTI3MDEwMTIzNTEwOVoXDTI3MDEw
+          MzIzNTEwOVowFDESMBAGA1UEAwwJaW52ZW50b3J5MIIBIjANBgkqhkiG9w0BAQEF
+          AAOCAQ8AMIIBCgKCAQEA2IO6E9F29nz+EVldw31NnmHk4hapoPASuqWhcCCEk2aF
+          66CjKkDS7cxTyBqxL9MWC5dTOljdOltzbh5r5Pb57MoRlCm+GBI6oT9wmbaM4YjT
+          KiM3HV0jg3rGCJnqOUPQZfCs+TSTIhHxQRqIvJfYv4W++rXG+j3FmaOhgYzo5Ctd
+          WOSlrHBJ5+OXT2iBuwkJgJ/HvkomQd7nt3u90zCrneHwpsN5Hhc0iUnC638kQ/6b
+          pHjyAFjKbrVEI6qS6iJqHbpxOOuJ5pB5l8VNtesowSypxrq1Snx0NwVqZ8Kq0fQD
+          R/oflSe/DmmQtdBck/LdHEj+7nZ8FwakYEqrnY+0iQIDAQABo1MwUTAdBgNVHQ4E
+          FgQUkcNvT93KLEbjICx8CddMvxVCFoswHwYDVR0jBBgwFoAUkcNvT93KLEbjICx8
+          CddMvxVCFoswDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAshfR
+          fSKU3M8j3yDUsKR6coudfKkAe93w1lEwWy7IRpcxijdJD4+2wapSF6CqvaGKzEUF
+          aqsDHm0k7xb/bUsfXO58KKg7q4MwvDX2nyWA/BbkA2zz39FRNQXFvFPrvy1NgKY1
+          kARSLWlhYqAmQzVhu0m9B2/WknspPinKPxF6UM+/lBlxCvT/X8pl+3V/hhnFvgnU
+          ogyLfItqRtrl1Y45zjTRdhoF/cOWp5hOAcavvZkmcn1I7ujxQ0Nb57tUT5cAIrJM
+          tSD1451MfuSFI8x3jyopEr8K8sOOp3RtYbdGjFqE5fYx3lLqG/DZThTDNn8AB7sY
+          ELRASIxEFCPZFmlPew==
+          -----END CERTIFICATE-----
+          CERT
+          tar czf inventory.tar.gz acho
+          openssl cms -encrypt -binary -aes256 -in inventory.tar.gz -outform DER -out inventory.cms public.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sealed-inventory
+          path: ${{ runner.temp }}/inventory.cms
+          retention-days: 1
+          if-no-files-found: error
